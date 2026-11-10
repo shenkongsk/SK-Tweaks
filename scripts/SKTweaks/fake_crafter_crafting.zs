@@ -16,26 +16,26 @@ import crafttweaker.item.IItemStack;
     脚本来源于新星工程DLC：NPE
     作者：梦瑞云/Evelia_Fate
 */
+val MACHINE = "me_mythic_assembler";
+val RECIPE = "transcriber";
 
-// for item in loadedMods["modularmachinery"].items{
-//     val id = item.definition.id;
-//     if(id.endsWith("_controller")){
-//         <ore:SK_controller>.add(item);
-//     }
-// }
+val wordIntegratedCtrl = game.localize("gui.skt.word.integrated_controller"); // 集成控制器
+val wordCtrl = game.localize("gui.skt.word.controller");                      // 控制器
+val wordTerminal = game.localize("gui.skt.word.terminal");                    // 终端
+val wordSuit = game.localize("gui.skt.word.suit");                            // 套装
 
-// 暂时用一下神话装配室
-RecipeBuilder.newBuilder("transcriber", "me_mythic_assembler", 5)
+RecipeBuilder.newBuilder(RECIPE, MACHINE, 5)
     .addInput(<ore:anyBlockController>).setChance(0)
     .setNBTChecker(function(ctrl as IMachineController, item as IItemStack) {
         var displayname = item.displayName;
-        if (displayname.endsWith("集成控制器")) {
-            displayname = displayname.replace("集成控制器", "套装");
-        } else if (displayname.endsWith("控制器")) {
-            displayname = displayname.replace("控制器", "套装");
-        } else if (displayname.endsWith("终端")) {
-            displayname = displayname + "套装";
+        if (displayname.endsWith(wordIntegratedCtrl)) {
+            displayname = displayname.replace(wordIntegratedCtrl, wordSuit);
+        } else if (displayname.endsWith(wordCtrl)) {
+            displayname = displayname.replace(wordCtrl, wordSuit);
+        } else if (displayname.endsWith(wordTerminal)) {
+            displayname = displayname + wordSuit;
         }
+        
         var currentData = ctrl.customData;
         if (isNull(currentData)) {
             currentData = {} as IData;
@@ -59,5 +59,10 @@ RecipeBuilder.newBuilder("transcriber", "me_mythic_assembler", 5)
         }
         return <minecraft:paper>.withTag({display: {Name: displayname}});
     })
-    .addRecipeTooltip("输入xxx控制器/集成控制器和纸,","输出名字为xxx套装的纸","控制器不会被消耗","几乎支持所有模块化机器的控制器")
+    .addRecipeTooltip(
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + "." + RECIPE + ".1"),
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + "." + RECIPE + ".2"),
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + "." + RECIPE + ".3"),
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + "." + RECIPE + ".4")
+    )
     .build();

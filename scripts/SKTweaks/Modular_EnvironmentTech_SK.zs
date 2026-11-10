@@ -20,10 +20,14 @@ import mods.modularmachinery.RecipeStartEvent;
 import mods.modularmachinery.FactoryRecipeStartEvent;
 
 val MACHINE = "deep_void_excavator";
-val threadA = FactoryRecipeThread.createCoreThread("升级核心");
+val threadUpgradeName = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.upgrade");
+val threadMiningName = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.deep_mining");
+
+val threadA = FactoryRecipeThread.createCoreThread(threadUpgradeName);
 MachineModifier.addCoreThread(MACHINE, threadA);
-val threadB = FactoryRecipeThread.createCoreThread("深度采掘核心");
+val threadB = FactoryRecipeThread.createCoreThread(threadMiningName);
 MachineModifier.addCoreThread(MACHINE, threadB);
+
 MachineModifier.setMaxThreads(MACHINE, 0);
 
 val oreMinerOutputs as IData[] = [
@@ -307,11 +311,13 @@ function buildMinerRecipe(
     processTime as int,
     energyPerTick as int
 ) {
-    val placeholder = <minecraft:stone>.withTag({ench: [{lvl: 1 as short, id: 51 as short}], HideFlags: 1, display: {Lore: ["§e根据放入的虚空矿机来进行不同模式的采矿", "§7§m要是能拿到这个，也算你运气好"], Name: "§b虚空采掘"}});
+    val previewLore = game.localize("gui.skt.modularmachinery." + machineName + ".preview.lore");
+    val previewName = game.localize("gui.skt.modularmachinery." + machineName + ".preview.name");
+    
+    val placeholder = <minecraft:stone>.withTag({ench: [{lvl: 1 as short, id: 51 as short}], HideFlags: 1, display: {Lore: [previewLore], Name: previewName}});
     val builder = RecipeBuilder.newBuilder(recipeName, machineName, processTime);
     builder.addEnergyPerTickInput(energyPerTick);
     builder.addItemInput(iteminput).setChance(0.0);
-    // builder.addItemOutput(placeholder);
     builder.addItemOutput(<minecraft:stone>);
     
     // 预检查：加权随机选择，只存储 ID 字符串
@@ -322,40 +328,31 @@ function buildMinerRecipe(
         val facing = ctrl.facing;
         val targetPos = getOffsetPos(ctrl, 0, 3, -2);
         val blockState = world.getBlockState(targetPos);
-        // 获取方块 ID 和 meta
+        
         val blockId = blockState.block.definition.id;
         val meta = blockState.meta;
-        // ---- 1. 动态权重（透镜逻辑暂时注释） ----
+        
         var weightedList as IData[] = [];
         for entry in outputList {
             val color = entry.color as int;
             var weight = entry.weight as int;
             //================透镜判定================
-            // 1.颜色透镜
             if (color>=0 && color<=15)&&(meta == color) {
                 weight = weight * 50;
-            // 2.水晶透镜
             }else if (blockId=="environmentaltech:laser_lens_crystal")&&(color==16){
                 weight = weight * 50;
-            // 3.原木透镜
             }else if (blockId=="divinerpg:mortum_log")&&(color==17){
                 weight = weight * 50;
-            // 4.树苗透镜
             }else if (blockId=="botania:pylon:1")&&(color==18){
                 weight = weight * 50;
-            // 5.树叶透镜
             }else if(blockId=="botania:pylon")&&(color==19){
                 weight = weight * 50;
-            // 6.鲜花透镜
             }else if(blockId=="botania:bifrostperm")&&(color==20){
                 weight = weight * 50;
-            // 7.食物透镜
             }else if(blockId=="minecraft:hay_block")&&(color==21){
                 weight = weight * 50;
-            // 8.种子透镜
             }else if(blockId=="contenttweaker:alchemical_crystal")&&(color==22){
                 weight = weight * 50;
-            // 9.植物透镜
             }else if(blockId=="minecraft:grass")&&(color==23){
                 weight = weight * 50;
             }
@@ -373,7 +370,7 @@ function buildMinerRecipe(
             totalWeight += entry.weight as int;
         }
         if (totalWeight <= 0) {
-            event.setFailed("没有可用的产出权重");
+            event.setFailed(game.localize("gui.skt.modularmachinery." + machineName + ".error.no_weight"));
             return;
         }
         var rand = Math.random() * totalWeight;
@@ -386,18 +383,15 @@ function buildMinerRecipe(
             }
         }
         if (selectedId == "") {
-            event.setFailed("随机选择失败");
+            event.setFailed(game.localize("gui.skt.modularmachinery." + machineName + ".error.random_fail"));
             return;
         }
         // ---- 3. 存储字符串 ID（不转换物品） ----
         var data = ctrl.customData;
         if (isNull(data)) data = {} as IData;
-        // data = data + { "selectedId": selectedId };
-        // var oldmultiplier = (isNull(data.memberGet("outputMultiplier")) ? 0 : data.memberGet("outputMultiplier")) as int;
+        
         var oldmultiplier = Get_CustomData_int(data, "outputMultiplier", 0);
-        // var oldSpeed = (isNull(data.memberGet("Upgrade_Speed")) ? 0 : data.memberGet("Upgrade_Speed")) as int;
         var oldSpeed = Get_CustomData_int(data, "Upgrade_Speed", 0);
-        // var oldFortune = (isNull(data.memberGet("Upgrade_Fortune")) ? 0 : data.memberGet("Upgrade_Fortune")) as int;
         var oldFortune = Get_CustomData_int(data, "Upgrade_Fortune", 0);
         data = data + {
             "selectedId": selectedId,
@@ -409,37 +403,28 @@ function buildMinerRecipe(
         };
         ctrl.customData = data;
     });
-    // builder.addFactoryStartHandler(function(event as FactoryRecipeStartEvent) {
-    //     val ctrl = event.controller;
-    //     val data = ctrl.customData;
-    //     if (isNull(data)) return;
-    //     val speedFactor = data.memberGet("SpeedFactor") as float;
-    //     if (!isNull(speedFactor) && speedFactor < 1.0) {
-    //         val modifier = RecipeModifierBuilder.create("modularmachinery:duration", "input", speedFactor, 1, false).build();
-    //         event.factoryRecipeThread.addModifier("duration", modifier);  // 两个参数
-    //     }
-    // });
-    // 修饰器：读取 ID 字符串，用 idToStack 转换为物品
+    
+    // 修饰器
     builder.addItemModifier(function(ctrl, oldItem) as IItemStack {
         val data = ctrl.customData;
         if (isNull(data)) return oldItem;
         val selectedId = data.memberGet("selectedId") as string;
-        var outputMultiplier = data.memberGet("outputMultiplier") as int; // 获取自定义数据中的输出倍数
+        var outputMultiplier = data.memberGet("outputMultiplier") as int; 
         if (isNull(selectedId)) return oldItem;
         val stack = idToStack(selectedId);
-        // stack就是输出的物品
         if (isNull(stack)) {
             return oldItem;
         } else {
             if(outputMultiplier==0){
                 outputMultiplier=1;
             }
-            return stack*(outputMultiplier); // 可以根据需要调整数量
+            return stack*(outputMultiplier); 
         }
     });
-    builder.setPreViewNBT({ench: [{lvl: 1 as short, id: 51 as short}], HideFlags: 1, display: {Lore: ["§e根据放入的虚空矿机来进行不同模式的采矿"], Name: "§b虚空采掘"}} as IData);
-    builder.setMaxThreads(1); // 设置最大线程数为 1，确保线程安全
-    builder.setThreadName("深度采掘核心");
+
+    builder.setPreViewNBT({ench: [{lvl: 1 as short, id: 51 as short}], HideFlags: 1, display: {Lore: [previewLore], Name: previewName}} as IData);
+    builder.setMaxThreads(1); 
+    builder.setThreadName(game.localize("gui.skt.modularmachinery.deep_void_excavator.thread.deep_mining"));
     builder.build();
 }
 
@@ -455,116 +440,82 @@ val colorNames = [
     "淡灰色", "青色", "紫色", "蓝色", "棕色", "绿色", "红色", "黑色","水晶",
     "原木","树苗","树叶","鲜花","食物","种子","植物"
 ];
-// ===================== GUI 显示 =====================
 MMEvents.onControllerGUIRender(MACHINE, function(event as ControllerGUIRenderEvent) {
     val ctrl = event.controller;
     if (isNull(ctrl)) return;
     val data = ctrl.customData;
-    // var lensMeta = -1;            // -1 表示无透镜
-    // var lensBlock = "";
-    // var outputMultiplier = 0;    // 默认倍率
-    // var Upgrade_Speed_Amount = 0;
-    // var Upgrade_Fortune_Amount = 0;
-
-    // if (!isNull(data)) {
-    //     val metaVal = data.memberGet("lensMeta");
-    //     if (!isNull(metaVal)) lensMeta = metaVal as int;
-
-    //     val blockVal = data.memberGet("lensBlock");
-    //     if (!isNull(blockVal)) lensBlock = blockVal as string;
-
-    //     val multiVal = data.memberGet("outputMultiplier");
-    //     if (!isNull(multiVal)) outputMultiplier = multiVal as int;
-
-    //     val speedVal = data.memberGet("Upgrade_Speed");
-    //     if (!isNull(speedVal)) Upgrade_Speed_Amount = speedVal as int;
-
-    //     val fortuneVal = data.memberGet("Upgrade_Fortune");
-    //     if (!isNull(fortuneVal)) Upgrade_Fortune_Amount = fortuneVal as int;
-        
-    // }
-    // ==================改成全局函数==================
+    
     var lensMeta = Get_CustomData_int(data, "lensMeta", -1);
     var lensBlock = Get_CustomData_string(data, "lensBlock", "");
     var outputMultiplier = Get_CustomData_int(data, "outputMultiplier", 0);
-    var Upgrade_Speed_Amount = Get_CustomData_int(data, "Upgrade_Speed", 0);
     var Upgrade_Fortune_Amount = Get_CustomData_int(data, "Upgrade_Fortune", 0);
-    // ==================改成全局函数==================
-
-    // ---- 判断透镜类型并获取颜色名称 ----
-    var colorName = "§c未检测到透镜";
+    val lensKey = "gui.skt.modularmachinery." + MACHINE + ".lens.";
+    val baseKey = "gui.skt.modularmachinery." + MACHINE + ".";
+    
+    var colorName = game.localize(lensKey + "none");
     var hasLens = false;
-
+    
     if (lensBlock == "environmentaltech:laser_lens_colored") {
-        // 标准颜色透镜 (meta 0~15)
         if (lensMeta >= 0 && lensMeta <= 15) {
-            colorName = colorNames[lensMeta];   // 使用 colorNames 数组
+            colorName = game.localize(lensKey + "colored." + lensMeta);
             hasLens = true;
         } else {
-            colorName = "§c未知颜色 (meta=" + lensMeta + ")";
+            colorName = game.localize(lensKey + "unknown").replace("%meta%", "" + lensMeta);
         }
     } else if (lensBlock == "environmentaltech:laser_lens_crystal") {
-        colorName = "水晶";
+        colorName = game.localize(lensKey + "crystal");
         hasLens = true;
-    } else if( lensBlock == "divinerpg:mortum_log") {
-        colorName = "原木";
+    } else if (lensBlock == "divinerpg:mortum_log") {
+        colorName = game.localize(lensKey + "log");
         hasLens = true;
-    } else if( lensBlock == "botania:pylon")&&(lensMeta == 1) {
-        colorName = "树苗";
+    } else if (lensBlock == "botania:pylon" && lensMeta == 1) {
+        colorName = game.localize(lensKey + "sapling");
         hasLens = true;
-    } else if( lensBlock == "botania:pylon")&&(lensMeta == 0) {
-        colorName = "树叶";
+    } else if (lensBlock == "botania:pylon" && lensMeta == 0) {
+        colorName = game.localize(lensKey + "leaves");
         hasLens = true;
-    } else if( lensBlock == "botania:bifrostperm") {
-        colorName = "鲜花";
+    } else if (lensBlock == "botania:bifrostperm") {
+        colorName = game.localize(lensKey + "flower");
         hasLens = true;
     } else if (lensBlock == "minecraft:hay_block") {
-        colorName = "食物";
+        colorName = game.localize(lensKey + "food");
         hasLens = true;
     } else if (lensBlock == "contenttweaker:alchemical_crystal") {
-        colorName = "种子";
+        colorName = game.localize(lensKey + "seed");
         hasLens = true;
     } else if (lensBlock == "minecraft:grass") {
-        colorName = "植物";
+        colorName = game.localize(lensKey + "plant");
         hasLens = true;
     } else {
-        colorName = "§c未检测到有效透镜";
+        colorName = game.localize(lensKey + "invalid");
     }
-    // ---- 构建显示信息 ----
-    var extra = event.extraInfo;
-    if (isNull(extra)) extra = [] as string[];
-
-    extra += "§3=======/§9深度虚空采掘机§3/=======";
-    extra += "§a当前透镜：§f§l" + colorName;
-    // 如果检测到有效透镜，显示加成提示
+    
+    if (outputMultiplier == 0) {
+        outputMultiplier = 1;
+    }
+    
+    var info as string[] = [];
+    
+    info += game.localize(baseKey + "1");
+    info += game.localize(baseKey + "2").replace("%lens%", colorName);
     if (hasLens) {
-        extra += "§a对应颜色水晶/矿石权重 §b× 50";
+        info += game.localize(baseKey + "3_has_lens");
     } else {
-        extra += "§a未放置有效透镜，无额外权重加成";
+        info += game.localize(baseKey + "3_no_lens");
     }
-    // extra += "§a速度升级数量：§b" + Upgrade_Speed_Amount + "/16";
-    extra += "§a时运升级数量：§b" + Upgrade_Fortune_Amount + "/16";
-    if(outputMultiplier==0){
-        outputMultiplier=1;
-    }
-    // var speedFactorDisplay = 1.0;
-    // if (!isNull(data)) {
-    //     val sf = data.memberGet("SpeedFactor") as float;
-    //     if (!isNull(sf)) speedFactorDisplay = sf;
-    // }
-    // extra += "§a当前速度：§b" + (speedFactorDisplay * 100) + "%";
-    extra += "§a当前产出倍率：§b" + (outputMultiplier) + " x";
-    event.extraInfo = extra;
+    info += game.localize(baseKey + "4").replace("%s%", "" + Upgrade_Fortune_Amount);
+    info += game.localize(baseKey + "5").replace("%multiplier%", "" + outputMultiplier);
+    
+    event.extraInfo = info;
 });
 
 val fortuneUpgradeRecipe = RecipeBuilder.newBuilder("upgrade_for_deep_miner_fortune", MACHINE, 1);
 fortuneUpgradeRecipe
     .addItemInput(<environmentaltech:modifier_luck>)
     .addPreCheckHandler(function(event as RecipeCheckEvent) {
-        // 读取当前时运升级数，默认 0，无需判空
         val fortune = Get_CustomData_int(event.controller.customData, "Upgrade_Fortune", 0);
         if (fortune >= 16) {
-            event.setFailed("§c时运升级已满！");
+            event.setFailed(game.localize("gui.skt.modularmachinery." + MACHINE + ".error.fortune_max"));
         }
     })
     .addFactoryFinishHandler(function(event as FactoryRecipeFinishEvent) {
@@ -572,28 +523,22 @@ fortuneUpgradeRecipe
         var data = ctrl.customData;
         if (isNull(data)) data = {} as IData;
 
-        // 读取当前值（默认 0）
         val currentFortune = Get_CustomData_int(data, "Upgrade_Fortune", 0);
         val currentMultiplier = Get_CustomData_int(data, "outputMultiplier", 0);
 
         val newFortune = currentFortune + 1;
         val newMultiplier = currentMultiplier + 2;
 
-        // 一次性更新两个字段
         data = data + {
             "Upgrade_Fortune": newFortune,
             "outputMultiplier": newMultiplier
         } as IData;
         ctrl.customData = data;
     })
-    .addRecipeTooltip("§a消耗一个§6幸运强化部件§a", "增加 §61§a 级时运升级", "最大 §616§a 级")
-    .setThreadName("升级核心")
+    .addRecipeTooltip(
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".upgrade_for_deep_miner_fortune.1"),
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".upgrade_for_deep_miner_fortune.2"),
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".upgrade_for_deep_miner_fortune.3")
+    )
+    .setThreadName(threadUpgradeName)
     .build();
-
-<divinerpg:mortum_log>.addTooltip(format.gold("特殊深度虚空采掘透镜：原木"));
-<botania:pylon:1>.addTooltip(format.gold("特殊深度虚空采掘透镜：树苗"));
-<botania:pylon>.addTooltip(format.gold("特殊深度虚空采掘透镜：树叶"));
-<botania:bifrostperm>.addTooltip(format.gold("特殊深度虚空采掘透镜：鲜花"));
-<minecraft:hay_block>.addTooltip(format.gold("特殊深度虚空采掘透镜：食物"));
-<contenttweaker:alchemical_crystal>.addTooltip(format.gold("特殊深度虚空采掘透镜：种子"));
-<minecraft:grass>.addTooltip(format.gold("特殊深度虚空采掘透镜：植物"));

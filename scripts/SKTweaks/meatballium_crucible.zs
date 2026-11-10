@@ -7,7 +7,6 @@ import mods.modularmachinery.MMEvents;
 import mods.modularmachinery.ControllerGUIRenderEvent;
 
 MachineModifier.setInternalParallelism("meatballium_crucible", 256);
-<modularmachinery:meatballium_crucible_controller>.addTooltip(format.gold("内置额外256并行！"));
 
 var MachineName = "meatballium_crucible";
 val recipes = [

@@ -1,0 +1,8 @@
+1.4.2也能用
+1.4.5没有mek会导致启动失败
+https://www.mcmod.cn/class/27593.html
+
+// english
+1.4.2 is effective
+1.4.5 is not unless you install mekanism
+https://www.curseforge.com/minecraft/mc-mods/modularmachinery-community-edition-complement

@@ -18,26 +18,12 @@ import crafttweaker.item.IItemStack;
 
 var MACHINE = "definer_three_sk";
 MachineModifier.setMaxThreads(MACHINE, 0);
-val threadA = FactoryRecipeThread.createCoreThread("§e再定义器");
+val threadName = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.definer");
+val threadA = FactoryRecipeThread.createCoreThread(threadName);
 MachineModifier.addCoreThread(MACHINE, threadA);
 var definer_sk_1 = RecipeBuilder.newBuilder("definer_sk_1_recipe",MACHINE,200);
 definer_sk_1
   .addEnergyPerTickInput(100000000)
-//   .addStartHandler(function(event as RecipeCheckEvent) {
-//             val ctrl = event.controller;
-//             val world = ctrl.world;
-//             val pos = ctrl.pos;
-//             if (Math.random() < 0.2){
-//                 var offsetY = 0;
-//                 if (Math.random() < 0.5) {
-//                     offsetY = 4;
-//                 } else {
-//                     offsetY = 6;
-//                 }
-//                 val targetPos = pos.add(0, offsetY, 4);
-//                 world.setBlockState(<blockstate:contenttweaker:defined_block>,targetPos);
-//             }
-//         })
   .addFactoryStartHandler(function(event as FactoryRecipeStartEvent) {
       val ctrl = event.controller;
       val world = ctrl.world;
@@ -59,7 +45,7 @@ definer_sk_1
   .addItemOutput(<contenttweaker:defined_ingot>*64)
   .addFluidOutput(<liquid:messy_rainbow_fluid>*1000)
   .addFluidOutput(<liquid:strange_matter>*500)
-  .addRecipeTooltip("§c配方§e可能会§c导致机器堵塞！§r")
+  .addRecipeTooltip(game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".definer_sk_1_recipe.1"))
   .setMaxThreads(1)
   .build();
 
@@ -88,7 +74,10 @@ definer_sk_2
   .addItemOutput(<contenttweaker:defined_ingot>*512)
   .addFluidOutput(<liquid:strange_matter>*2000)
   .addFluidOutput(<liquid:unholy_radioactive_mix>*1000)
-  .addRecipeTooltip("维度要求：§b炼金界§r","§c配方§e可能会§c导致机器堵塞！§r")
+  .addRecipeTooltip(
+      game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".definer_sk_2_recipe.1"),
+      game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".definer_sk_2_recipe.2")
+  )
   .setMaxThreads(1)
   .build();
 
@@ -103,6 +92,9 @@ definer_sk_3
   .addItemOutput(<contenttweaker:defined_ingot>*2048)
   .addFluidOutput(<liquid:fractallite_halite>*144)
   .addFluidOutput(<liquid:infinitely_unholy_radioactive_mix>*1000)
-  .addRecipeTooltip("维度要求：§b叁壹界§r","§c配方§e不会§c导致机器堵塞！§r")
+  .addRecipeTooltip(
+      game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".definer_sk_3_recipe.1"),
+      game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".definer_sk_3_recipe.2")
+  )
   .setMaxThreads(1)
   .build();

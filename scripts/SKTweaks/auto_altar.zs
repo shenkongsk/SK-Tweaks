@@ -6,8 +6,6 @@ import mods.modularmachinery.RecipeModifierBuilder;
 import mods.modularmachinery.MachineModifier;
 
 MachineModifier.setInternalParallelism("auto_altar", 4);
-<modularmachinery:auto_altar_controller>.addTooltip(format.gold("内置额外4并行！"));
-
 // RecipeBuilder.newBuilder("auto_altar", "auto_altar", 20)
 //     .addItemInputs(
 //         <ore:runeWaterB>*1, 

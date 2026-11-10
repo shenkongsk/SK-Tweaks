@@ -11,18 +11,18 @@ import crafttweaker.world.IBlockPos;
 
 val MACHINE = "alfheim_portal";
 MachineModifier.setMaxThreads("alfheim_portal", 0);
-val threadA = FactoryRecipeThread.createCoreThread("§a精灵老王");
-val threadB = FactoryRecipeThread.createCoreThread("§b精灵老李");
-val threadC = FactoryRecipeThread.createCoreThread("§c精灵老张");
+val threadWang = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.wang");
+val threadLi = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.li");
+val threadZhang = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.zhang");
+val threadA = FactoryRecipeThread.createCoreThread(threadWang);
+val threadB = FactoryRecipeThread.createCoreThread(threadLi);
+val threadC = FactoryRecipeThread.createCoreThread(threadZhang);
 val threadD = FactoryRecipeThread.createCoreThread("? ? ?");
 MachineModifier.addCoreThread(MACHINE, threadA);
 MachineModifier.addCoreThread(MACHINE, threadB);
 MachineModifier.addCoreThread(MACHINE, threadC);
 MachineModifier.addCoreThread(MACHINE, threadD);
 MachineModifier.setInternalParallelism("alfheim_portal", 512);
-<modularmachinery:alfheim_portal_factory_controller>.addTooltip(format.gold("内置额外512并行！"));
-<modularmachinery:alfheim_portal_factory_controller>.addTooltip(format.gold("有3位精灵愿意和你交易！"));
-
 
 
 var elf_dimension = RecipeBuilder.newBuilder("elf_portal_activate",MACHINE,120000);
@@ -281,7 +281,7 @@ for i, recipe in recipes {
 RecipeBuilder.newBuilder("explosive_recipe", "alfheim_portal", 20, 1, true)
     .addItemInput(<minecraft:bread>)
     .addEnergyPerTickInput(500000)
-    .addItemOutput(<erebus:dung>.withTag({display: {Lore: ["§4扔你*面包呢"], Name: "§l§c粪便"}}))
+    .addItemOutput(<erebus:dung>)
     .addFactoryFinishHandler(function(event as FactoryRecipeFinishEvent) {
         val ctrl = event.controller;
         val world = ctrl.world;

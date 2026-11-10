@@ -12,21 +12,8 @@ import crafttweaker.item.IIngredient;
 import crafttweaker.liquid.ILiquidStack;
 
 val MACHINE = "quantum_catalytic_reactor_array";
-MachineModifier.setMaxThreads("quantum_catalytic_reactor_array", 0);
-val threadA = FactoryRecipeThread.createCoreThread("§9催化核心I");
-val threadB = FactoryRecipeThread.createCoreThread("§9催化核心II");
-val threadC = FactoryRecipeThread.createCoreThread("§9催化核心III");
-val threadD = FactoryRecipeThread.createCoreThread("§9催化核心IV");
-val threadE = FactoryRecipeThread.createCoreThread("§9催化核心V");
-MachineModifier.addCoreThread(MACHINE, threadA);
-MachineModifier.addCoreThread(MACHINE, threadB);
-MachineModifier.addCoreThread(MACHINE, threadC);
-MachineModifier.addCoreThread(MACHINE, threadD);
-MachineModifier.addCoreThread(MACHINE, threadE);
+MachineModifier.setMaxThreads("quantum_catalytic_reactor_array", 5);
 MachineModifier.setInternalParallelism("quantum_catalytic_reactor_array", 256);
-<modularmachinery:quantum_catalytic_reactor_array_factory_controller>.addTooltip(format.gold("内置额外256并行！"));
-<modularmachinery:quantum_catalytic_reactor_array_factory_controller>.addTooltip(format.gold("内置5线程"));
-<modularmachinery:quantum_catalytic_reactor_array_factory_controller>.addTooltip(format.gold("3x3的龙研能量核心稳定器可能需手动放置"));
 // 输入
 // ============================================
 var Recipe_Input_Item = [
@@ -61,6 +48,10 @@ var Recipe_Input_Item = [
     [
         <avaritia:resource:2>*2,
         <ore:ingotLithium>*3
+    ],
+    [
+        <ore:blockBoron>*167,
+        <ore:dustVilliaumite>*999
     ]
 ];
 var Recipe_Input_Fluid = [
@@ -94,7 +85,10 @@ var Recipe_Input_Fluid = [
         <liquid:plasma>*120
     ],
     [] as ILiquidStack[],
-    [] as ILiquidStack[]
+    [] as ILiquidStack[],
+    [
+        <liquid:water>*9999000
+    ]
 ];
 // ============================================
 // 输出
@@ -116,8 +110,8 @@ var Recipe_Output_Item = [
     [] as IIngredient[],
     [
         <nuclearcraft:lithium:2>*8
-    ]
-
+    ],
+    [] as IIngredient[]
 ];
 var Recipe_Output_Fluid = [
     [
@@ -178,44 +172,27 @@ var Recipe_Output_Fluid = [
     ],
     [
         <liquid:decomposed_matter>*100
-    ]
+    ],
+    [
+        <liquid:borax_solution>*499500,
+        <liquid:hydrofluoric_acid>*1500000,
+        <liquid:hydrogen>*4500000
+    ],
 ];
-// ============================================
-// 时间和能量
-// ============================================
-// var Recipe_Consume_Time = [
-//     -1,-1,-1,-1
-// ];
-// var Recipe_Energy_Input = [
-//     -1,-1,-1,-1
-// ];
-// ============================================
 for i in 0 to Recipe_Input_Item.length{
     var Time_Consume = 200;
     var Energy_Input = 8192000;
-    
-    // if (Recipe_Consume_Time.length > i && Recipe_Consume_Time[i] > 0) {
-    //     Time_Consume = Recipe_Consume_Time[i];
-    // }
-    // if (Recipe_Energy_Input.length > i && Recipe_Energy_Input[i] > 0) {
-    //     Energy_Input = Recipe_Energy_Input[i];
-    // }
     Recipe_Builder_SK_Chance(
         "quantum_catalytic_reactor_array_recipe_" + i,
         MACHINE,
-        // item inputs - chances
         Recipe_Input_Item[i],
         [],
-        // fluid inputs - chances
         Recipe_Input_Fluid[i],
         [],
-        // outputs - chances
         Recipe_Output_Item[i],
         [],
-        // fluid outputs - chances
         Recipe_Output_Fluid[i],
         [],
-        // time, energy input, energy output
         Time_Consume,
         Energy_Input,
         0

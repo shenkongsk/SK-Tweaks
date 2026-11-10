@@ -20,17 +20,8 @@ import crafttweaker.liquid.ILiquidStack;
 
 
 val MACHINE = "draconic_mythical_infusion";
-MachineModifier.setMaxThreads("draconic_mythical_infusion",0);
-val threadA = FactoryRecipeThread.createCoreThread("§e觉醒聚合器I");
-val threadB = FactoryRecipeThread.createCoreThread("§e觉醒聚合器II");
-val threadC = FactoryRecipeThread.createCoreThread("§e觉醒聚合器III");
-MachineModifier.addCoreThread(MACHINE, threadA);
-MachineModifier.addCoreThread(MACHINE, threadB);
-MachineModifier.addCoreThread(MACHINE, threadC);
+MachineModifier.setMaxThreads("draconic_mythical_infusion",4);
 MachineModifier.setInternalParallelism("draconic_mythical_infusion", 64);
-<modularmachinery:draconic_mythical_infusion_factory_controller>.addTooltip(format.gold("内置额外64并行！"));
-<modularmachinery:draconic_mythical_infusion_factory_controller>.addTooltip(format.gold("内置额外3线程！"));
-<modularmachinery:draconic_mythical_infusion_factory_controller>.addTooltip(format.gold("3x3的龙研能量核心稳定器可能需手动放置"));
 
 function Draconic_Fusion_Recipe_Builder(
     recipeName as string,

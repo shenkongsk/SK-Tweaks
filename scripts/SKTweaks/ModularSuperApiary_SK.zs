@@ -10,7 +10,6 @@ function Recipe_Builder_SK_Apiary(
     recipeName as string,
     inputs as crafttweaker.item.IIngredient[],
     outputs as crafttweaker.item.IIngredient[]
-    // fluidOutputs as crafttweaker.liquid.ILiquidStack[]
 ) as void 
 {
     val builder = RecipeBuilder.newBuilder(recipeName, "sacred_cinders_apiary", 10);

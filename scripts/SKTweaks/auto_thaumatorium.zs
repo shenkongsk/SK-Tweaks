@@ -3,7 +3,6 @@ import mods.modularmachinery.FactoryRecipeThread;
 import mods.modularmachinery.FactoryRecipeFinishEvent;
 import mods.modularmachinery.RecipeCheckEvent;
 import mods.modularmachinery.RecipeAdapterBuilder;
-// import mods.modularmachinery.RecipeModifierBuilder;
 import mods.modularmachinery.MachineModifier;
 import mods.modularmachinery.RecipeBuilder;
 import mods.modularmachinery.MMEvents;
@@ -13,7 +12,6 @@ import crafttweaker.liquid.ILiquidStack;
 
 
 MachineModifier.setInternalParallelism("auto_thaumatorium", 256);
-<modularmachinery:auto_thaumatorium_controller>.addTooltip(format.gold("内置256并行！"));
 RecipeAdapterBuilder.create("modularmachinery:auto_thaumatorium", "thaumcraft:crucible").build();
 
 function Thaumatorium_Recipe_Builder(

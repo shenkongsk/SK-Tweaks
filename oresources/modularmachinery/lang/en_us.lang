@@ -45,9 +45,382 @@ modularmachinery.gate_of_rainboom=§d§lGate Of RainBoom
 modularmachinery.harmony_resonator=§aHarmony Resonator
 modularmachinery.recursive_fusion_core=§aRecursive Fusion Core
 modularmachinery.slayed_spire=§4§lSlayed Spire
-modularmachinery.taint_resonator=§5TaintResonator
+modularmachinery.taint_resonator=§5Taint Resonator
 modularmachinery.the_sevens=§dThe Sevens
 modularmachinery.totally_real_tardis_structure=Totally Real TARDIS Structure
-modularmachinery.dream_energy_core=§bDream§aEnergy Core
+modularmachinery.dream_energy_core=§bDream §aEnergy Core
 modularmachinery.large_fridge=§bSlightly-Larger Fridge
 modularmachinery.astral_compressor=§bAstral Compressor
+
+# tooltips
+tooltip.skt.modularmachinery.alfheim_portal_factory_controller.1=§6Default Parallelism: 512
+tooltip.skt.modularmachinery.alfheim_portal_factory_controller.2=§63 elves are willing to trade with you!
+tooltip.skt.modularmachinery.auto_altar_controller.1=§6Default Parallelism: 4
+tooltip.skt.modularmachinery.auto_thaumatorium_controller.1=§6Default Parallelism: 256
+tooltip.skt.modularmachinery.blood_abyss_altar_factory_controller.1=§6Default Parallelism: 1024
+tooltip.skt.modularmachinery.blood_abyss_altar_factory_controller.2=§6Normal Thread Count: 10
+tooltip.skt.modularmachinery.blood_abyss_altar_factory_controller.3=§cWhen forming the machine, Chaotic Draconium Blocks may be replaced by normal Draconium Blocks, causing structure failure!
+tooltip.skt.modularmachinery.blood_abyss_altar_factory_controller.4=§cPlease replace them manually!
+tooltip.skt.modularmachinery.carpet_duplicator_1000_factory_controller.1=§4Why do you need this?
+tooltip.skt.modularmachinery.dimension_drill_factory_controller.1=§6Default Parallelism: 32
+tooltip.skt.modularmachinery.dimension_drill_factory_controller.2=§4This fxxking thing cannot read ore veins in the Overworld!
+tooltip.skt.modularmachinery.dimension_drill_factory_controller.3=§4Ore veins will only show after the recipe runs once!
+tooltip.skt.modularmachinery.draconic_mythical_infusion_factory_controller.1=§6Default Parallelism: 64
+tooltip.skt.modularmachinery.draconic_mythical_infusion_factory_controller.2=§6Normal Thread Count: 4
+tooltip.skt.modularmachinery.draconic_mythical_infusion_factory_controller.3=§cThe 3×3 Energy Core Stabilizer may need manual placement!
+tooltip.skt.modularmachinery.fluix_reactor_factory_controller.1=§6Default Parallelism: 64
+tooltip.skt.modularmachinery.fluix_reactor_factory_controller.2=§6Normal Thread Count: 3
+tooltip.skt.modularmachinery.infinite_recursive_factory_factory_controller.1=§6Default Parallelism: 256
+tooltip.skt.modularmachinery.infinite_recursive_factory_factory_controller.2=§6Normal Thread Count: 32
+tooltip.skt.modularmachinery.infinite_recursive_factory_factory_controller.3=§cParallelism can be upgraded via §6[Cosmic Balance]§c!
+tooltip.skt.modularmachinery.infinite_recursive_factory_factory_controller.4=§cMax§6 4194304§c parallelism!
+tooltip.skt.modularmachinery.infinite_recursive_factory_factory_controller.5=§4Parallel Controllers placed inside the machine structure §4§lhave no effect
+tooltip.skt.modularmachinery.large_scale_chicken_farm_factory_controller.1=§6Normal Thread Count: 32
+tooltip.skt.modularmachinery.large_scale_chicken_farm_factory_controller.2=§cIf you are using §6MMCE Addition
+tooltip.skt.modularmachinery.large_scale_chicken_farm_factory_controller.3=§cThen you probably do not need this machine... or do you?
+tooltip.skt.modularmachinery.large_scale_essentia_crystallizer_factory_controller.1=§6Normal Thread Count: 53
+tooltip.skt.modularmachinery.large_scale_hypergrowth_insolator_factory_controller.1=§6Normal Thread Count: 32
+tooltip.skt.modularmachinery.machine_daisy_controller.1=§6Default Parallelism: 64
+tooltip.skt.modularmachinery.machine_daisy_controller.2=§cDo not place blocks above Enchanted Soil!
+tooltip.skt.modularmachinery.machine_mana_pool_controller.1=§6Default Parallelism: 256
+tooltip.skt.modularmachinery.magic_vat_factory_controller.1=§6Default Parallelism: 4
+tooltip.skt.modularmachinery.magic_vat_factory_controller.2=§6Normal Thread Count: 4
+tooltip.skt.modularmachinery.meatballium_crucible_controller.1=§6Default Parallelism: 256
+tooltip.skt.modularmachinery.mechanized_essentia_smeltery_controller.1=§cIf the mechanized essentia output hatch shows invalid input/output hatch when placed,
+tooltip.skt.modularmachinery.mechanized_essentia_smeltery_controller.2=§cConnect the it to your AE network!
+tooltip.skt.modularmachinery.deep_void_excavator_factory_controller.1=§cLenses can be placed on futura blocks (ME Controller)
+tooltip.skt.modularmachinery.deep_void_excavator_factory_controller.2=§eSearch for special lenses: §6Special Deep Void Excavation Lenses
+tooltip.skt.modularmachinery.large_fridge_factory_controller.1=§cCoolant can only be input from the back!
+tooltip.skt.modularmachinery.numeron_network_factory_controller.1=§6Default Parallelism: 256
+tooltip.skt.modularmachinery.numeron_network_factory_controller.2=§6Normal Thread Count: 64
+tooltip.skt.modularmachinery.numeron_network_factory_controller.3=§aSubmodules can be installed for upgrades
+tooltip.skt.modularmachinery.numeron_network_factory_controller.4=§aSubmodule machines must form structure at designated positions
+tooltip.skt.modularmachinery.numeron_network_factory_controller.5=§aSubmodule positions can be viewed via hints on the main controller structure
+tooltip.skt.modularmachinery.numeron_network_factory_controller.6=§c(Beacon Base Block)
+tooltip.skt.modularmachinery.mythic_fractal_core_1_factory_controller.1=§c『Numeron Network Submodule — §6First-Order Mythic Resonance Module§c』
+tooltip.skt.modularmachinery.mythic_fractal_core_1_factory_controller.2=§cMachine facing must match the main controller for proper structure formation!
+tooltip.skt.modularmachinery.mythic_fractal_core_1_factory_controller.3=§6Power Consumption × 0.05 Speed × 20
+tooltip.skt.modularmachinery.mythic_fractal_core_2_factory_controller.1=§c『Numeron Network Submodule — §6Second-Order Mythic Resonance Module§c』
+tooltip.skt.modularmachinery.mythic_fractal_core_2_factory_controller.2=§cMachine facing must match the main controller for proper structure formation!
+tooltip.skt.modularmachinery.mythic_fractal_core_2_factory_controller.3=§6Allows byproduct production
+tooltip.skt.modularmachinery.mythic_fractal_core_3_factory_controller.1=§c『Numeron Network Submodule — §6Third-Order Mythic Resonance Module§c』
+tooltip.skt.modularmachinery.mythic_fractal_core_3_factory_controller.2=§cMachine facing must match the main controller for proper structure formation!
+tooltip.skt.modularmachinery.mythic_fractal_core_3_factory_controller.3=§6Parallelism × 16 Main Product Output × 16
+tooltip.skt.modularmachinery.mythic_fractal_core_4_factory_controller.1=§c『Numeron Network Submodule — §6Fourth-Order Mythic Resonance Module§c』
+tooltip.skt.modularmachinery.mythic_fractal_core_4_factory_controller.2=§cMachine facing must match the main controller for proper structure formation!
+tooltip.skt.modularmachinery.mythic_fractal_core_4_factory_controller.3=§6Byproduct Output × 8
+tooltip.skt.modularmachinery.mythic_fractal_core_5_factory_controller.1=§c『Numeron Network Submodule — §6Fifth-Order Mythic Resonance Module§c』
+tooltip.skt.modularmachinery.mythic_fractal_core_5_factory_controller.2=§cMachine facing must match the main controller for proper structure formation!
+tooltip.skt.modularmachinery.mythic_fractal_core_5_factory_controller.3=§6Power Consumption × 0.05 Speed × 2 Parallelism × 256
+tooltip.skt.modularmachinery.quantum_catalytic_reactor_array_factory_controller.1=§6Default Parallelism: 256
+tooltip.skt.modularmachinery.quantum_catalytic_reactor_array_factory_controller.2=§6Normal Thread Count: 5
+tooltip.skt.modularmachinery.quantum_catalytic_reactor_array_factory_controller.3=§cThe 3×3 Energy Core Stabilizer may need manual placement!
+tooltip.skt.modularmachinery.solar_array_controller.1=§6[Can be connected to §aDream §bEnergy Core§6]
+tooltip.skt.modularmachinery.solar_array_controller.2=§cSolar generators and acceleration configs can be installed
+tooltip.skt.modularmachinery.solar_array_controller.3=§cPower generation of solar generators stacks
+tooltip.skt.modularmachinery.solar_array_controller.4=§cExcessive power generation per tick may cause malfunction!!
+tooltip.skt.modularmachinery.solar_array_controller.5=§cYou may need to re-input materials after rejoining the world for correct output
+tooltip.skt.modularmachinery.solar_array_controller.6=§cRe-placing the controller also works
+tooltip.skt.modularmachinery.dream_energy_core_factory_controller.1=§cFor energy storage
+tooltip.skt.modularmachinery.dream_energy_core_factory_controller.2=§cUse Smart Data Interface to configure input and output
+tooltip.skt.modularmachinery.dream_energy_core_factory_controller.3=§cStores §4§lNearly Infinite §cRF!
+tooltip.skt.modularmachinery.dream_energy_core_factory_controller.4=§aThanks to Hikari_Nova for authorization!
+tooltip.skt.modularmachinery.mechanized_coop_controller.1=§cNew feature of §6MMCE Addition！
+tooltip.skt.modularmachinery.mechanized_coop_controller.2=§cRecipes with no consumption can merge outputs!
+tooltip.skt.modularmachinery.mechanized_coop_controller.3=§cAllows the coop to "multithread"!
+tooltip.skt.modularmachinery.gate_of_rainboom_factory_controller.1=§6Default Parallelism: 512
+tooltip.skt.modularmachinery.gate_of_rainboom_factory_controller.2=§6Normal Thread Count: 4
+
+# 地毯复制 (Carpet Duplication)
+gui.skt.modularmachinery.carpet_duplicator_1000.1=§aCurrent Output: §f%color% Carpet §a× §f%count%
+
+# 无尽探求之脑 (Infinite Seeker Brain in a Vat)
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.1=§3║§6✦§b §9§lInfinite Seeker Brain §f| §7v1.0 
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.2=§3║§d▸ Nutrient: §e%s / 1000000
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.3=§3║§b▸ Recursive Inquiring Matter: §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.4=§3║§b▸ Thel: §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.5=§3║§b▸ Ahkrast Korvalain: §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.6=§3║§b▸ Verdith Anath: §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.7=§3║§b▸ Omtose Phellack: §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.8=§3║§b▸ Donaeth Rusen: §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.9=§3║§b▸ Tellan: §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.10=§3║§b▸ Kurald Thyrllan: §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.11=§3║§b▸ Kurald Emurlahn: §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.12=§3║§b▸ Kurald Galain: §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.13=§3║§b▸ Starvald Demelain: §e%sx
+
+# 维度钻探机 (Dimension Drill)
+gui.skt.modularmachinery.dimension_drill.1=§9Current Chunk Vein: §a%s
+gui.skt.modularmachinery.dimension_drill.preview.name=§d§lVein Mining
+gui.skt.modularmachinery.dimension_drill.preview.lore.1=§6This machine generates outputs based on the §4§lvein of Immersive Engineering 
+gui.skt.modularmachinery.dimension_drill.preview.lore.2=§6If there is no vein, it generates cobblestone
+
+# 寰宇递归工厂 (Cosmic Recursive Factory)
+gui.skt.modularmachinery.infinite_recursive_factory.1=§3║§6✦ §9§lInfinite§3§lRecursive§b§lFactory §f| §7v1.0
+gui.skt.modularmachinery.infinite_recursive_factory.2=§3║§b▸ Parallelism Upgrades: §a%upgrades%
+gui.skt.modularmachinery.infinite_recursive_factory.3=§3║§b▸ Current Max Parallel: §a%max%§e / 4194304
+
+# Deep Void Excavator
+gui.skt.modularmachinery.deep_void_excavator.1=§3║§6✦ §9Deep Void Excavator
+gui.skt.modularmachinery.deep_void_excavator.2=§aCurrent Lens: §f§l%lens%
+gui.skt.modularmachinery.deep_void_excavator.3_has_lens=§aCorresponding Weight §b× 50
+gui.skt.modularmachinery.deep_void_excavator.3_no_lens=§aNo valid lens placed, no extra weight bonus
+gui.skt.modularmachinery.deep_void_excavator.4=§aFortune Upgrades: §b%s% / 16
+gui.skt.modularmachinery.deep_void_excavator.5=§aCurrent Output Multiplier: §b%multiplier% x
+gui.skt.modularmachinery.deep_void_excavator.lens.none=§cNo Lens Detected
+gui.skt.modularmachinery.deep_void_excavator.lens.invalid=§cNo Valid Lens Detected
+gui.skt.modularmachinery.deep_void_excavator.lens.unknown=§cUnknown Color (meta=%meta%)
+gui.skt.modularmachinery.deep_void_excavator.lens.crystal=Crystal
+gui.skt.modularmachinery.deep_void_excavator.lens.log=Log
+gui.skt.modularmachinery.deep_void_excavator.lens.sapling=Sapling
+gui.skt.modularmachinery.deep_void_excavator.lens.leaves=Leaves
+gui.skt.modularmachinery.deep_void_excavator.lens.flower=Flower
+gui.skt.modularmachinery.deep_void_excavator.lens.food=Food
+gui.skt.modularmachinery.deep_void_excavator.lens.seed=Seed
+gui.skt.modularmachinery.deep_void_excavator.lens.plant=Plant
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.0=White
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.1=Orange
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.2=Magenta
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.3=Light Blue
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.4=Yellow
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.5=Lime
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.6=Pink
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.7=Gray
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.8=Light Gray
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.9=Cyan
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.10=Purple
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.11=Blue
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.12=Brown
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.13=Green
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.14=Red
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.15=Black
+gui.skt.modularmachinery.deep_void_excavator.thread.upgrade=Upgrade Core
+gui.skt.modularmachinery.deep_void_excavator.thread.deep_mining=Deep Void Excavation Core
+gui.skt.modularmachinery.deep_void_excavator.error.no_weight=§cNo available output weights
+gui.skt.modularmachinery.deep_void_excavator.error.random_fail=§cRandom selection failed
+gui.skt.modularmachinery.deep_void_excavator.error.fortune_max=§cFortune upgrade is maxed out!
+gui.skt.modularmachinery.deep_void_excavator.preview.name=§bVoid Mining
+gui.skt.modularmachinery.deep_void_excavator.preview.lore=§eMines in different modes based on the inserted void miner
+recipetooltip.skt.modularmachinery.deep_void_excavator.upgrade_for_deep_miner_fortune.1=§aConsumes one §6Luck Modifier§a
+recipetooltip.skt.modularmachinery.deep_void_excavator.upgrade_for_deep_miner_fortune.2=Increases §61§a Fortune Upgrade level
+recipetooltip.skt.modularmachinery.deep_void_excavator.upgrade_for_deep_miner_fortune.3=Max level: §616
+
+# 稍微大一点的冰箱 (Slightly Larger Fridge)
+gui.skt.modularmachinery.large_fridge.1=§3║§6✦§b Slightly Larger Fridge §f| §7v1.0
+gui.skt.modularmachinery.large_fridge.2=§3║§b▸§a Cold Value §f: §9%coolant%
+gui.skt.modularmachinery.large_fridge.thread.coolant=Coolant Module
+gui.skt.modularmachinery.large_fridge.error.not_enough_coolant=§cNot enough cold value!
+gui.skt.modularmachinery.large_fridge.error.coolant_full=§cCold storage has reached its limit!
+recipetooltip.skt.modularmachinery.large_fridge.item_input.1=§9[Cooling Module]
+recipetooltip.skt.modularmachinery.large_fridge.item_input.2=Requires §9 %amount% §r cold value
+recipetooltip.skt.modularmachinery.large_fridge.fluid_input.1=§b[Liquid Coolant Input]
+recipetooltip.skt.modularmachinery.large_fridge.fluid_input.2=§rInput §6%s%§r,
+recipetooltip.skt.modularmachinery.large_fridge.fluid_input.3=§rProvides §9%amount% §rpoints of §b§lCold Value
+
+
+
+# 源数网络 (Numeron Network)
+gui.skt.modularmachinery.numeron_network.title=§3║§5✦§d Numeron Network §f| §7v1.0
+gui.skt.modularmachinery.numeron_network.main=§3║§b▸ §7Main Structure: §r%status%
+gui.skt.modularmachinery.numeron_network.extra_1=§3║§b▸ §e1st Mythic Shell: §r%status%
+gui.skt.modularmachinery.numeron_network.extra_2=§3║§b▸ §e2nd Mythic Shell: §r%status%
+gui.skt.modularmachinery.numeron_network.extra_3=§3║§b▸ §e3rd Mythic Shell: §r%status%
+gui.skt.modularmachinery.numeron_network.extra_4=§3║§b▸ §e4th Mythic Shell: §r%status%
+gui.skt.modularmachinery.numeron_network.extra_5=§3║§b▸ §e5th Mythic Shell: §r%status%
+gui.skt.modularmachinery.numeron_network.energy=§3║§b▸ §6Energy Upgrade: §r%energy%x
+gui.skt.modularmachinery.numeron_network.parallel=§3║§b▸ §6Parallelism: §r%parallel%x
+gui.skt.modularmachinery.numeron_network.main_product=§3║§b▸ §6Main Product Bonus: §r16x
+gui.skt.modularmachinery.numeron_network.sub_product=§3║§b▸ §6Byproduct Bonus: §r8x
+gui.skt.modularmachinery.numeron_network.status_formed=§a● Formed
+gui.skt.modularmachinery.numeron_network.status_connected=§d● Connected
+gui.skt.modularmachinery.numeron_network.preview.byproduct_upgrade=§eRequires Upgrade: §bByproduct Upgrade
+gui.skt.modularmachinery.numeron_network.thread.monitor=Network Monitor
+gui.skt.modularmachinery.mythic_fractal_core.thread.maintenance=Network Maintenance Unit
+recipetooltip.skt.modularmachinery.mythic_fractal_core.connect.1=§d[Network Connection Sustained]
+recipetooltip.skt.modularmachinery.numeron_network.ore_processing_connection.1=§d[Network Connection Sustained]
+gui.skt.modularmachinery.numeron_network.thread.monitor=Network Monitor
+
+# 神话太阳能阵列 (Mythic Solar Array)
+gui.skt.modularmachinery.solar_array.title=§3║§6✦§6 Mythic Solar Array §f| §7v1.0
+gui.skt.modularmachinery.solar_array.base_energy=§3║§b▸ Base Energy Output: §6%base_energy% §bRF/t
+gui.skt.modularmachinery.solar_array.core_connected=§3║§a▸ §aDream §bEnergy Core§r: §a● Connected
+gui.skt.modularmachinery.solar_array.core_disconnected=§3║§c▸ §aDream §bEnergy Core§r: §c○ Disconnected
+gui.skt.modularmachinery.solar_array.upgrade_multiplier=§3║§b▸ Multiplier: §6%multiplier%x
+gui.skt.modularmachinery.solar_array.parallel=§3║§b▸ Parallelism: §6%parallel%
+gui.skt.modularmachinery.solar_array.total_output=§3║§6▸ Total Output: §e%total% §bRF/t
+gui.skt.modularmachinery.solar_array.error.upgrade_active=§cThis upgrade is already active!
+recipetooltip.skt.modularmachinery.solar_array.upgrade.1=§a[Install Upgrades]
+recipetooltip.skt.modularmachinery.solar_array.upgrade.2=§bMultiplier: %mult%x
+recipetooltip.skt.modularmachinery.solar_array.upgrade.3=§aDream §bEnergy Core §cConnected Only!
+
+# 梦之能量核心 (Dream Energy Core)
+gui.skt.modularmachinery.dream_energy_core.title=§3║§6✦§b Dream §aEnergy Core §f| §7v2.0
+gui.skt.modularmachinery.dream_energy_core.structure=§3║§b▸ §7Structure: §r§aFormed
+gui.skt.modularmachinery.dream_energy_core.status=§3║§b▸ §7Status: §r%status%
+gui.skt.modularmachinery.dream_energy_core.energy_stored=§3║§b▸ Stored Energy: §6%energy%
+gui.skt.modularmachinery.dream_energy_core.energy_capacity=§3║§b▸ Capacity: §6∞ RF
+gui.skt.modularmachinery.dream_energy_core.input_status=§3║§a▸ Energy Input: §r%status%
+gui.skt.modularmachinery.dream_energy_core.output_status=§3║§c▸ Energy Output: §r%status%
+gui.skt.modularmachinery.dream_energy_core.charge_status=§3║§d▸ Energy Aggregation: §r%status%
+gui.skt.modularmachinery.dream_energy_core.input_rate=§3║§b▸ Input Speed: §6%rate% RF/t
+gui.skt.modularmachinery.dream_energy_core.output_rate=§3║§b▸ Output Speed: §6%rate% RF/t
+gui.skt.modularmachinery.dream_energy_core.charge_parallel=§3║§d▸ Aggregation Parallelism: §6%parallel%§cx
+gui.skt.modularmachinery.dream_energy_core.cpu_load=§3║§b▸ CPU Load: §6%load%%%
+gui.skt.modularmachinery.status.working=§a● Working
+gui.skt.modularmachinery.status.idle=§7○ Idle
+gui.skt.modularmachinery.dream_energy_core.thread.input=Dream Input Module
+gui.skt.modularmachinery.dream_energy_core.thread.output=Dream Output Module
+gui.skt.modularmachinery.dream_energy_core.thread.charge=Dream Aggregation Module
+gui.skt.modularmachinery.dream_energy_core.error.not_enough_output=§cNot enough energy to output
+gui.skt.modularmachinery.dream_energy_core.error.no_custom_data=§cMachine has no custom data!
+gui.skt.modularmachinery.dream_energy_core.error.not_enough_energy=§cInsufficient machine energy storage!
+recipetooltip.skt.modularmachinery.dream_energy_core.hyper_charge.1=§cDream Aggregation Module:
+recipetooltip.skt.modularmachinery.dream_energy_core.hyper_charge.2=§eRequires: §6§l%energy% §eRF
+gui.skt.modularmachinery.dream_energy_core.smart.input.header=Energy Input Speed Setting
+gui.skt.modularmachinery.dream_energy_core.smart.input.value=Speed: §a%.2fx
+gui.skt.modularmachinery.dream_energy_core.smart.input.jei=Speed Range: Min §a%.2fx§f, Max §a%.0fx
+gui.skt.modularmachinery.dream_energy_core.smart.output.header=Energy Output Speed Setting
+gui.skt.modularmachinery.dream_energy_core.smart.output.value=Speed: §a%.2fx
+gui.skt.modularmachinery.dream_energy_core.smart.output.jei=Speed Range: Min §a%.2fx§f, Max §a%.0fx
+
+# 七星圣坛 (Altar of the Seven Stars)
+gui.skt.modularmachinery.the_sevens.1=§5║§6✦ §dThe Sevens
+gui.skt.modularmachinery.the_sevens.2=§5║§e▸ §9%type% Energy: §b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.3=§5║§e▸ §9%type% Energy: §b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.4=§5║§e▸ §9%type% Energy: §b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.5=§5║§e▸ §9%type% Energy: §b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.6=§5║§e▸ §9%type% Energy: §b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.7=§5║§e▸ §9%type% Energy: §b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.8=§5║§e▸ §9%type% Energy: §b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.type.Cosmos=Cosmic
+gui.skt.modularmachinery.the_sevens.type.Dark=Dark
+gui.skt.modularmachinery.the_sevens.type.Astral=Astral
+gui.skt.modularmachinery.the_sevens.type.Pristine=Pristine
+gui.skt.modularmachinery.the_sevens.type.Avaritia=Avaritia
+gui.skt.modularmachinery.the_sevens.type.Blackhole=Black Hole
+gui.skt.modularmachinery.the_sevens.type.Eternal=Eternal
+
+# Recipe Tooltips
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.1=§fThe more §6§lNutrients§r the Brain has
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.2=§fthe higher the output
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.3=§fDefault Output: §c1x
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.4=§fMax Output: §c80000.0x
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.5=§fCost: §cNutrients §ex50
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.error.no_nutrient=§cNot enough nutrients in the brain!
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_nutrient.error.nutrient_full=§cNutrients are full!
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_nutrient.1=§fProvides §e200 §cNutrients §fto the brain
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.brain=Seeker Brain
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.compute=Seeker Brain - Seek
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.1=Seeker Brain - Calc 1
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.2=Seeker Brain - Calc 2
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.3=Seeker Brain - Calc 3
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.4=Seeker Brain - Calc 4
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.5=Seeker Brain - Calc 5
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.6=Seeker Brain - Calc 6
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.7=Seeker Brain - Calc 7
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.8=Seeker Brain - Calc 8
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.9=Seeker Brain - Calc 9
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.10=Seeker Brain - Calc 10
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.11=Seeker Brain - Calc 11
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.error.no_nutrient=§cNot enough nutrients in the brain!
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_whisper_tooltip.1=§fThe more §6§lNutrients§r the Brain has
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_whisper_tooltip.2=§fthe higher the output
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_whisper_tooltip.3=§fDefault Output: §c1x
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_whisper_tooltip.4=§fMax Output: §c%bonus%x
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_whisper_tooltip.5=§fCost: §cNutrients §ex%cost%
+
+# 地毯复制
+recipetooltip.skt.modularmachinery.carpet_duplicator_1000.wool_duplicator.1=§fBased on the Smart Interface values
+recipetooltip.skt.modularmachinery.carpet_duplicator_1000.wool_duplicator.2=§fOutputs carpets of specified color and amount
+gui.skt.modularmachinery.carpet_duplicator_1000.thread.main=Carpet Duplication Core
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.color.header=Wool Color Selection
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.color.value=Current Color Index: §a%.0f
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.color.footer=0 White, 1 Orange, 2 Magenta, 3 Light Blue, 4 Yellow, 5 Lime, 6 Pink, 7 Gray, 8 Light Gray, 9 Cyan, 10 Purple, 11 Blue, 12 Brown, 13 Green, 14 Red, 15 Black
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.color.jei=Color Index Range: 0-15
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.count.header=Output Amount per Operation
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.count.value=Current Amount: §a%.0f
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.count.footer=Amount Range: 1 ~ 2147483647
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.count.jei=Amount Range: 1-2147483647
+
+# 再定义器
+gui.skt.modularmachinery.definer_three_sk.thread.definer=§eRe-definer
+recipetooltip.skt.modularmachinery.definer_three_sk.definer_sk_1_recipe.1=§cRecipe §emay §ccause machine jamming!§r
+recipetooltip.skt.modularmachinery.definer_three_sk.definer_sk_2_recipe.1=Dimension Requirement: §bAlchemy Realm§r
+recipetooltip.skt.modularmachinery.definer_three_sk.definer_sk_2_recipe.2=§cRecipe §emay §ccause machine jamming!§r
+recipetooltip.skt.modularmachinery.definer_three_sk.definer_sk_3_recipe.1=Dimension Requirement: §bTrinity Realm§r
+recipetooltip.skt.modularmachinery.definer_three_sk.definer_sk_3_recipe.2=§cRecipe §ewill not §ccause machine jamming!§r
+
+# 假合成
+gui.skt.word.integrated_controller=Integrated Controller
+gui.skt.word.controller=Controller
+gui.skt.word.terminal=Terminal
+gui.skt.word.suit=Suit
+recipetooltip.skt.modularmachinery.me_mythic_assembler.transcriber.1=§fInput xxx Controller/Integrated Controller and Paper
+recipetooltip.skt.modularmachinery.me_mythic_assembler.transcriber.2=§fOutputs Paper named xxx Suit
+recipetooltip.skt.modularmachinery.me_mythic_assembler.transcriber.3=§cThe controller will not be consumed
+recipetooltip.skt.modularmachinery.me_mythic_assembler.transcriber.4=§eSupports almost all Modular Machinery controllers
+
+# 寰宇递归工厂
+gui.skt.modularmachinery.infinite_recursive_factory.thread.parallel_upgrade=Parallel Install
+gui.skt.modularmachinery.infinite_recursive_factory.thread.parallel_downgrade=Parallel Uninstall
+gui.skt.modularmachinery.infinite_recursive_factory.error.max_parallel=§cMaximum parallelism upgrade limit reached! Cannot upgrade further.
+gui.skt.modularmachinery.infinite_recursive_factory.error.no_parallel_upgrade=§cNot enough parallel upgrades (less than 1), cannot downgrade!
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_upgrade.1=§b[§6Parallel Install§b]§r
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_upgrade.2=Consumes 1 upgrade
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_upgrade.3=Increases machine parallelism by §c256
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_downgrade.1=§b[§6Parallel Uninstall§b]§r
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_downgrade.2=Consumes 1 paper
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_downgrade.3=Decreases parallelism by §c256
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_downgrade.4=And returns 1 upgrade
+gui.skt.modularmachinery.infinite_recursive_factory.catalyst.eye_of_harmony=§cEye of Harmony Power Unit§9 -- §aEnergy input * 10%
+gui.skt.modularmachinery.infinite_recursive_factory.catalyst.flame_of_actualization=§cFlame of Actualization§9 -- §aEnergy input * 1000%, speed * 500%
+
+# 顺序装配
+recipetooltip.skt.sequenced_assembler.1=§cRecipe requires §6sequential input§c!!§r、
+
+# 梦核相关
+recipetooltip.skt.decore.energy_input=§eRequires RF: §6%energy%
+recipetooltip.skt.decore.energy_output=§eRF Output: §6%energy%
+recipetooltip.skt.decore.need_connection=§aDream §bEnergy Core§6 Connection:
+
+# 共鸣器
+gui.skt.modularmachinery.resonator.catalyst.balance=§6Catalyst Of Balance
+gui.skt.modularmachinery.resonator.catalyst.one_power=§2One Power Resonance Core
+gui.skt.modularmachinery.resonator.catalyst.binding=§5Binding Resonance Core
+gui.skt.modularmachinery.harmony_resonator.thread.main=Harmony Resonator
+gui.skt.modularmachinery.harmony_resonator.thread.converter=Harmony Converter
+gui.skt.modularmachinery.taint_resonator.thread.main=Taint Resonator
+gui.skt.modularmachinery.taint_resonator.thread.converter=Taint Converter
+gui.skt.modularmachinery.harmony_resonator.error.not_enough_resonance=§cNot enough resonance!
+gui.skt.modularmachinery.harmony_resonator.error.missing_base=§cMissing base item!
+gui.skt.modularmachinery.harmony_resonator.error.max_resonance=§cMaximum resonance reached!
+gui.skt.modularmachinery.taint_resonator.error.not_enough_resonance=§cNot enough resonance!
+gui.skt.modularmachinery.taint_resonator.error.missing_base=§cMissing base item!
+gui.skt.modularmachinery.taint_resonator.error.max_resonance=§cMaximum resonance reached!
+gui.skt.modularmachinery.harmony_resonator.1=§3║§6✦§a Harmony Resonator §f| §7v1.0
+gui.skt.modularmachinery.harmony_resonator.2=§3║§b▸§9 Resonance Level §f| §7%level% / 1000
+gui.skt.modularmachinery.harmony_resonator.3=§3║§b▸§9 Resonator: %catalyst%
+gui.skt.modularmachinery.taint_resonator.1=§3║§6✦§5 Taint Resonator §f| §7v1.0
+gui.skt.modularmachinery.taint_resonator.2=§3║§b▸§9 Resonance Level §f| §7%level% / 1000
+gui.skt.modularmachinery.taint_resonator.3=§3║§b▸§9 Resonator: %catalyst%
+recipetooltip.skt.modularmachinery.harmony_resonator.harmony_crystal_make.1=§dDimension Required: §bTrinity
+recipetooltip.skt.modularmachinery.harmony_resonator.harmony_crystal_make.2=§aResonance Required: §e%resonation%
+recipetooltip.skt.modularmachinery.harmony_resonator.harmony_crystal_make.preview=§rRequires §6%base_item%§r on the pedestal as base
+recipetooltip.skt.modularmachinery.harmony_resonator.harmonic_ingot_make.1=§dDimension Required: §bTrinity
+recipetooltip.skt.modularmachinery.harmony_resonator.harmonic_ingot_make.2=§aResonance Required: §e%resonation%
+recipetooltip.skt.modularmachinery.harmony_resonator.harmonic_ingot_make.preview=§rRequires §6%base_item%§r on the pedestal as base
+recipetooltip.skt.modularmachinery.taint_resonator.taint_crystal_make.1=§dDimension Required: §5Taint
+recipetooltip.skt.modularmachinery.taint_resonator.taint_crystal_make.2=§aResonance Required: §e%resonation%
+recipetooltip.skt.modularmachinery.taint_resonator.taint_crystal_make.preview=§rRequires §6%base_item%§r on the pedestal as base
+recipetooltip.skt.modularmachinery.taint_resonator.taint_ingot_make.1=§dDimension Required: §5Taint
+recipetooltip.skt.modularmachinery.taint_resonator.taint_ingot_make.2=§aResonance Required: §e%resonation%
+recipetooltip.skt.modularmachinery.taint_resonator.taint_ingot_make.preview=§rRequires §6%base_item%§r on the pedestal as base
+recipetooltip.skt.modularmachinery.harmony_resonator.harmony_resonance.1=§dDimension Resonance: §bTrinity
+recipetooltip.skt.modularmachinery.harmony_resonator.harmony_resonance.2=Default Output: §e10~30
+recipetooltip.skt.modularmachinery.taint_resonator.taint_resonance.1=§dDimension Resonance: §5Taint
+recipetooltip.skt.modularmachinery.taint_resonator.taint_resonance.2=Default Output: §e10~30
+
+# 亚尔夫海姆传送枢纽
+gui.skt.modularmachinery.alfheim_portal.thread.wang=§aOl' Bob
+gui.skt.modularmachinery.alfheim_portal.thread.li=§bOl' Dave
+gui.skt.modularmachinery.alfheim_portal.thread.zhang=§cOl' John

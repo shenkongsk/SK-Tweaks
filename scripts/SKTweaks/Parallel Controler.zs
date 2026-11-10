@@ -1,8 +1,3 @@
-// ======================================================================================
-// 如果你真的想要使用这个超模功能，把下面所有代码取消注释即可
-// If you really want to use this overpowered feature, just uncomment all the code below
-// ======================================================================================
-
 import crafttweaker.item.IItemStack;
 
 recipes.remove(<modularmachinery:blockparallelcontroller:0>);
@@ -74,4 +69,3 @@ mods.extendedcrafting.TableCrafting.addShaped(4, <modularmachinery:blockparallel
 //         [<modularmachinery:blockparallelcontroller:3>,<projectex:matter:11>,<modularmachinery:blockparallelcontroller:3>]
 //     ]
 // );
-<modularmachinery:blockparallelcontroller:4>.addTooltip(format.gold("说真的，为什么你需要这个"));

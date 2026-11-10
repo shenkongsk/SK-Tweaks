@@ -8,18 +8,9 @@ import mods.modularmachinery.FactoryRecipeStartEvent;
 import mods.modularmachinery.FactoryRecipeFinishEvent;
 
 
-MachineModifier.setMaxThreads("magic_vat", 0);
+MachineModifier.setMaxThreads("magic_vat", 4);
 val MACHINE = "magic_vat";
-val threadA = FactoryRecipeThread.createCoreThread("魔力酿造室I");
-val threadB = FactoryRecipeThread.createCoreThread("魔力酿造室II");
-val threadC = FactoryRecipeThread.createCoreThread("魔力酿造室III");
-
-MachineModifier.addCoreThread(MACHINE, threadA);
-MachineModifier.addCoreThread(MACHINE, threadB);
-MachineModifier.addCoreThread(MACHINE, threadC);
 MachineModifier.setInternalParallelism("magic_vat", 4);
-<modularmachinery:magic_vat_factory_controller>.addTooltip(format.gold("内置额外4并行！"));
-<modularmachinery:magic_vat_factory_controller>.addTooltip(format.gold("内置3个线程！"));
 
 function magic_vat_recipe_builder(
     recipeName as string,

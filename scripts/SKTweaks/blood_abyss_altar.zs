@@ -19,33 +19,8 @@ import crafttweaker.world.IBlockPos;
 
 // ==================== 机器配置 ====================
 val MACHINE = "blood_abyss_altar";
-MachineModifier.setMaxThreads(MACHINE, 0); 
-val threadA = FactoryRecipeThread.createCoreThread("§4转化线程I");
-val threadB = FactoryRecipeThread.createCoreThread("§4转化线程II");
-val threadC = FactoryRecipeThread.createCoreThread("§4转化线程III");
-val threadD = FactoryRecipeThread.createCoreThread("§4转化线程IV");
-val threadE = FactoryRecipeThread.createCoreThread("§4转化线程V");
-val threadF = FactoryRecipeThread.createCoreThread("§4转化线程VI");
-val threadG = FactoryRecipeThread.createCoreThread("§4转化线程VII");
-val threadH = FactoryRecipeThread.createCoreThread("§4转化线程VIII");
-val threadI = FactoryRecipeThread.createCoreThread("§4转化线程IX");
-val threadJ = FactoryRecipeThread.createCoreThread("§4转化线程X");
-MachineModifier.addCoreThread(MACHINE, threadA);
-MachineModifier.addCoreThread(MACHINE, threadB);
-MachineModifier.addCoreThread(MACHINE, threadC);
-MachineModifier.addCoreThread(MACHINE, threadD);
-MachineModifier.addCoreThread(MACHINE, threadE);
-MachineModifier.addCoreThread(MACHINE, threadF);
-MachineModifier.addCoreThread(MACHINE, threadG);
-MachineModifier.addCoreThread(MACHINE, threadH);
-MachineModifier.addCoreThread(MACHINE, threadI);
-MachineModifier.addCoreThread(MACHINE, threadJ);
+MachineModifier.setMaxThreads(MACHINE, 10); 
 MachineModifier.setInternalParallelism("blood_abyss_altar", 1024);
-<modularmachinery:blood_abyss_altar_factory_controller>.addTooltip(format.red("内置额外1024并行！"));
-<modularmachinery:blood_abyss_altar_factory_controller>.addTooltip(format.red("内置10线程！"));
-<modularmachinery:blood_abyss_altar_factory_controller>.addTooltip(format.gold("自动搭建时，混沌龙块可能会被龙块代替，导致不成型！"));
-<modularmachinery:blood_abyss_altar_factory_controller>.addTooltip(format.gold("请手动替换"));
-//blood_abyss_altar_factory_controller
 function Blood_Alter_SK_Recipe_Builder(
     RecipeName as string,
     inputs as crafttweaker.item.IIngredient[],
@@ -177,7 +152,10 @@ var Recipe_Inputs_Item = [
     [<contenttweaker:psichic_stone>*64, <ore:blockElectrumFlux>*64, <extrautils2:magicapple>*768, <thaumicwonders:panacea:1>*256],
     [<contenttweaker:xxeus_stone>*64, <contenttweaker:eldritch_will_crystal>*64, <divinerpg:mortum_heart>*64, <contenttweaker:warren_chunk>*256],
     [<contenttweaker:xxeus_stone>*64, <contenttweaker:eldritch_will_crystal>*64, <divinerpg:mortum_heart>*64, <contenttweaker:actualized_chunk>*768],
-    [<abyssalcraft:stone:5>*1536, <ore:dustTartarite>*512, <contenttweaker:demon_stone>*512, <contenttweaker:cosmic_fracture>*64]
+    [<abyssalcraft:stone:5>*1536, <ore:dustTartarite>*512, <contenttweaker:demon_stone>*512, <contenttweaker:cosmic_fracture>*64],
+    [<contenttweaker:ender_dolomite>*128, <ore:blockTungstensteel>*128, <ore:ballMelodicAlloy>*128, <contenttweaker:warren_chunk>*128],
+    [<contenttweaker:ender_dolomite>*256, <ore:blockTungstensteel>*256, <ore:ballMelodicAlloy>*256, <contenttweaker:actualized_chunk>*256],
+    [<contenttweaker:ender_dolomite>*1024, <ore:blockTungstensteel>*1024, <ore:ballMelodicAlloy>*1024, <contenttweaker:twilight_horde_historical_chunk>*1024]
 ];
 var Recipe_OutPuts_Item = [
     [<bloodmagic:decorative_brick:2>],
@@ -288,7 +266,10 @@ var Recipe_OutPuts_Item = [
     [<contenttweaker:psimetal>*1152],
     [<contenttweaker:shyre_crystal>*256],
     [<contenttweaker:shyre_crystal>*768],
-    [<contenttweaker:tartarite_ore>*1536]
+    [<contenttweaker:tartarite_ore>*1536],
+    [<contenttweaker:crystallized_tungstensteel>*128],
+    [<contenttweaker:crystallized_tungstensteel>*256],
+    [<contenttweaker:crystallized_tungstensteel>*1024]
 ];
 var Recipe_Inputs_Fluid = [
     [<liquid:lifeessence>*100000],   // 对应 decorative_brick
@@ -399,7 +380,10 @@ var Recipe_Inputs_Fluid = [
     [], // multihellfire59
     [], // multihellfire60
     [], // multihellfire61
-    []  // multihellfire62
+    [],  // multihellfire62
+    [],
+    [],
+    []
 ];
 for i in 0 to Recipe_Inputs_Item.length {
     val inputs_item = Recipe_Inputs_Item[i];

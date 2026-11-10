@@ -98,7 +98,7 @@ val ItemList = [
     "alfheim_rift_scanner", // 亚尔夫海姆裂隙扫描器
     "turbid_eezo_dust",   // 混浊零素尘
     "impure_eezo_ash",     // 含杂零素尘
-    "eezo_filter_cake",      // 零素筛饼
+    "eezo_filter_cake",      // 零素滤饼
     "eezo_crystal",         // 零素水晶
     "eezo_cluster",         // 零素簇
     "zero_ash_echo",        // 零烬回响
@@ -177,7 +177,7 @@ simple_register_block("core_avartia",false,true,true,9.0,"SOLID");
 simple_register_block("core_blackhole",false,true,true,9.0,"SOLID");
 simple_register_block("core_cosmos",false,true,true,9.0,"SOLID");
 simple_register_block("core_dark",false,true,true,9.0,"SOLID");
-simple_register_block("core_pure",true,true,true,9.0,"CUTOUT_MIPPED");
+simple_register_block("core_pure",true,true,true,9.0,"TRANSLUCENT");
 simple_register_block("core_eternal",false,true,true,9.0,"SOLID");
 // 零点空间核心
 simple_register_block("zero_point_spatial_core",false,false,true,15.0,"SOLID");
@@ -207,10 +207,25 @@ simple_register_block("twisting_control_component",false,false,true,40.0,"SOLID"
 simple_register_block("exotic_energy_component",false,false,true,40.0,"SOLID");
 // 悖论机械外壳
 simple_register_block("paradoxical_machine_casing",false,false,true,30.0,"SOLID");
-// 苍穹玻璃
-simple_register_block("skaia_glass",true,false,true,30.0,"CUTOUT_MIPPED");
+
+
 StatedMachineComponentBuilder.newBuilder("my_machine_casing")
     .build();
-
+function registeGlass(name as string) as void{
+    val glass as Block = VanillaFactory.createBlock(name + "_glass", <blockmaterial:iron>);
+    glass.fullBlock = false;
+    glass.blockLayer="TRANSLUCENT";
+    glass.setLightOpacity(0);
+    glass.translucent = true;
+    glass.setLightValue(15);
+    glass.setBlockHardness(7.5);
+    glass.setBlockResistance(100.0);
+    glass.setToolClass("pickaxe");
+    glass.setToolLevel(3);
+    glass.setBlockSoundType(<soundtype:metal>);
+    glass.register();
+}
+// 苍穹玻璃
+registeGlass("skaia");
 
 

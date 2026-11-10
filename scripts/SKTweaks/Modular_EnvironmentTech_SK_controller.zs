@@ -27,5 +27,3 @@ Recipe_Builder_SK(
     3200000,
     0
 );
-<modularmachinery:deep_void_excavator_factory_controller>.addTooltip(format.gold("可在科幻方块（ME控制器）上放置透镜"));
-<modularmachinery:deep_void_excavator_factory_controller>.addTooltip(format.gold("特殊透镜请搜索：特殊深度虚空采掘透镜"));

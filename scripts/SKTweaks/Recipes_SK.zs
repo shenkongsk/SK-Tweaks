@@ -176,8 +176,26 @@ Recipe_Builder_SK(
 // 	0
 // );
 // 无限水和无限熔岩原件
-val infinite_water_cell = <cells:creative_fluid_cell>.withTag({CreativeFluidFilters: [{FluidName: "water", Amount: 1}], display: {Name: "§b无限水原件", Lore: ["§f感觉不如水槽......", "§8但是，这个提供的水更多"]}});
-val infinite_lava_cell = <cells:creative_fluid_cell>.withTag({CreativeFluidFilters: [{FluidName: "lava", Amount: 1}], display: {Name: "§c无限熔岩原件", Lore: ["§c§m感觉不如机械动力......"]}});
+val waterName = game.localize("tooltip.skt.cells.water.1");
+val waterLore1 = game.localize("tooltip.skt.cells.water.2");
+val infinite_water_cell = <cells:creative_fluid_cell>.withTag({
+    CreativeFluidFilters: [{FluidName: "water", Amount: 1}], 
+    display: {
+        Name: waterName, 
+        Lore: [waterLore1]
+    }
+});
+
+val lavaName = game.localize("tooltip.skt.cells.lava.1");
+val lavaLore1 = game.localize("tooltip.skt.cells.lava.2");
+
+val infinite_lava_cell = <cells:creative_fluid_cell>.withTag({
+    CreativeFluidFilters: [{FluidName: "lava", Amount: 1}], 
+    display: {
+        Name: lavaName, 
+        Lore: [lavaLore1]
+    }
+});
 Recipe_Builder_SK(
 	"infinite_water_cell_make",
 	"creation_altar",
@@ -434,16 +452,3 @@ mods.botania.ManaInfusion.addInfusion(<modularmachinery:advanced_transposer_cont
 // =====================================================================================================
 // 增产配方	↓
 // =====================================================================================================
-
-// ==================不要动这里的神秘代码不然大S老师的脚本会炸掉==================
-// val creationdivinelattice = RecipeBuilder.newBuilder("wtfweishenmebuneng","creation_altar",10);
-// creationdivinelattice.addEnergyPerTickInput(400000);
-// creationdivinelattice.addFluidInput(<fluid:harmonic_draconian_lattice>*5000);
-// creationdivinelattice.addFluidInput(<fluid:infinite_divine_wish>*5000);
-// creationdivinelattice.addItemInput(<contenttweaker:divine_stellar_fabrial>);
-// creationdivinelattice.addItemInput(<contenttweaker:divine_flake>);
-// creationdivinelattice.addItemInput(<contenttweaker:divine_ironwood_ingot>);
-// creationdivinelattice.addFluidOutput(<liquid:harmonic_divine_lattice>*5000);
-// creationdivinelattice.addRecipeTooltip("test");
-// creationdivinelattice.build();
-// ==================不要动这里的神秘代码不然大S老师的脚本会炸掉==================

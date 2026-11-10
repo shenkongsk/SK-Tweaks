@@ -2,9 +2,6 @@ import mods.modularmachinery.RecipeBuilder;
 import mods.modularmachinery.MachineModifier;
 
 MachineModifier.setInternalParallelism("machine_daisy", 64);
-<modularmachinery:machine_daisy_controller>.addTooltip(format.gold("内置64并行！"));
-<modularmachinery:machine_daisy_controller>.addTooltip(format.gold("蕴魔土上方不要放置方块！"));
-// 64并行
 function machine_daisy_recipe_builder(
     recipeName as string,
     inputs as crafttweaker.item.IIngredient[],

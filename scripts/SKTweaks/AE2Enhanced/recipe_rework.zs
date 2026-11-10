@@ -2,9 +2,9 @@ import mods.modularmachinery.RecipeBuilder;
 import mods.ae2enhanced.BlackHole;
 import crafttweaker.item.IItemStack;
 
-<ae2enhanced:upgrade_card>.addTooltip(format.red("已被禁用"));
-<ae2enhanced:upgrade_card>.addTooltip(format.red("请搜索：装配枢纽并行升级"));
-<ae2enhanced:network_link_credential>.addTooltip(format.red("已被禁用"));
+// <ae2enhanced:upgrade_card>.addTooltip(format.red("已被禁用"));
+// <ae2enhanced:upgrade_card>.addTooltip(format.red("请搜索：装配枢纽并行升级"));
+// <ae2enhanced:network_link_credential>.addTooltip(format.red("已被禁用"));
 var bh_id =[
     "test_obsidian",
     // "stable_spacetime_manifold",
@@ -68,10 +68,10 @@ val HDC = <ae2enhanced:hyperdimensional_controller>;
 val HDC_Casing = <ae2enhanced:hyperdimensional_casing>;
 val HDC_Singularity = <ae2enhanced:hyperdimensional_singularity_core>;
 val HDC_Interface = <ae2enhanced:hyperdimensional_me_interface>;
-HDC.addTooltip(format.green("多方块结构："));
-HDC.addTooltip(format.green("   仓储中枢 ME 接口 × 1"));
-HDC.addTooltip(format.green("   仓储中枢裸奇点核心 × 5"));
-HDC.addTooltip(format.green("   仓储中枢度规稳定锚 × 14"));
+// HDC.addTooltip(format.green("多方块结构："));
+// HDC.addTooltip(format.green("   仓储中枢 ME 接口 × 1"));
+// HDC.addTooltip(format.green("   仓储中枢裸奇点核心 × 5"));
+// HDC.addTooltip(format.green("   仓储中枢度规稳定锚 × 14"));
 mods.extendedcrafting.TableCrafting.addShaped(HDC, [
 	[null, null, null, <contenttweaker:radiant_meatballium_reinforced_casing>, <contenttweaker:radiant_meatballium_reinforced_casing>, <contenttweaker:radiant_meatballium_reinforced_casing>, null, null, null], 
 	[null, <contenttweaker:radiant_meatballium_reinforced_casing>, <contenttweaker:radiant_meatballium_reinforced_casing>, <ae2enhanced:hyperdimensional_casing>, <ae2enhanced:hyperdimensional_casing>, <ae2enhanced:hyperdimensional_casing>, <contenttweaker:radiant_meatballium_reinforced_casing>, <contenttweaker:radiant_meatballium_reinforced_casing>, null], 
@@ -112,11 +112,11 @@ val SCC_CAC = <ae2enhanced:causal_anchor_core>;
 val SCC_Interface = <ae2enhanced:super_crafting_interface>;
 val SCC_Casing_Spinor = <ae2enhanced:constant_spinor_field_casing>;
 val SCC_Casing_Tensor = <ae2enhanced:constant_tensor_field_casing>;
-SCC.addTooltip(format.green("多方块结构："));
-SCC.addTooltip(format.green("   恒定张量场外壳 × 144"));
-SCC.addTooltip(format.green("   因果锚定核心 × 343"));
-SCC.addTooltip(format.green("   恒定旋量场外壳 × 366"));
-SCC.addTooltip(format.green("   超因果合成接口 × 1"));
+// SCC.addTooltip(format.green("多方块结构："));
+// SCC.addTooltip(format.green("   恒定张量场外壳 × 144"));
+// SCC.addTooltip(format.green("   因果锚定核心 × 343"));
+// SCC.addTooltip(format.green("   恒定旋量场外壳 × 366"));
+// SCC.addTooltip(format.green("   超因果合成接口 × 1"));
 mods.extendedcrafting.TableCrafting.addShaped(SCC, [
 	[null, null, null, <draconicevolution:particle_generator:2>, SCC_CAC, <draconicevolution:particle_generator:2>, null, null, null], 
 	[null, null, <appliedenergistics2:spatial_pylon>, <appliedenergistics2:crafting_storage_64k>, <contenttweaker:eden_core>, <appliedenergistics2:crafting_storage_64k>, <appliedenergistics2:spatial_pylon>, null, null], 
@@ -169,11 +169,11 @@ val ASC_Casing = <ae2enhanced:assembly_casing>;
 val ASC_Inner_Wall = <ae2enhanced:assembly_inner_wall>;
 val ASC_Stabilizer = <ae2enhanced:assembly_stabilizer>;
 val ASC_Interface = <ae2enhanced:assembly_me_interface>;
-ASC.addTooltip(format.green("多方块结构："));
-ASC.addTooltip(format.green("   装配枢纽 ME 接口 × 3"));
-ASC.addTooltip(format.green("   装配枢纽外壳 × 180"));
-ASC.addTooltip(format.green("   装配枢纽内壁 × 128"));
-ASC.addTooltip(format.green("   装配枢纽稳定器 × 32"));
+// ASC.addTooltip(format.green("多方块结构："));
+// ASC.addTooltip(format.green("   装配枢纽 ME 接口 × 3"));
+// ASC.addTooltip(format.green("   装配枢纽外壳 × 180"));
+// ASC.addTooltip(format.green("   装配枢纽内壁 × 128"));
+// ASC.addTooltip(format.green("   装配枢纽稳定器 × 32"));
 mods.extendedcrafting.TableCrafting.addShaped(ASC, [
 	[ASC_Casing, <appliedenergistics2:molecular_assembler>, ASC_Stabilizer, <appliedenergistics2:molecular_assembler>, ASC_Casing], 
 	[<appliedenergistics2:molecular_assembler>, <appliedenergistics2:molecular_assembler>, ASC_Inner_Wall, <appliedenergistics2:molecular_assembler>, <appliedenergistics2:molecular_assembler>], 
@@ -385,27 +385,59 @@ var parallelLimits as int[][] = [
 ];
 
 // 用索引进行循环
+// for i, item in parallelItems {
+//     mods.ae2enhanced.AssemblyHub.registerParallelUpgrade(
+//         item,
+//         parallelMaxStacks[i],
+//         parallelLimits[i]
+//     );
+//     item.addTooltip(format.gold("装配枢纽并行升级:"));
+//     item.addTooltip(format.gold("    最高堆叠数:" + parallelMaxStacks[i]));
+//     var limits = parallelLimits[i];
+//     var limitsStr = "";
+//     for index in 0 .. (limits.length) {
+//         if (index > 0) {
+//             limitsStr += ", ";
+//         }
+//         limitsStr += limits[index];
+//     }
+//     item.addTooltip(format.gold("    每个提供并行上限:" + limitsStr));
+// }
+// 假设你已经定义好了 parallelItems, parallelMaxStacks, parallelLimits 数组
+// ...
+
 for i, item in parallelItems {
     mods.ae2enhanced.AssemblyHub.registerParallelUpgrade(
         item,
         parallelMaxStacks[i],
         parallelLimits[i]
     );
-    item.addTooltip(format.gold("装配枢纽并行升级:"));
-    item.addTooltip(format.gold("    最高堆叠数:" + parallelMaxStacks[i]));
+
+    // --- 标题 ---
+    // 如果 .lang 里写了颜色代码，这里就不需要 format.gold 了，直接读
+    item.addTooltip(game.localize("tooltip.skt.parallel.title"));
+    // --- 最高堆叠数 ---
+    // 取出翻译文本，把 %s 替换成具体的数字
+	val stackText = game.localize("tooltip.skt.parallel.max_stack")
+						.replace("%s", "" + parallelMaxStacks[i]);
+    item.addTooltip(format.gold(stackText));
+    // --- 每个提供并行上限 ---
     var limits = parallelLimits[i];
     var limitsStr = "";
     for index in 0 .. (limits.length) {
         if (index > 0) {
-            limitsStr += ", ";
+            // 可以用本地化的分隔符，比如中文的逗号或英文的 comma
+            limitsStr += game.localize("tooltip.skt.parallel.separator"); 
         }
         limitsStr += limits[index];
     }
-    item.addTooltip(format.gold("    每个提供并行上限:" + limitsStr));
+    val limitText = game.localize("tooltip.skt.parallel.max_limit")
+                        .replace("%s", limitsStr);
+    item.addTooltip(format.gold(limitText));
 }
 // ME中枢接口
 // 哈哈哈不让你们用
-<ae2enhanced:central_me_interface>.addTooltip(format.green("用作合成拓展的合成时，自带8并行"));
+// <ae2enhanced:central_me_interface>.addTooltip(format.green("用作合成拓展的合成时，自带8并行"));
 mods.extendedcrafting.TableCrafting.addShaped(4, <ae2enhanced:central_me_interface>, [
 // mods.avaritia.ExtremeCrafting.addShaped("central_me_interface_sk",<ae2enhanced:central_me_interface>, [
 	[<appliedenergistics2:quartz_vibrant_glass>, <contenttweaker:mythic_machine_case>, <contenttweaker:supertranslucent_catalyst>, <contenttweaker:supertranslucent_catalyst>, <contenttweaker:supertranslucent_catalyst>, <contenttweaker:supertranslucent_catalyst>, <contenttweaker:supertranslucent_catalyst>, <contenttweaker:mythic_machine_case>, <appliedenergistics2:quartz_vibrant_glass>], 
@@ -508,10 +540,10 @@ val VPC = [
     <ae2enhanced:virtual_parallel_card>.withTag({Tier: 6}),// 134217728x
     <ae2enhanced:virtual_parallel_card>.withTag({Tier: 7}) // longmax
 ];
-VPC[4].addTooltip(format.red("不许掏！"));
-VPC[5].addTooltip(format.red("不许掏！"));
-VPC[6].addTooltip(format.red("不许掏！"));
-VPC[7].addTooltip(format.red("不许掏！"));
+// VPC[4].addTooltip(format.red("不许掏！"));
+// VPC[5].addTooltip(format.red("不许掏！"));
+// VPC[6].addTooltip(format.red("不许掏！"));
+// VPC[7].addTooltip(format.red("不许掏！"));
 val BH_Inputs = [
 	[
 		<appliedenergistics2:material:27>*512,

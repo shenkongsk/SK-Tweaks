@@ -2,15 +2,19 @@
   "forge_marker": 1,
   "defaults": {
     "textures": {
-      "texture": "contenttweaker:blocks/paradoxical_machine_casing",
-      "particle": "contenttweaker:blocks/paradoxical_machine_casing"
+      "texture": "contenttweaker:blocks/SKTweaks/paradoxical_machine_casing",
+      "particle": "contenttweaker:blocks/SKTweaks/paradoxical_machine_casing"
     },
     "model": "base:storage",
     "uvlock": true,
     "transform": "forge:default-block"
   },
   "variants": {
-    "normal": [{}],
-    "inventory": [{}]
+    "normal": [
+      {}
+    ],
+    "inventory": [
+      {}
+    ]
   }
 }

@@ -34,9 +34,16 @@ import mods.modularmachinery.ActiveMachineRecipe;
 val MACHINE = "dream_energy_core";
 
 MachineModifier.setMaxThreads(MACHINE,0);
-MachineModifier.addCoreThread(MACHINE,FactoryRecipeThread.createCoreThread("梦之输入模块"));
-MachineModifier.addCoreThread(MACHINE,FactoryRecipeThread.createCoreThread("梦之输出模块"));
-MachineModifier.addCoreThread(MACHINE,FactoryRecipeThread.createCoreThread("梦之聚合模块"));
+// MachineModifier.addCoreThread(MACHINE,FactoryRecipeThread.createCoreThread("梦之输入模块"));
+// MachineModifier.addCoreThread(MACHINE,FactoryRecipeThread.createCoreThread("梦之输出模块"));
+// MachineModifier.addCoreThread(MACHINE,FactoryRecipeThread.createCoreThread("梦之聚合模块"));
+val threadInputName = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.input");
+val threadOutputName = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.output");
+val threadChargeName = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.charge");
+
+MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread(threadInputName));
+MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread(threadOutputName));
+MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread(threadChargeName));
 
 // val maxenergy = 9223372036854775807 as long;
 val energyin = 1000000 as long;
@@ -47,7 +54,7 @@ RecipeBuilder.newBuilder("EnergyInput_Dream", MACHINE, 1)
         .addFactoryFinishHandler(function(event as FactoryRecipeFinishEvent) {
         var data = event.controller.customData;
         if (isNull(data)) data = {} as IData;
-        var energy = isNull(data.energy) ? "0" as string : data.energy as string;
+        var energy = Get_CustomData_string(data, "energy", "0");
         var speedIn = 1.0;
         val speedInVal = data.memberGet("speed_in");
         if (!isNull(speedInVal)) speedIn = speedInVal as double;
@@ -59,33 +66,45 @@ RecipeBuilder.newBuilder("EnergyInput_Dream", MACHINE, 1)
         event.controller.customData = newData;
     })
     .setParallelized(false)
-    .setThreadName("梦之输入模块")
+    // .setThreadName("梦之输入模块")
+    .setThreadName(threadInputName)
     .build();
 
 // 能量输出配方
 RecipeBuilder.newBuilder("EnergyOutput_Dream", MACHINE, 1)
     .addEnergyPerTickOutput(energyout)
+    // .addPreCheckHandler(function(event as RecipeCheckEvent) {
+    //     val data = event.controller.customData;
+    //     var current = BigInteger(Get_CustomData_string(data, "energy", "0"));
+    //     var speedOut = 1.0;
+    //     val speedOutVal = data.memberGet("speed_out");
+    //     if (!isNull(speedOutVal)) speedOut = speedOutVal as double;
+    //     val required = BigInteger.valueOf(energyout)
+    //             .multiply(BigInteger.valueOf((speedOut * 1000) as long))
+    //             .divide(BigInteger.valueOf(1000));
+    //     if (current.compareTo(required) < 0) {
+    //         // event.setFailed("能量不够输出");
+    //         event.setFailed(game.localize("gui.skt.modularmachinery." + MACHINE + ".error.not_enough_output"));
+    //     }
+    // })
     .addPreCheckHandler(function(event as RecipeCheckEvent) {
-        val data = event.controller.customData;
-        var current = BigInteger(Get_CustomData_string(data, "energy", "0"));
-        var speedOut = 1.0;
-        val speedOutVal = data.memberGet("speed_out");
-        if (!isNull(speedOutVal)) speedOut = speedOutVal as double;
-        val required = BigInteger.valueOf(energyout)
-                .multiply(BigInteger.valueOf((speedOut * 1000) as long))
-                .divide(BigInteger.valueOf(1000));
-        if (current.compareTo(required) < 0) {
-            event.setFailed("能量不够输出");
-        }
-    })
+    val data = event.controller.customData;
+    var current = BigInteger(Get_CustomData_string(data, "energy", "0"));
+    var speedOut = Get_CustomData_double(data, "speed_out", 1.0);
+    
+    val required = BigInteger.valueOf(energyout)
+            .multiply(BigInteger.valueOf((speedOut * 1000) as long))
+            .divide(BigInteger.valueOf(1000));
+    if (current.compareTo(required) < 0) {
+        event.setFailed(game.localize("gui.skt.modularmachinery." + MACHINE + ".error.not_enough_output"));
+    }
+})
     .addFactoryFinishHandler(function(event as FactoryRecipeFinishEvent) {
         var data = event.controller.customData;
         if (isNull(data)) data = {} as IData;
-        var energystr = isNull(data.energy) ? "0" as string : data.energy as string;
+        var energystr = Get_CustomData_string(data, "energy", "0");
         var energy = BigInteger(energystr);
-        var speedOut = 1.0;
-        val speedOutVal = data.memberGet("speed_out");
-        if (!isNull(speedOutVal)) speedOut = speedOutVal as double;
+        var speedOut = Get_CustomData_double(data, "speed_out", 1.0);
         val actualOutput = BigInteger.valueOf(energyout)
                 .multiply(BigInteger.valueOf((speedOut * 1000) as long))
                 .divide(BigInteger.valueOf(1000));
@@ -94,7 +113,8 @@ RecipeBuilder.newBuilder("EnergyOutput_Dream", MACHINE, 1)
         event.controller.customData = newData;
     })
     .setParallelized(false)
-    .setThreadName("梦之输出模块")
+    // .setThreadName("梦之输出模块")
+    .setThreadName(threadOutputName)
     .build();
 
 function formatNumber(value as long) as string {
@@ -152,64 +172,110 @@ function formatBigNumber(value as BigInteger) as string {
     return absVal.toString() + "." + decimal.toString() + units[idx];
 }
 
-MMEvents.onControllerGUIRender(MACHINE,function(event as ControllerGUIRenderEvent){
+// MMEvents.onControllerGUIRender(MACHINE,function(event as ControllerGUIRenderEvent){
+//     val ctrl = event.controller;
+//     val data = ctrl.customData;
+//     var energy = isNull(data.energy) ? "0" as string : (data.energy as string);
+//     var energy_Bigint = BigInteger(energy);
+//     var speed_input = isNull(data.speed_in) ? 1.0 : data.speed_in as double;
+//     var speed_output = isNull(data.speed_out) ? 1.0 : data.speed_out as double;
+//     var energy_speed_in = speed_input * energyin;
+//     var energy_speed_out = speed_output * energyout;
+//     var working = ctrl.isWorking ? "§a● 工作中" : "§7○ 待机";
+
+//     var inputWorking = "§7○ 待机";
+//     var outputWorking = "§7○ 待机";
+//     var chargeWorking = "§7○ 待机";
+//     var chargeParallel = 4;
+//     var threshold = BigInteger("1000000000");   // 1G 起步
+//     val thousand = BigInteger.valueOf(1000);
+//     val eight = BigInteger.valueOf(8);
+
+//     while (energy_Bigint.compareTo(threshold) >= 0 && chargeParallel < 16384) {
+//         chargeParallel *= 8;
+//         threshold = threshold.multiply(thousand);
+//     }
+//     // ctrl.recipeThreadList[3].activeRecipe
+//     if(!isNull(ctrl.recipeThreadList[0].activeRecipe)){
+//         inputWorking = "§a● 工作中";    
+//     }
+//     if(!isNull(ctrl.recipeThreadList[1].activeRecipe)){
+//         outputWorking = "§a● 工作中";    
+//     }
+//     if(!isNull(ctrl.recipeThreadList[2].activeRecipe)){
+//         chargeWorking = "§a● 工作中";    
+//     }
+
+
+//     var info as string[] = [];
+    
+//     // 标题行
+//     info += "§3║§6✦§b 梦之§a能量核心 §f| §7v2.0 ";
+//     // 所有者 & 状态
+//     var owner = isNull(data.owner) ? "未绑定" : data.owner as string;
+//     info += "§3║§b▸ §7结构：§r" + "§a已形成" ;
+//     info += "§3║§b▸ §7状态：§r" + working;
+    
+//     // 能量数据
+//     info += "§3║§b▸ 存储电量：§6" + formatBigNumber(energy_Bigint);
+//     info += "§3║§b▸ 存储上限：§6∞ RF";
+    
+//     // 输入/输出
+//     info += "§3║§a▸ 能量输入：§r" + inputWorking;
+//     info += "§3║§c▸ 能量输出：§r" + outputWorking;
+//     info += "§3║§d▸ 能量聚合：§r" + chargeWorking;
+//     info += "§3║§b▸ 当前输入：§6" + formatNumber(energy_speed_in) + " RF/t";
+//     info += "§3║§b▸ 当前输出：§6" + formatNumber(energy_speed_out) + " RF/t";
+//     info += "§3║§d▸ 当前聚合最大并行数：§6" + chargeParallel+ "§cx";
+//     info += "§3║§b▸ CPU 负载：§6" + (ctrl.isWorking ? (Math.random() * 20 + 10) as int : 0) + "%";
+
+    
+//     event.extraInfo = info;
+// });
+MMEvents.onControllerGUIRender(MACHINE, function(event as ControllerGUIRenderEvent) {
     val ctrl = event.controller;
+    if (isNull(ctrl)) return;
     val data = ctrl.customData;
-    var energy = isNull(data.energy) ? "0" as string : (data.energy as string);
-    var energy_Bigint = BigInteger(energy);
-    var speed_input = isNull(data.speed_in) ? 1.0 : data.speed_in as double;
-    var speed_output = isNull(data.speed_out) ? 1.0 : data.speed_out as double;
+    // var energy = isNull(data.energy) ? "0" as string : (data.energy as string);
+    var energy_Bigint = BigInteger(Get_CustomData_string(data, "energy", "0"));
+    // var speed_input = isNull(data.speed_in) ? 1.0 : data.speed_in as double;
+    // var speed_output = isNull(data.speed_out) ? 1.0 : data.speed_out as double;
+    var speed_input = Get_CustomData_double(data, "speed_in", 1.0);
+    var speed_output = Get_CustomData_double(data, "speed_out", 1.0);
     var energy_speed_in = speed_input * energyin;
     var energy_speed_out = speed_output * energyout;
-    var working = ctrl.isWorking ? "§a● 工作中" : "§7○ 待机";
-
-    var inputWorking = "§7○ 待机";
-    var outputWorking = "§7○ 待机";
-    var chargeWorking = "§7○ 待机";
+    val stateWorking = game.localize("gui.skt.modularmachinery.status.working");
+    val stateIdle = game.localize("gui.skt.modularmachinery.status.idle");
+    var working = ctrl.isWorking ? stateWorking : stateIdle;
+    var inputWorking = stateIdle;
+    var outputWorking = stateIdle;
+    var chargeWorking = stateIdle;
     var chargeParallel = 4;
-    var threshold = BigInteger("1000000000");   // 1G 起步
+    var threshold = BigInteger("1000000000");
     val thousand = BigInteger.valueOf(1000);
     val eight = BigInteger.valueOf(8);
-
     while (energy_Bigint.compareTo(threshold) >= 0 && chargeParallel < 16384) {
         chargeParallel *= 8;
         threshold = threshold.multiply(thousand);
     }
-    // ctrl.recipeThreadList[3].activeRecipe
-    if(!isNull(ctrl.recipeThreadList[0].activeRecipe)){
-        inputWorking = "§a● 工作中";    
-    }
-    if(!isNull(ctrl.recipeThreadList[1].activeRecipe)){
-        outputWorking = "§a● 工作中";    
-    }
-    if(!isNull(ctrl.recipeThreadList[2].activeRecipe)){
-        chargeWorking = "§a● 工作中";    
-    }
-
-
+    if (!isNull(ctrl.recipeThreadList[0].activeRecipe)) inputWorking = stateWorking;
+    if (!isNull(ctrl.recipeThreadList[1].activeRecipe)) outputWorking = stateWorking;
+    if (!isNull(ctrl.recipeThreadList[2].activeRecipe)) chargeWorking = stateWorking;
+    var cpu_load = ctrl.isWorking ? (Math.random() * 20 + 10) as int : 0;
     var info as string[] = [];
-    
-    // 标题行
-    info += "§3║§6✦§b 梦之§a能量核心 §f| §7v2.0 ";
-    // 所有者 & 状态
-    var owner = isNull(data.owner) ? "未绑定" : data.owner as string;
-    info += "§3║§b▸ §7结构：§r" + "§a已形成" ;
-    info += "§3║§b▸ §7状态：§r" + working;
-    
-    // 能量数据
-    info += "§3║§b▸ 存储电量：§6" + formatBigNumber(energy_Bigint);
-    info += "§3║§b▸ 存储上限：§6∞ RF";
-    
-    // 输入/输出
-    info += "§3║§a▸ 能量输入：§r" + inputWorking;
-    info += "§3║§c▸ 能量输出：§r" + outputWorking;
-    info += "§3║§d▸ 能量聚合：§r" + chargeWorking;
-    info += "§3║§b▸ 当前输入：§6" + formatNumber(energy_speed_in) + " RF/t";
-    info += "§3║§b▸ 当前输出：§6" + formatNumber(energy_speed_out) + " RF/t";
-    info += "§3║§d▸ 当前聚合最大并行数：§6" + chargeParallel+ "§cx";
-    info += "§3║§b▸ CPU 负载：§6" + (ctrl.isWorking ? (Math.random() * 20 + 10) as int : 0) + "%";
-
-    
+    val baseKey = "gui.skt.modularmachinery." + MACHINE + ".";
+    info += game.localize(baseKey + "title");
+    info += game.localize(baseKey + "structure");
+    info += game.localize(baseKey + "status").replace("%status%", working);
+    info += game.localize(baseKey + "energy_stored").replace("%energy%", formatBigNumber(energy_Bigint));
+    info += game.localize(baseKey + "energy_capacity");
+    info += game.localize(baseKey + "input_status").replace("%status%", inputWorking);
+    info += game.localize(baseKey + "output_status").replace("%status%", outputWorking);
+    info += game.localize(baseKey + "charge_status").replace("%status%", chargeWorking);
+    info += game.localize(baseKey + "input_rate").replace("%rate%", formatNumber(energy_speed_in));
+    info += game.localize(baseKey + "output_rate").replace("%rate%", formatNumber(energy_speed_out));
+    info += game.localize(baseKey + "charge_parallel").replace("%parallel%", "" + chargeParallel);
+    info += game.localize(baseKey + "cpu_load").replace("%load%", "" + cpu_load);
     event.extraInfo = info;
 });
 //================================================模型================================================
@@ -234,27 +300,34 @@ val maxSpeed= 1000000000000000.0 as double ;
 val defaultTransferAmount = 100000000 as long;
 
 // 智能数据接口数据类型定义
+// MachineModifier.addSmartInterfaceType(MACHINE,
+//     SmartInterfaceType.create("speed_input", 0)
+//         .setHeaderInfo("能量输入速度设置")
+//         .setValueInfo("速度：§a%.2f 倍")
+//         .setFooterInfo("")
+//         .setJeiTooltip("速度范围：最低 §a%.2f 倍§f,最高 §a%.0f 倍", 2)
+// );
+// MachineModifier.addSmartInterfaceType(MACHINE,
+//     SmartInterfaceType.create("speed_output", 1)
+//         .setHeaderInfo("能量输出速度设置")
+//         .setValueInfo("速度：§a%.2f 倍")
+//         .setFooterInfo("")
+//         .setJeiTooltip("速度范围：最低 §a%.2f 倍§f,最高 §a%.0f 倍", 2)
+// );
 MachineModifier.addSmartInterfaceType(MACHINE,
     SmartInterfaceType.create("speed_input", 0)
-        .setHeaderInfo("能量输入速度设置")
-        .setValueInfo("速度：§a%.2f 倍")
-        // .setFooterInfo(
-        //     "例：0.1 倍即为 " + NovaEngUtils.formatNumber((defaultTransferAmount as float * 0.1) as long) + "RF,10 倍即为 " + NovaEngUtils.formatNumber(defaultTransferAmount * 10) + "RF"
-        // )
+        .setHeaderInfo(game.localize("gui.skt.modularmachinery." + MACHINE + ".smart.input.header"))
+        .setValueInfo(game.localize("gui.skt.modularmachinery." + MACHINE + ".smart.input.value"))
         .setFooterInfo("")
-        .setJeiTooltip("速度范围：最低 §a%.2f 倍§f,最高 §a%.0f 倍", 2)
-        // .setNotEqualMessage("输入输出速度过载或过低！")
+        .setJeiTooltip(game.localize("gui.skt.modularmachinery." + MACHINE + ".smart.input.jei"), 2)
 );
+
 MachineModifier.addSmartInterfaceType(MACHINE,
     SmartInterfaceType.create("speed_output", 1)
-        .setHeaderInfo("能量输出速度设置")
-        .setValueInfo("速度：§a%.2f 倍")
-        // .setFooterInfo(
-        //     "例：0.1 倍即为 " + NovaEngUtils.formatNumber((defaultTransferAmount as float * 0.1) as long) + "RF,10 倍即为 " + NovaEngUtils.formatNumber(defaultTransferAmount * 10) + "RF"
-        // )
+        .setHeaderInfo(game.localize("gui.skt.modularmachinery." + MACHINE + ".smart.output.header"))
+        .setValueInfo(game.localize("gui.skt.modularmachinery." + MACHINE + ".smart.output.value"))
         .setFooterInfo("")
-        .setJeiTooltip("速度范围：最低 §a%.2f 倍§f,最高 §a%.0f 倍", 2)
-        // .setNotEqualMessage("输入输出速度过载或过低！")
+        .setJeiTooltip(game.localize("gui.skt.modularmachinery." + MACHINE + ".smart.output.jei"), 2)
 );
 
 // 写入智能数据接口信息
@@ -333,7 +406,8 @@ function DE_Core_Parallel_Limit(event as RecipeCheckEvent, EnergyInput as BigInt
     val ctrl = event.controller as IMachineController;
     val data = ctrl.customData;
     if (isNull(data)) {
-        event.setFailed("机器没有自定义数据！");
+        // event.setFailed("机器没有自定义数据！");
+        event.setFailed(game.localize("gui.skt.modularmachinery.dream_energy_core.error.no_custom_data"));
         return false;
     }
     if (EnergyInput.compareTo(BigInteger.ZERO) <= 0) {
@@ -341,7 +415,8 @@ function DE_Core_Parallel_Limit(event as RecipeCheckEvent, EnergyInput as BigInt
     }
     val current = BigInteger(Get_CustomData_string(data, "energy", "0"));
     if (current.compareTo(EnergyInput) < 0) {
-        event.setFailed("机器存储能量不足！");
+        // event.setFailed("机器存储能量不足！");
+        event.setFailed(game.localize("gui.skt.modularmachinery.dream_energy_core.error.not_enough_energy"));
         return false;
     }
 
@@ -418,10 +493,15 @@ function Dream_Core_Hyper_Charge(
         ctrl.customData = newData;
     });
 
-    builder.setThreadName("梦之聚合模块");
+    // builder.setThreadName("梦之聚合模块");
+    builder.setThreadName(game.localize("gui.skt.modularmachinery.dream_energy_core.thread.charge"));
+    // builder.addRecipeTooltip(
+    //     "§c梦之聚合模块：",
+    //     "§e需要：§6§l" + formatBigNumber(EnergyInput) + " §eRF"
+    // );
     builder.addRecipeTooltip(
-        "§c梦之聚合模块：",
-        "§e需要：§6§l" + formatBigNumber(EnergyInput) + " §eRF"
+        game.localize("recipetooltip.skt.modularmachinery.dream_energy_core.hyper_charge.1"),
+        game.localize("recipetooltip.skt.modularmachinery.dream_energy_core.hyper_charge.2").replace("%energy%", formatBigNumber(EnergyInput))
     );
     builder.build();
 }

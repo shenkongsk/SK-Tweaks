@@ -24,28 +24,26 @@ import mods.modularmachinery.MachineUpgradeBuilder;
 import mods.modularmachinery.ActiveMachineRecipe;
 import crafttweaker.liquid.ILiquidStack;
 val MACHINE = "infinite_seeker_brain_in_a_vat";
-MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread("探究之脑"));
-// MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread("探究之脑-本我"));
-// MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread("探究之脑-自我"));
-// MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread("探究之脑-超我"));
-MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread("探究之脑-探究"));
+val threadBrain = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.brain");
+val threadCompute = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.compute");
+MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread(threadBrain));
+MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread(threadCompute));
 for i in 1 to 11 {
-    val threadName = "探究之脑-运算-" + i;
+    val threadName = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.calc." + i);
     val recipeName = "brain_whisper_" + i;
+    
     MachineModifier.addCoreThread(MACHINE,
         FactoryRecipeThread.createCoreThread(threadName).addRecipe(recipeName)
     );
 }
 MachineModifier.setMaxThreads(MACHINE, 0);
-
-
 RecipeBuilder.newBuilder("recursive_computing_matter_output", MACHINE, 60)
     .addItemInput(<contenttweaker:recursive_quantum>*1).setChance(0.01).setParallelizeUnaffected(true)
     .addPreCheckHandler(function(event as RecipeCheckEvent) {
         val data = event.controller.customData;
         val nutrient = Get_CustomData_int(data, "Brain_Nutrient", 0);
         if (nutrient < 50) {
-            event.setFailed("大脑缺少养分！");
+            event.setFailed(game.localize("gui.skt.modularmachinery." + MACHINE + ".recursive_computing_matter_output.error.no_nutrient"));
         }
     })
     .addFluidOutput(<liquid:recursive_computing_matter>*512)
@@ -70,24 +68,22 @@ RecipeBuilder.newBuilder("recursive_computing_matter_output", MACHINE, 60)
         event.controller.customData = newData;
     })
     .addRecipeTooltip(
-        "§f大脑§6§l养分§r越多",
-        "§f产出越多",
-        "§f默认产出：§c1x",
-        "§f最大产出：§c80000.0x",
-        "§f需要消耗：§c养分 §ex50"
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".recursive_computing_matter_output.1"),
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".recursive_computing_matter_output.2"),
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".recursive_computing_matter_output.3"),
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".recursive_computing_matter_output.4"),
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".recursive_computing_matter_output.5")
     )
     .setMaxThreads(1)
-    .setThreadName("探究之脑-探究")
+    .setThreadName(threadCompute)
     .build();
-
-
 RecipeBuilder.newBuilder("brain_nutrient", MACHINE, 1)
     .addFluidInput(<liquid:asended_adenosinetriphosphate>*200)
     .addPreCheckHandler(function(event as RecipeCheckEvent) {
         val data = event.controller.customData;
         val nutrient = Get_CustomData_int(data,"Brain_Nutrient",0);
         if((nutrient + 200) >= 1000000) {
-            event.setFailed("养分已满！");
+            event.setFailed(game.localize("gui.skt.modularmachinery." + MACHINE + ".brain_nutrient.error.nutrient_full"));
         }
     })
     .addFactoryFinishHandler(function(event as FactoryRecipeFinishEvent) {
@@ -97,37 +93,26 @@ RecipeBuilder.newBuilder("brain_nutrient", MACHINE, 1)
         event.controller.customData = newData;
     })
     .setMaxThreads(1)
-    .addRecipeTooltip("§f为大脑提供 §e200 §c养分")
-    .setThreadName("探究之脑")
+    .addRecipeTooltip(game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".brain_nutrient.1"))
+    .setThreadName(threadBrain)
     .build();
-
-
-
-
-
-MMEvents.onControllerGUIRender(MACHINE,function(event as ControllerGUIRenderEvent){
+MMEvents.onControllerGUIRender(MACHINE, function(event as ControllerGUIRenderEvent) {
     val ctrl = event.controller;
+    if (isNull(ctrl)) return;
     val data = ctrl.customData;
-    var nutrient = Get_CustomData_int(data,"Brain_Nutrient",0);
-    // var nutrient_id = Get_CustomData_int(data,"Brain_Nutrient_Id",0);
-    // var nutrient_ego = Get_CustomData_int(data,"Brain_Nutrient_Ego",0);
-    // var nutrient_superego = Get_CustomData_int(data,"Brain_Nutrient_Superego",0);
+    
+    var nutrient = Get_CustomData_int(data, "Brain_Nutrient", 0);
+    var actual_bonus = Get_CustomData_double(data, "Bonus", 1.0);
     var info as string[] = [];
-    var actual_bonus = Get_CustomData_double(data,"Bonus",1.0);
-    // 标题行
-    info += "§3║§6✦§b §9§l无尽探求之脑 §f| §7v1.0 ";
-    info += "§3║§d▸ 养分： §e" + nutrient + " / 1000000";
-    info += "§3║§b▸ 递归推演物质： §e" + Math.round(actual_bonus) as int + "x";
-    info += "§3║§b▸ 瑟尔： §e" + Math.round(Get_CustomData_double(data,"Bonus_1",1.0)) as int + "x";
-    info += "§3║§b▸ 阿克拉斯特·科瓦莱恩： §e" + Math.round(Get_CustomData_double(data,"Bonus_2",1.0)) as int + "x";
-    info += "§3║§b▸ 维狄萨斯·安纳斯： §e" + Math.round(Get_CustomData_double(data,"Bonus_3",1.0)) as int + "x";
-    info += "§3║§b▸ 欧姆托斯·费拉克： §e" + Math.round(Get_CustomData_double(data,"Bonus_4",1.0)) as int + "x";
-    info += "§3║§b▸ 丹奈斯·鲁森： §e" + Math.round(Get_CustomData_double(data,"Bonus_5",1.0)) as int + "x";
-    info += "§3║§b▸ 泰兰： §e" + Math.round(Get_CustomData_double(data,"Bonus_6",1.0)) as int + "x";
-    info += "§3║§b▸ 库兰德·泰尔兰： §e" + Math.round(Get_CustomData_double(data,"Bonus_7",1.0)) as int + "x";
-    info += "§3║§b▸ 库拉德·暗穆兰： §e" + Math.round(Get_CustomData_double(data,"Bonus_8",1.0)) as int + "x";
-    info += "§3║§b▸ 库拉德·加莱： §e" + Math.round(Get_CustomData_double(data,"Bonus_9",1.0)) as int + "x";
-    info += "§3║§b▸ 斯塔沃·德梅兰： §e" + Math.round(Get_CustomData_double(data,"Bonus_10",1.0)) as int + "x";
+    val baseKey = "gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.";
+    info += game.localize(baseKey + "1");
+    info += game.localize(baseKey + "2").replace("%s", "" + nutrient);
+    info += game.localize(baseKey + "3").replace("%s", "" + (Math.round(actual_bonus) as int));
+    for i in 1 .. 11 {
+        val bonusVal = Get_CustomData_double(data, "Bonus_" + i, 1.0);
+        val rounded = "" + (Math.round(bonusVal) as int);
+        info += game.localize(baseKey + (i + 3)).replace("%s", rounded);
+    }
     event.extraInfo = info;
 });
 
@@ -178,67 +163,66 @@ Recipe_Builder_SK(
     2147483647,
     0
 );
-
-
 function BrainLine_Recipe_Builder(
     recipeName as string,
     ItemInputs as IIngredient[],
     FluidInputs as ILiquidStack[],
     FluidOutput as ILiquidStack,
     NutrientCost as int,
-    // Nutrient_Id_Cost as int,
-    // Nutrient_Ego_Cost as int,
-    // Nutrient_Superego_Cost as int,
     MaxBonus as double,
     ThreadName as string,
     time as int
 ) as void {
-    val builder = RecipeBuilder.newBuilder(recipeName, "infinite_seeker_brain_in_a_vat", time);
+    val MACHINE = "infinite_seeker_brain_in_a_vat";
+    val builder = RecipeBuilder.newBuilder(recipeName, MACHINE, time);
+    
     for item in ItemInputs {
         builder.addItemInput(item);
     }
     for fluid in FluidInputs {
         builder.addFluidInput(fluid);
     }
+    
     builder.addPreCheckHandler(function(event as RecipeCheckEvent) {
         val data = event.controller.customData;
         val nutrient = Get_CustomData_int(data, "Brain_Nutrient", 0);
         if (nutrient < NutrientCost) {
-            event.setFailed("大脑缺少养分！");
+            event.setFailed(game.localize("gui.skt.modularmachinery." + MACHINE + ".error.no_nutrient"));
         }
     });
+    
     builder.addFluidOutput(FluidOutput).addFluidModifier(function(controller, liquid) {
         val data = controller.customData;
         val nutrient = Get_CustomData_int(data, "Brain_Nutrient", 0);
         var actual_bonus = 1.0;
         if (nutrient > 0) {
             actual_bonus = MaxBonus * (nutrient as double / 1000000.0);
-            if (actual_bonus < 1.0) actual_bonus = 1.0;   // 保证不低于 1x
+            if (actual_bonus < 1.0) actual_bonus = 1.0;
         } else {
             actual_bonus = 1.0;
         }
         val totalAmount = (liquid.amount as int * actual_bonus) as int;
-        
-
         val newData = data + ({ ("Bonus_" + ThreadName): actual_bonus } as IData);
         controller.customData = newData;
-        
         return FluidOutput * totalAmount;
     });
+    
     builder.addFactoryFinishHandler(function(event as FactoryRecipeFinishEvent) {
         var data = event.controller.customData;
         val new_nutrient = Get_CustomData_int(data, "Brain_Nutrient", 0) - NutrientCost;
         var newData = data + ({ "Brain_Nutrient": new_nutrient } as IData);
         event.controller.customData = newData;
     });
+    val tooltipKey = "recipetooltip.skt.modularmachinery." + MACHINE + ".brain_whisper_tooltip.";
     builder.addRecipeTooltip(
-        "§f大脑§6§l养分§r越多",
-        "§f产出越多",
-        "§f默认产出：§c1x",
-        "§f最大产出：§c" + MaxBonus + "x",
-        "§f需要消耗：§c养分 §ex" + NutrientCost
+        game.localize(tooltipKey + "1"),
+        game.localize(tooltipKey + "2"),
+        game.localize(tooltipKey + "3"),
+        game.localize(tooltipKey + "4").replace("%bonus%", "" + MaxBonus),
+        game.localize(tooltipKey + "5").replace("%cost%", "" + NutrientCost)
     );
-    builder.setThreadName("探究之脑-运算-" + ThreadName);
+    val localizedThreadName = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.calc." + ThreadName);
+    builder.setThreadName(localizedThreadName);
     builder.setMaxThreads(1);
     builder.build();
 }

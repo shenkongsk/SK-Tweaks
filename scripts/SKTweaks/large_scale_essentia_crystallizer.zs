@@ -18,7 +18,6 @@ import crafttweaker.liquid.ILiquidStack;
 
 val MACHINE = "large_scale_essentia_crystallizer";
 MachineModifier.setMaxThreads(MACHINE, 53);
-<modularmachinery:large_scale_essentia_crystallizer_factory_controller>.addTooltip(format.gold("内置额外53线程！"));
 
 
 

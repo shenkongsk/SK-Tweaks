@@ -262,6 +262,7 @@ modularmachinery.warren_extractor_self=迷道提取器：自显化
 modularmachinery.utopic_spires=乌托邦尖塔
 modularmachinery.mythic_processor_enricher=递归处理器：溶解器
 
+# DLC
 modularmachinery.advanced_transposer=§d奥秘流体转置机
 modularmachinery.alfheim_portal=§a亚尔夫海姆传送枢纽
 modularmachinery.auto_altar=§a自动化符文祭坛
@@ -315,3 +316,374 @@ modularmachinery.totally_real_tardis_structure=肯定是真的塔迪斯结构
 modularmachinery.dream_energy_core=§b梦之§a能量核心
 modularmachinery.large_fridge=§b稍微大一点的冰箱
 modularmachinery.astral_compressor=§b星界压缩机
+
+# tooltips
+tooltip.skt.modularmachinery.alfheim_portal_factory_controller.1=§6默认并行数：512
+tooltip.skt.modularmachinery.alfheim_portal_factory_controller.2=§6有3位精灵愿意和你交易！
+tooltip.skt.modularmachinery.auto_altar_controller.1=§6默认并行数：4
+tooltip.skt.modularmachinery.auto_thaumatorium_controller.1=§6默认并行数：256
+tooltip.skt.modularmachinery.blood_abyss_altar_factory_controller.1=§6默认并行数：1024
+tooltip.skt.modularmachinery.blood_abyss_altar_factory_controller.2=§6普通线程数：10
+tooltip.skt.modularmachinery.blood_abyss_altar_factory_controller.3=§c自动搭建时，混沌龙块可能会被龙块代替，导致不成型！
+tooltip.skt.modularmachinery.blood_abyss_altar_factory_controller.4=§c请手动替换！
+tooltip.skt.modularmachinery.carpet_duplicator_1000_factory_controller.1=§4为什么你需要这个？
+tooltip.skt.modularmachinery.dimension_drill_factory_controller.1=§6默认并行数：32
+tooltip.skt.modularmachinery.dimension_drill_factory_controller.2=§4这个**玩意在主世界无法读取矿脉！
+tooltip.skt.modularmachinery.dimension_drill_factory_controller.3=§4配方运行过一次后才会显示矿脉！
+tooltip.skt.modularmachinery.draconic_mythical_infusion_factory_controller.1=§6默认并行数：64
+tooltip.skt.modularmachinery.draconic_mythical_infusion_factory_controller.2=§6普通线程数：4
+tooltip.skt.modularmachinery.draconic_mythical_infusion_factory_controller.3=§c3×3的龙研能量核心稳定器可能需手动放置！
+tooltip.skt.modularmachinery.fluix_reactor_factory_controller.1=§6默认并行数：64
+tooltip.skt.modularmachinery.fluix_reactor_factory_controller.2=§6普通线程数：3
+tooltip.skt.modularmachinery.infinite_recursive_factory_factory_controller.1=§6默认并行数：256
+tooltip.skt.modularmachinery.infinite_recursive_factory_factory_controller.2=§6普通线程数：32
+tooltip.skt.modularmachinery.infinite_recursive_factory_factory_controller.3=§c并行数可以通过§6【寰宇平衡】§c升级！
+tooltip.skt.modularmachinery.infinite_recursive_factory_factory_controller.4=§c最高§64194304§c并行数！
+tooltip.skt.modularmachinery.infinite_recursive_factory_factory_controller.5=§4机器结构内放置的并行控制器§4§l无效
+tooltip.skt.modularmachinery.large_scale_chicken_farm_factory_controller.1=§6普通线程数：32
+tooltip.skt.modularmachinery.large_scale_chicken_farm_factory_controller.2=§c若使用了§6MMCE Addition
+tooltip.skt.modularmachinery.large_scale_chicken_farm_factory_controller.3=§c那你大概不需要这个机器了...吗？
+tooltip.skt.modularmachinery.large_scale_essentia_crystallizer_factory_controller.1=§6普通线程数：53
+tooltip.skt.modularmachinery.large_scale_hypergrowth_insolator_factory_controller.1=§6普通线程数：32
+tooltip.skt.modularmachinery.machine_daisy_controller.1=§6默认并行数：64
+tooltip.skt.modularmachinery.machine_daisy_controller.2=§c蕴魔土上方不要放方块！
+tooltip.skt.modularmachinery.machine_mana_pool_controller.1=§6默认并行数：256
+tooltip.skt.modularmachinery.magic_vat_factory_controller.1=§6默认并行数：4
+tooltip.skt.modularmachinery.magic_vat_factory_controller.2=§6普通线程数：4
+tooltip.skt.modularmachinery.meatballium_crucible_controller.1=§6默认并行数：256
+tooltip.skt.modularmachinery.mechanized_essentia_smeltery_controller.1=§c如果放置机械源质输出仓时显示 输入输出仓无效 ，
+tooltip.skt.modularmachinery.mechanized_essentia_smeltery_controller.2=§c请将对应仓室接通ME网络！
+tooltip.skt.modularmachinery.deep_void_excavator_factory_controller.1=§c可在科幻方块（ME控制器）上放置透镜
+tooltip.skt.modularmachinery.deep_void_excavator_factory_controller.2=§e特殊透镜请搜索：§6特殊深度虚空采掘透镜
+tooltip.skt.modularmachinery.large_fridge_factory_controller.1=§c冷却液只能从后方输入！
+tooltip.skt.modularmachinery.numeron_network_factory_controller.1=§6默认并行数：256
+tooltip.skt.modularmachinery.numeron_network_factory_controller.2=§6普通线程数：64
+tooltip.skt.modularmachinery.numeron_network_factory_controller.3=§a可以安装子模块升级
+tooltip.skt.modularmachinery.numeron_network_factory_controller.4=§a子模块机器必须在指定位置成型
+tooltip.skt.modularmachinery.numeron_network_factory_controller.5=§a各子模块位置可在主控制器结构中看到提示
+tooltip.skt.modularmachinery.numeron_network_factory_controller.6=§c（信标基座方块）
+tooltip.skt.modularmachinery.mythic_fractal_core_1_factory_controller.1=§c『源数网络附属模块——§6一阶神话共鸣模块§c』
+tooltip.skt.modularmachinery.mythic_fractal_core_1_factory_controller.2=§c机器朝向必须于主控制器一致才能正确成型！
+tooltip.skt.modularmachinery.mythic_fractal_core_1_factory_controller.3=§6耗能 x 0.05 速度 x 20
+tooltip.skt.modularmachinery.mythic_fractal_core_2_factory_controller.1=§c『源数网络附属模块——§6二阶神话共鸣模块§c』
+tooltip.skt.modularmachinery.mythic_fractal_core_2_factory_controller.2=§c机器朝向必须于主控制器一致才能正确成型！
+tooltip.skt.modularmachinery.mythic_fractal_core_2_factory_controller.3=§6允许副产物产出
+tooltip.skt.modularmachinery.mythic_fractal_core_3_factory_controller.1=§c『源数网络附属模块——§6三阶神话共鸣模块§c』
+tooltip.skt.modularmachinery.mythic_fractal_core_3_factory_controller.2=§c机器朝向必须于主控制器一致才能正确成型！
+tooltip.skt.modularmachinery.mythic_fractal_core_3_factory_controller.3=§6并行数 x 16 主产物产出 x 16
+tooltip.skt.modularmachinery.mythic_fractal_core_4_factory_controller.1=§c『源数网络附属模块——§6四阶神话共鸣模块§c』
+tooltip.skt.modularmachinery.mythic_fractal_core_4_factory_controller.2=§c机器朝向必须于主控制器一致才能正确成型！
+tooltip.skt.modularmachinery.mythic_fractal_core_4_factory_controller.3=§6副产物产出 x 8
+tooltip.skt.modularmachinery.mythic_fractal_core_5_factory_controller.1=§c『源数网络附属模块——§6五阶神话共鸣模块§c』
+tooltip.skt.modularmachinery.mythic_fractal_core_5_factory_controller.2=§c机器朝向必须于主控制器一致才能正确成型！
+tooltip.skt.modularmachinery.mythic_fractal_core_5_factory_controller.3=§6耗能 x 0.05 速度 x 2 并行数 x 256
+tooltip.skt.modularmachinery.quantum_catalytic_reactor_array_factory_controller.1=§6默认并行数：256
+tooltip.skt.modularmachinery.quantum_catalytic_reactor_array_factory_controller.2=§6普通线程数：5
+tooltip.skt.modularmachinery.quantum_catalytic_reactor_array_factory_controller.3=§c3×3的龙研能量核心稳定器可能需手动放置！
+tooltip.skt.modularmachinery.solar_array_controller.1=§6[可连接到§a梦之§b能量核心§6]
+tooltip.skt.modularmachinery.solar_array_controller.2=§c可以放置太阳能发电机和加速配置
+tooltip.skt.modularmachinery.solar_array_controller.3=§c太阳能发电机发电量可叠加
+tooltip.skt.modularmachinery.solar_array_controller.4=§c每tick发电过高可能不会工作！！
+tooltip.skt.modularmachinery.solar_array_controller.5=§c每次重进，可能需要重新放入材料才会正确输出
+tooltip.skt.modularmachinery.solar_array_controller.6=§c控制器拆了重放也可以
+tooltip.skt.modularmachinery.dream_energy_core_factory_controller.1=§c用于存储能量
+tooltip.skt.modularmachinery.dream_energy_core_factory_controller.2=§c用智能数据接口来确定输入
+tooltip.skt.modularmachinery.dream_energy_core_factory_controller.3=§c存储§4§l 近乎无限 §c的RF！
+tooltip.skt.modularmachinery.dream_energy_core_factory_controller.4=§a感谢Hikari_Nova的授权！
+tooltip.skt.modularmachinery.mechanized_coop_controller.1=§6MMCE Addition§c新功能！
+tooltip.skt.modularmachinery.mechanized_coop_controller.2=§c不消耗的配方可以合并输出！
+tooltip.skt.modularmachinery.mechanized_coop_controller.3=§c让鸡舍可以实现“伪”多线程！
+tooltip.skt.modularmachinery.gate_of_rainboom_factory_controller.1=§6默认并行数：256
+tooltip.skt.modularmachinery.gate_of_rainboom_factory_controller.2=§6普通线程数：4
+
+# 地毯复制
+gui.skt.modularmachinery.carpet_duplicator_1000.1=§a目前输出：§f%color%地毯 §a× §f%count%
+
+# 无尽探求之脑
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.1=§3║§6✦§b §9§l无尽探求之脑 §f| §7v1.0 
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.2=§3║§d▸ 养分： §e%s / 1000000
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.3=§3║§b▸ 递归推演物质： §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.4=§3║§b▸ 瑟尔： §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.5=§3║§b▸ 阿克拉斯特·科瓦莱恩： §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.6=§3║§b▸ 维狄萨斯·安纳斯： §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.7=§3║§b▸ 欧姆托斯·费拉克： §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.8=§3║§b▸ 丹奈斯·鲁森： §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.9=§3║§b▸ 泰兰： §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.10=§3║§b▸ 库兰德·泰尔兰： §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.11=§3║§b▸ 库拉德·暗穆兰： §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.12=§3║§b▸ 库拉德·加莱： §e%sx
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.13=§3║§b▸ 斯塔沃·德梅兰： §e%sx
+
+# 维度钻探机
+gui.skt.modularmachinery.dimension_drill.1=§9当前区块矿脉: §a%s
+gui.skt.modularmachinery.dimension_drill.preview.name=§d§l矿脉挖掘
+gui.skt.modularmachinery.dimension_drill.preview.lore.1=§6这台机器会根据§4§l沉浸矿脉§6生成产物
+gui.skt.modularmachinery.dimension_drill.preview.lore.2=§6如果没有矿脉，则生成圆石
+
+# 寰宇递归工厂
+gui.skt.modularmachinery.infinite_recursive_factory.1=§3║§6✦ §9§l寰宇§3§l递归§b§l工厂 §f| §7v1.0
+gui.skt.modularmachinery.infinite_recursive_factory.2=§3║§b▸ 并行升级数量: §a%upgrades%
+gui.skt.modularmachinery.infinite_recursive_factory.3=§3║§b▸ 当前最大并行数: §a%max%§e / 4194304
+
+# 深度虚空采掘机
+gui.skt.modularmachinery.deep_void_excavator.1=§3║§6✦ §9深度虚空采掘机
+gui.skt.modularmachinery.deep_void_excavator.2=§a当前透镜：§f§l%lens%
+gui.skt.modularmachinery.deep_void_excavator.3_has_lens=§a对应颜色水晶/矿石权重 §b× 50
+gui.skt.modularmachinery.deep_void_excavator.3_no_lens=§a未放置有效透镜，无额外权重加成
+gui.skt.modularmachinery.deep_void_excavator.4=§a时运升级数量§b %fortune% / 16
+gui.skt.modularmachinery.deep_void_excavator.5=§a当前产出倍率§b %multiplier% x
+gui.skt.modularmachinery.deep_void_excavator.lens.none=§c未检测到透镜
+gui.skt.modularmachinery.deep_void_excavator.lens.invalid=§c未检测到有效透镜
+gui.skt.modularmachinery.deep_void_excavator.lens.unknown=§c未知颜色 (meta=%meta%)
+gui.skt.modularmachinery.deep_void_excavator.lens.crystal=水晶
+gui.skt.modularmachinery.deep_void_excavator.lens.log=原木
+gui.skt.modularmachinery.deep_void_excavator.lens.sapling=树苗
+gui.skt.modularmachinery.deep_void_excavator.lens.leaves=树叶
+gui.skt.modularmachinery.deep_void_excavator.lens.flower=鲜花
+gui.skt.modularmachinery.deep_void_excavator.lens.food=食物
+gui.skt.modularmachinery.deep_void_excavator.lens.seed=种子
+gui.skt.modularmachinery.deep_void_excavator.lens.plant=植物
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.0=白色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.1=橙色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.2=品红色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.3=淡蓝色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.4=黄色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.5=黄绿色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.6=粉色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.7=灰色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.8=淡灰色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.9=青色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.10=紫色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.11=蓝色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.12=棕色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.13=绿色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.14=红色
+gui.skt.modularmachinery.deep_void_excavator.lens.colored.15=黑色
+gui.skt.modularmachinery.deep_void_excavator.thread.upgrade=升级核心
+gui.skt.modularmachinery.deep_void_excavator.thread.deep_mining=深度采掘核心
+gui.skt.modularmachinery.deep_void_excavator.error.no_weight=§c没有可用的产出权重
+gui.skt.modularmachinery.deep_void_excavator.error.random_fail=§c随机选择失败
+gui.skt.modularmachinery.deep_void_excavator.error.fortune_max=§c时运升级已满！
+gui.skt.modularmachinery.deep_void_excavator.preview.name=§b虚空采掘
+gui.skt.modularmachinery.deep_void_excavator.preview.lore=§e根据放入的虚空矿机来进行不同模式的采矿
+recipetooltip.skt.modularmachinery.deep_void_excavator.upgrade_for_deep_miner_fortune.1=§a消耗一个§6幸运强化部件§a
+recipetooltip.skt.modularmachinery.deep_void_excavator.upgrade_for_deep_miner_fortune.2=增加 §61§a 级时运升级
+recipetooltip.skt.modularmachinery.deep_void_excavator.upgrade_for_deep_miner_fortune.3=最大 §616§a 级
+
+# 稍微大一点的冰箱
+gui.skt.modularmachinery.large_fridge.1=§3║§6✦§b 稍微大一点的冰箱 §f| §7v1.0
+gui.skt.modularmachinery.large_fridge.2=§3║§b▸§a 冷值 §f： §9%coolant%
+gui.skt.modularmachinery.large_fridge.thread.coolant=冷却模块
+gui.skt.modularmachinery.large_fridge.error.not_enough_coolant=§c冷值不够！
+gui.skt.modularmachinery.large_fridge.error.coolant_full=§c冷值存储已达极限！
+recipetooltip.skt.modularmachinery.large_fridge.item_input.1=§9[冷却模块]
+recipetooltip.skt.modularmachinery.large_fridge.item_input.2=需要§9 %amount% §r点冷值
+recipetooltip.skt.modularmachinery.large_fridge.fluid_input.1=§b[冷却液输入]
+recipetooltip.skt.modularmachinery.large_fridge.fluid_input.2=§r输入 §6%s%§r,
+recipetooltip.skt.modularmachinery.large_fridge.fluid_input.3=§r为§b冷却模块§r提供§9 %amount% §r点§b§l冷值
+
+# 源数网络
+gui.skt.modularmachinery.numeron_network.title=§3║§5✦§d 源数网络 §f| §7v1.0
+gui.skt.modularmachinery.numeron_network.main=§3║§b▸ §7主结构：§r%status%
+gui.skt.modularmachinery.numeron_network.extra_1=§3║§b▸ §e第一神话叠壳：§r%status%
+gui.skt.modularmachinery.numeron_network.extra_2=§3║§b▸ §e第二神话叠壳：§r%status%
+gui.skt.modularmachinery.numeron_network.extra_3=§3║§b▸ §e第三神话叠壳：§r%status%
+gui.skt.modularmachinery.numeron_network.extra_4=§3║§b▸ §e第四神话叠壳：§r%status%
+gui.skt.modularmachinery.numeron_network.extra_5=§3║§b▸ §e第五神话叠壳：§r%status%
+gui.skt.modularmachinery.numeron_network.energy=§3║§b▸ §6能量升级：§r%energy%x
+gui.skt.modularmachinery.numeron_network.parallel=§3║§b▸ §6并行处理：§r%parallel%x
+gui.skt.modularmachinery.numeron_network.main_product=§3║§b▸ §6主产物：§r16x
+gui.skt.modularmachinery.numeron_network.sub_product=§3║§b▸ §6附产物：§r8x
+gui.skt.modularmachinery.numeron_network.status_formed=§a● 已成型
+gui.skt.modularmachinery.numeron_network.status_connected=§d● 已连接
+gui.skt.modularmachinery.numeron_network.preview.byproduct_upgrade=§e需要升级：§b副产出升级
+gui.skt.modularmachinery.numeron_network.thread.monitor=网络监控器
+gui.skt.modularmachinery.mythic_fractal_core.thread.maintenance=网络维护单元
+recipetooltip.skt.modularmachinery.mythic_fractal_core.connect.1=§d[网络连接维持]
+recipetooltip.skt.modularmachinery.numeron_network.ore_processing_connection.1=§d[网络连接维持]
+gui.skt.modularmachinery.numeron_network.thread.monitor=网络监控器
+
+# 神话太阳能阵列
+gui.skt.modularmachinery.solar_array.title=§3║§6✦§6 神话太阳能阵列 §f| §7v1.0
+gui.skt.modularmachinery.solar_array.base_energy=§3║§b▸ 基础能量产出：§6%base_energy% §bRF/t
+gui.skt.modularmachinery.solar_array.core_connected=§3║§a▸ §a梦之§b能量核心§r：§a● 已连接
+gui.skt.modularmachinery.solar_array.core_disconnected=§3║§c▸ §a梦之§b能量核心§r：§c○ 未连接
+gui.skt.modularmachinery.solar_array.upgrade_multiplier=§3║§b▸ 额外乘数：§6%multiplier%x
+gui.skt.modularmachinery.solar_array.parallel=§3║§b▸ 并行数：§6%parallel%
+gui.skt.modularmachinery.solar_array.total_output=§3║§6▸ 总产出：§e%total% §bRF/t
+gui.skt.modularmachinery.solar_array.error.upgrade_active=§c该升级已激活！
+recipetooltip.skt.modularmachinery.solar_array.upgrade.1=§a安装太阳能阵列升级
+recipetooltip.skt.modularmachinery.solar_array.upgrade.2=§b倍率：%mult%x
+recipetooltip.skt.modularmachinery.solar_array.upgrade.3=§c连接到§a梦之§b能量核心§c时才生效！
+
+# 梦之能量核心
+gui.skt.modularmachinery.dream_energy_core.title=§3║§6✦§b 梦之§a能量核心 §f| §7v2.0
+gui.skt.modularmachinery.dream_energy_core.structure=§3║§b▸ §7结构：§r§a已形成
+gui.skt.modularmachinery.dream_energy_core.status=§3║§b▸ §7状态：§r%status%
+gui.skt.modularmachinery.dream_energy_core.energy_stored=§3║§b▸ 存储电量：§6%energy%
+gui.skt.modularmachinery.dream_energy_core.energy_capacity=§3║§b▸ 存储上限：§6∞ RF
+gui.skt.modularmachinery.dream_energy_core.input_status=§3║§a▸ 能量输入：§r%status%
+gui.skt.modularmachinery.dream_energy_core.output_status=§3║§c▸ 能量输出：§r%status%
+gui.skt.modularmachinery.dream_energy_core.charge_status=§3║§d▸ 能量聚合：§r%status%
+gui.skt.modularmachinery.dream_energy_core.input_rate=§3║§b▸ 当前输入：§6%rate% RF/t
+gui.skt.modularmachinery.dream_energy_core.output_rate=§3║§b▸ 当前输出：§6%rate% RF/t
+gui.skt.modularmachinery.dream_energy_core.charge_parallel=§3║§d▸ 当前聚合最大并行数：§6%parallel%§cx
+gui.skt.modularmachinery.dream_energy_core.cpu_load=§3║§b▸ CPU 负载：§6%load%%
+gui.skt.modularmachinery.status.working=§a● 工作中
+gui.skt.modularmachinery.status.idle=§7○ 待机
+gui.skt.modularmachinery.dream_energy_core.thread.input=梦之输入模块
+gui.skt.modularmachinery.dream_energy_core.thread.output=梦之输出模块
+gui.skt.modularmachinery.dream_energy_core.thread.charge=梦之聚合模块
+gui.skt.modularmachinery.dream_energy_core.error.not_enough_output=§c能量不够输出
+gui.skt.modularmachinery.dream_energy_core.error.no_custom_data=§c机器没有自定义数据！
+gui.skt.modularmachinery.dream_energy_core.error.not_enough_energy=§c机器存储能量不足！
+recipetooltip.skt.modularmachinery.dream_energy_core.hyper_charge.1=§c梦之聚合模块：
+recipetooltip.skt.modularmachinery.dream_energy_core.hyper_charge.2=§e需要：§6§l%energy% §eRF
+gui.skt.modularmachinery.dream_energy_core.smart.input.header=能量输入速度设置
+gui.skt.modularmachinery.dream_energy_core.smart.input.value=速度：§a%.2f 倍
+gui.skt.modularmachinery.dream_energy_core.smart.input.jei=速度范围：最低 §a%.2f 倍§f,最高 §a%.0f 倍
+gui.skt.modularmachinery.dream_energy_core.smart.output.header=能量输出速度设置
+gui.skt.modularmachinery.dream_energy_core.smart.output.value=速度：§a%.2f 倍
+gui.skt.modularmachinery.dream_energy_core.smart.output.jei=速度范围：最低 §a%.2f 倍§f,最高 §a%.0f 倍
+
+# 七星圣坛
+gui.skt.modularmachinery.the_sevens.1=§5║§6✦ §d七星圣坛
+gui.skt.modularmachinery.the_sevens.2=§5║§e▸ §9%type%能量：§b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.3=§5║§e▸ §9%type%能量：§b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.4=§5║§e▸ §9%type%能量：§b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.5=§5║§e▸ §9%type%能量：§b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.6=§5║§e▸ §9%type%能量：§b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.7=§5║§e▸ §9%type%能量：§b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.8=§5║§e▸ §9%type%能量：§b%current%§r / %limit%
+gui.skt.modularmachinery.the_sevens.type.Cosmos=寰宇
+gui.skt.modularmachinery.the_sevens.type.Dark=黑暗
+gui.skt.modularmachinery.the_sevens.type.Astral=星辉
+gui.skt.modularmachinery.the_sevens.type.Pristine=纯净
+gui.skt.modularmachinery.the_sevens.type.Avaritia=贪婪
+gui.skt.modularmachinery.the_sevens.type.Blackhole=黑洞
+gui.skt.modularmachinery.the_sevens.type.Eternal=永恒
+
+# Recipe Tooltips
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.1=§f大脑§6§l养分§r越多
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.2=§f产出越多
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.3=§f默认产出：§c1x
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.4=§f最大产出：§c80000.0x
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.5=§f需要消耗：§c养分 §ex50
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.error.no_nutrient=§c大脑缺少养分！
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_nutrient.error.nutrient_full=§c养分已满！
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_nutrient.1=§f为大脑提供 §e200 §c养分
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.brain=探究之脑
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.compute=探究之脑-探究
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.1=探究之脑-运算-1
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.2=探究之脑-运算-2
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.3=探究之脑-运算-3
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.4=探究之脑-运算-4
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.5=探究之脑-运算-5
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.6=探究之脑-运算-6
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.7=探究之脑-运算-7
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.8=探究之脑-运算-8
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.9=探究之脑-运算-9
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.10=探究之脑-运算-10
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.thread.calc.11=探究之脑-运算-11
+gui.skt.modularmachinery.infinite_seeker_brain_in_a_vat.error.no_nutrient=§c大脑缺少养分！
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_whisper_tooltip.1=§f大脑§6§l养分§r越多
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_whisper_tooltip.2=§f产出越多
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_whisper_tooltip.3=§f默认产出：§c1x
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_whisper_tooltip.4=§f最大产出：§c%bonus%x
+recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.brain_whisper_tooltip.5=§f需要消耗：§c养分 §ex%cost%
+
+# 地毯复制
+recipetooltip.skt.modularmachinery.carpet_duplicator_1000.wool_duplicator.1=§f根据智能数据接口的值
+recipetooltip.skt.modularmachinery.carpet_duplicator_1000.wool_duplicator.2=§f输出指定颜色和数量的地毯
+gui.skt.modularmachinery.carpet_duplicator_1000.thread.main=地毯复制核心
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.color.header=羊毛颜色选择
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.color.value=当前颜色索引: §a%.0f
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.color.footer=0白 1橙 2品红 3淡蓝 4黄 5黄绿 6粉 7灰 8淡灰 9青 10紫 11蓝 12棕 13绿 14红 15黑
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.color.jei=颜色索引范围 0-15
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.count.header=单次输出数量
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.count.value=当前数量: §a%.0f
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.count.footer=数量范围 1 ~ 2147483647
+gui.skt.modularmachinery.carpet_duplicator_1000.smart.count.jei=数量范围 1-2147483647
+
+# 再定义器
+gui.skt.modularmachinery.definer_three_sk.thread.definer=§e再定义器
+recipetooltip.skt.modularmachinery.definer_three_sk.definer_sk_1_recipe.1=§c配方§e可能会§c导致机器堵塞！§r
+recipetooltip.skt.modularmachinery.definer_three_sk.definer_sk_2_recipe.1=维度要求：§b炼金界§r
+recipetooltip.skt.modularmachinery.definer_three_sk.definer_sk_2_recipe.2=§c配方§e可能会§c导致机器堵塞！§r
+recipetooltip.skt.modularmachinery.definer_three_sk.definer_sk_3_recipe.1=维度要求：§b叁壹界§r
+recipetooltip.skt.modularmachinery.definer_three_sk.definer_sk_3_recipe.2=§c配方§e不会§c导致机器堵塞！§r
+
+# 假合成
+gui.skt.word.integrated_controller=集成控制器
+gui.skt.word.controller=控制器
+gui.skt.word.terminal=终端
+gui.skt.word.suit=套装
+recipetooltip.skt.modularmachinery.me_mythic_assembler.transcriber.1=§f输入xxx控制器/集成控制器和纸
+recipetooltip.skt.modularmachinery.me_mythic_assembler.transcriber.2=§f输出名字为xxx套装的纸
+recipetooltip.skt.modularmachinery.me_mythic_assembler.transcriber.3=§c控制器不会被消耗
+recipetooltip.skt.modularmachinery.me_mythic_assembler.transcriber.4=§e几乎支持所有模块化机器的控制器
+
+# 寰宇递归工厂
+gui.skt.modularmachinery.infinite_recursive_factory.thread.parallel_upgrade=并行安装
+gui.skt.modularmachinery.infinite_recursive_factory.thread.parallel_downgrade=并行卸载
+gui.skt.modularmachinery.infinite_recursive_factory.error.max_parallel=§c已达到并行升级上限！无法继续升级。
+gui.skt.modularmachinery.infinite_recursive_factory.error.no_parallel_upgrade=§c并行升级数量不足 1，无法降级！
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_upgrade.1=§b[§6并行安装§b]§r
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_upgrade.2=消耗一个升级
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_upgrade.3=为机器增加 §c256 并行数
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_downgrade.1=§b[§6并行卸载§b]§r
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_downgrade.2=消耗一张纸
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_downgrade.3=减少 §c256 并行数
+recipetooltip.skt.modularmachinery.infinite_recursive_factory.parallel_downgrade.4=并返还一个升级
+gui.skt.modularmachinery.infinite_recursive_factory.catalyst.eye_of_harmony=§c和谐之眼能量单元§9--§a能量输入减少90%
+gui.skt.modularmachinery.infinite_recursive_factory.catalyst.flame_of_actualization=§c显化之焰§9--§a能量输入增加900%,速度提升400%
+
+# 顺序装配
+recipetooltip.skt.sequenced_assembler.1=§c配方需要§6顺序输入§c！！§r
+
+# 梦核相关
+recipetooltip.skt.decore.energy_input=§e需要 RF：§6%energy%
+recipetooltip.skt.decore.energy_output=§eRF 输出：§6%energy%
+recipetooltip.skt.decore.need_connection=§a梦之§b能量核心§6连接:
+
+# 共鸣器
+gui.skt.modularmachinery.resonator.catalyst.balance=§6平衡催化器
+gui.skt.modularmachinery.resonator.catalyst.one_power=§2至上力共鸣核心
+gui.skt.modularmachinery.resonator.catalyst.binding=§5束缚共鸣核心
+gui.skt.modularmachinery.harmony_resonator.thread.main=和谐共鸣器
+gui.skt.modularmachinery.harmony_resonator.thread.converter=和谐转化器
+gui.skt.modularmachinery.taint_resonator.thread.main=腐化共鸣器
+gui.skt.modularmachinery.taint_resonator.thread.converter=腐化转化器
+gui.skt.modularmachinery.harmony_resonator.error.not_enough_resonance=§c共鸣强度不够！
+gui.skt.modularmachinery.harmony_resonator.error.missing_base=§c缺少基底！
+gui.skt.modularmachinery.harmony_resonator.error.max_resonance=§c已达到最大共鸣！
+gui.skt.modularmachinery.taint_resonator.error.not_enough_resonance=§c共鸣强度不够！
+gui.skt.modularmachinery.taint_resonator.error.missing_base=§c缺少基底！
+gui.skt.modularmachinery.taint_resonator.error.max_resonance=§c已达到最大共鸣！
+gui.skt.modularmachinery.harmony_resonator.1=§3║§6✦§a 和谐共鸣器 §f| §7v1.0
+gui.skt.modularmachinery.harmony_resonator.2=§3║§b▸§9 共鸣强度 §f| §7%level% / 1000
+gui.skt.modularmachinery.harmony_resonator.3=§3║§b▸§9 共鸣器：%catalyst%
+gui.skt.modularmachinery.taint_resonator.1=§3║§6✦§5 腐化共鸣器 §f| §7v1.0
+gui.skt.modularmachinery.taint_resonator.2=§3║§b▸§9 共鸣强度 §f| §7%level% / 1000
+gui.skt.modularmachinery.taint_resonator.3=§3║§b▸§9 共鸣器：%catalyst%
+recipetooltip.skt.modularmachinery.harmony_resonator.harmony_crystal_make.1=§d维度要求：§b叁壹界
+recipetooltip.skt.modularmachinery.harmony_resonator.harmony_crystal_make.2=§a需要共鸣强度：§e%resonation%
+recipetooltip.skt.modularmachinery.harmony_resonator.harmony_crystal_make.preview=§r需要在§b基座§r上放置§6%base_item%§r作为基底
+recipetooltip.skt.modularmachinery.harmony_resonator.harmonic_ingot_make.1=§d维度要求：§b叁壹界
+recipetooltip.skt.modularmachinery.harmony_resonator.harmonic_ingot_make.2=§a需要共鸣强度：§e%resonation%
+recipetooltip.skt.modularmachinery.harmony_resonator.harmonic_ingot_make.preview=§r需要在§b基座§r上放置§6%base_item%§r作为基底
+recipetooltip.skt.modularmachinery.taint_resonator.taint_crystal_make.1=§d维度要求：§b衰腐界
+recipetooltip.skt.modularmachinery.taint_resonator.taint_crystal_make.2=§a需要共鸣强度：§e%resonation%
+recipetooltip.skt.modularmachinery.taint_resonator.taint_crystal_make.preview=§r需要在§b基座§r上放置§6%base_item%§r作为基底
+recipetooltip.skt.modularmachinery.taint_resonator.taint_ingot_make.1=§d维度要求：§b衰腐界
+recipetooltip.skt.modularmachinery.taint_resonator.taint_ingot_make.2=§a需要共鸣强度：§e%resonation%
+recipetooltip.skt.modularmachinery.taint_resonator.taint_ingot_make.preview=§r需要在§b基座§r上放置§6%base_item%§r作为基底
+recipetooltip.skt.modularmachinery.harmony_resonator.harmony_resonance.1=§d维度共鸣：§b叁壹界
+recipetooltip.skt.modularmachinery.harmony_resonator.harmony_resonance.2=默认产出：§e10~30
+recipetooltip.skt.modularmachinery.taint_resonator.taint_resonance.1=§d维度共鸣：§b衰腐界
+recipetooltip.skt.modularmachinery.taint_resonator.taint_resonance.2=默认产出：§e10~30
+
+# 亚尔夫海姆传送枢纽
+gui.skt.modularmachinery.alfheim_portal.thread.wang=§a精灵老王
+gui.skt.modularmachinery.alfheim_portal.thread.li=§b精灵老李
+gui.skt.modularmachinery.alfheim_portal.thread.zhang=§c精灵老张

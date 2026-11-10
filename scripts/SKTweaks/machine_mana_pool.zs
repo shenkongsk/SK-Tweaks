@@ -5,7 +5,6 @@ import mods.modularmachinery.MMEvents;
 import mods.modularmachinery.ControllerGUIRenderEvent;
 
 MachineModifier.setInternalParallelism("machine_mana_pool", 256);
-<modularmachinery:machine_mana_pool_controller>.addTooltip(format.gold("内置额外256并行！"));
 function Machine_Mana_Pool_Recipe_Builder(
     fusiontype as string,
     recipeName as string,

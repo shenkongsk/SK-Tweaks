@@ -4360,6 +4360,7 @@ tile.contenttweaker.hyperdimensional_casing.name=§dHyperdimensional Casing
 tile.contenttweaker.hyperdimensional_beam.name=§dHyperdimensional Beam
 tile.contenttweaker.twisting_control_component.name=§dTwisting Control Component
 tile.contenttweaker.exotic_energy_component.name=§dExotic Energy Component
+tile.contenttweaker.paradoxical_machine_casing.name=§dParadoxical Machine Casing
 
 item.contenttweaker.summon_shigure_kirara.name=Callstone Of Shigure Kirara
 item.contenttweaker.summon_IridumSky.name=Callstone Of IridumSky
@@ -4396,11 +4397,11 @@ item.contenttweaker.ingot_of_harmony.name=§6One Power Ingot of Harmony
 item.contenttweaker.destined_ingot.name=§6§lDestined Ingot
 item.contenttweaker.aerial_automaton.name=§bAerial Automaton
 item.contenttweaker.triune_homunculus.name=§6Triune Homunculus
-item.contenttweaker.negentropy_dimensional_fractal_minus_first_order.name=§9Negentropy Dimensional Fractal §r- §6§l- I
-item.contenttweaker.negentropy_dimensional_fractal_minus_second_order.name=§9Negentropy Dimensional Fractal §r- §6§l- II
-item.contenttweaker.negentropy_dimensional_fractal_minus_third_order.name=§9Negentropy Dimensional Fractal §r- §6§l- III
-item.contenttweaker.negentropy_dimensional_fractal_minus_fourth_order.name=§9Negentropy Dimensional Fractal §r- §6§l- IV
-item.contenttweaker.negentropy_dimensional_fractal_minus_fifth_order.name=§9Negentropy Dimensional Fractal §r- §6§l- V
+item.contenttweaker.negentropy_dimensional_fractal_minus_first_order.name=§9Negentropy Dimensional Fractal §6§l-I
+item.contenttweaker.negentropy_dimensional_fractal_minus_second_order.name=§9Negentropy Dimensional Fractal §6§l-II
+item.contenttweaker.negentropy_dimensional_fractal_minus_third_order.name=§9Negentropy Dimensional Fractal §6§l-III
+item.contenttweaker.negentropy_dimensional_fractal_minus_fourth_order.name=§9Negentropy Dimensional Fractal §6§l-IV
+item.contenttweaker.negentropy_dimensional_fractal_minus_fifth_order.name=§9Negentropy Dimensional Fractal §6§l-V
 item.contenttweaker.zero_point_fractal.name=§7§lZero Point Fractal
 item.contenttweaker.paradoxical_star.name=§dParadoxical Star
 item.contenttweaker.eternal_piece.name=§6Eternal Piece
@@ -4460,4 +4461,69 @@ fluid.arcanium_slurry=§3Arcanium Slurry
 fluid.neuro_electric_trace=§eNeuro Electric Trace
 fluid.limbo_gel=§4§lLimbo Gel
 
-new.upgrade.seventh_one=§aMultiblock Upgrade:
+new.skt.upgrade.contenttweaker.seventh_one=§aMultiblock Upgrade:
+new.skt.upgrade.contenttweaker.seventh_one.desc.1=§5The Sevens：
+new.skt.upgrade.contenttweaker.seventh_one.desc.2=§eOutput §f× 7
+
+tooltip.skt.modularmachineryaddons.advancedmachineassembler.1=§4SKT Note:
+tooltip.skt.modularmachineryaddons.advancedmachineassembler.2=§4If some multiblocks fail to assemble
+tooltip.skt.modularmachineryaddons.advancedmachineassembler.3=§4Try using §eMultiblock Sticc
+tooltip.skt.contenttweaker.aerial_automaton.1=§cThis little thing might explore other dimensions for me...
+tooltip.skt.contenttweaker.triune_homunculus.1=§cFinally, I can enter Alfheim...
+tooltip.skt.aoa3.yellow_shyre_bricks_stairs.1=§cYou know where to find this...
+tooltip.skt.aoa3.yellow_shyre_bricks_stairs.2=§cLocate special structure...
+tooltip.skt.modularmachineryaddons.blockmeessentiaoutputbus.1=§cDo NOT apply multiblock upgrades when using this hatch
+tooltip.skt.modularmachineryaddons.blockmeessentiaoutputbus.2=§cOtherwise input loss will occur
+tooltip.skt.divinerpg.mortum_log.1=§aSpecial Deep Void Excavation Lens: Log
+tooltip.skt.botania.pylon.meta.1.1=§aSpecial Deep Void Excavation Lens: Sapling
+tooltip.skt.botania.pylon.1=§aSpecial Deep Void Excavation Lens: Leaves
+tooltip.skt.botania.bifrostperm.1=§aSpecial Deep Void Excavation Lens: Flower
+tooltip.skt.minecraft.hay_block.1=§aSpecial Deep Void Excavation Lens: Food
+tooltip.skt.contenttweaker.alchemical_crystal.1=§aSpecial Deep Void Excavation Lens: Seed
+tooltip.skt.minecraft.grass.1=§aSpecial Deep Void Excavation Lens: Plant
+tooltip.skt.modularmachinery.blockparallelcontroller.meta.4.1=§4Honestly, why do you need this
+tooltip.skt.contenttweaker.dream_energy_link_card.1=§eShift + Right-Click §bDream §aEnergy Core Controller§9 to record coordinates
+tooltip.skt.contenttweaker.dream_energy_link_card.2=§eRight-Click §9certain special MMCE controllers to write saved coordinates
+tooltip.skt.ae2enhanced.upgrade_card.1=§4Disabled
+tooltip.skt.ae2enhanced.upgrade_card.2=§eSearch for: §cAssembly Parallel Upgrade
+tooltip.skt.ae2enhanced.network_link_credential.1=§4Disabled
+tooltip.skt.ae2enhanced.hyperdimensional_controller.1=§aMultiblock Structure:
+tooltip.skt.ae2enhanced.hyperdimensional_controller.2=§a   Hyperdimensional ME Interface × 1
+tooltip.skt.ae2enhanced.hyperdimensional_controller.3=§a   Hyperdimensional Singularity Core × 5
+tooltip.skt.ae2enhanced.hyperdimensional_controller.4=§a   Hyperdimensional Metric Anchor × 14
+tooltip.skt.ae2enhanced.computation_core.1=§aMultiblock Structure:
+tooltip.skt.ae2enhanced.computation_core.2=§a   Constant Tensor Field Casing × 144
+tooltip.skt.ae2enhanced.computation_core.3=§a   Causal Anchor Core × 343
+tooltip.skt.ae2enhanced.computation_core.4=§a   Constant Spinor Field Casing × 366
+tooltip.skt.ae2enhanced.computation_core.5=§a   Supercausal Crafting Interface × 1
+tooltip.skt.ae2enhanced.assembly_controller.1=§aMultiblock Structure:
+tooltip.skt.ae2enhanced.assembly_controller.2=§a   Assembly ME Interface × 3
+tooltip.skt.ae2enhanced.assembly_controller.3=§a   Assembly Casing × 180
+tooltip.skt.ae2enhanced.assembly_controller.4=§a   Assembly Inner Wall × 128
+tooltip.skt.ae2enhanced.assembly_controller.5=§a   Assembly Stabilizer × 32
+tooltip.skt.ae2enhanced.central_me_interface.1=§cHas 8 built-in parallel slots when used for synthesis expansion
+tooltip.skt.ae2enhanced.virtual_parallel_card.1=§cNO CHEATING!!
+
+
+tooltip.skt.parallel.title=§6Assembly Parallel Upgrade:
+tooltip.skt.parallel.max_stack=§6    Max Stack Size: %s
+tooltip.skt.parallel.max_limit=§6    Parallel Limit per item: %s
+tooltip.skt.parallel.separator=, 
+
+# Infinite Water/lava Cell
+tooltip.skt.cells.water.1=§bInfinite Water Cell
+tooltip.skt.cells.water.2=§fFeels inferior to a kitchen sink...?
+tooltip.skt.cells.lava.1=§cInfinite Lava Cell
+tooltip.skt.cells.lava.2=§c§mFeels inferior to Create...?
+
+# Dream Link
+message.skt.dream_core_link.err_not_formed=§cController is not formed!
+message.skt.dream_core_link.err_wrong_machine=§cCan only bind to the Dream Energy Core controller!
+message.skt.dream_core_link.err_inception=§cNo inception allowed!
+message.skt.dream_core_link.err_not_bound=§cItem has no coordinates bound!
+message.skt.dream_core_link.lore_world=§6World: §f%sim%
+message.skt.dream_core_link.lore_x=§6X: §f%x%
+message.skt.dream_core_link.lore_y=§6Y: §f%y%
+message.skt.dream_core_link.lore_z=§6Z: §f%z%
+message.skt.dream_core_link.msg_bound=§aDream Energy Core coordinates recorded: World %sim% (%x%, %y%, %z%)
+message.skt.dream_core_link.msg_linked=§aDream Energy Core coordinates written to controller: World %sim% (%x%, %y%, %z%)

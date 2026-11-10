@@ -336,39 +336,43 @@ global Sequenced_Assembler_Recipe_Builder as function(
     for fluid in fluidOutputs {
         builder.addFluidOutput(fluid);
     }
-    builder.addRecipeTooltip("§c配方需要§6顺序输入§c！！§r");
+    // builder.addRecipeTooltip("§c配方需要§6顺序输入§c！！§r");
+    builder.addRecipeTooltip(
+        game.localize("recipetooltip.skt.sequenced_assembler.1")
+    );
     builder.setMaxThreads(1);
     builder.build();
 };
 global Register_Machine_Upgrade_SK as function(
-    string,
-    IItemStack,
-    string[],
-    string,
-    string[],
-    int
+    string,            // upgradeId: 升级内部 ID
+    IItemStack,        // bindingItem: 绑定物品
+    string[],          // machineNames: 兼容机器数组
+    int,               // descLineCount: 描述文本的行数
+    int                // maxStack: 最大堆叠数
 ) void = function(
-    upgradeId as string,           // 升级内部 ID，如 "seventh_one_upgrade"
-    bindingItem as IItemStack,     // 绑定物品，如 <contenttweaker:seventh_one>
-    machineNames as string[],      // 兼容机器数组，如 ["the_sevens"]
-    langKey as string,             // 本地化 key，如 "new.upgrade.seventh_one"
-    descriptions as string[],      // 描述文本数组
-    maxStack as int                // 最大堆叠数，通常填 1
+    upgradeId as string,
+    bindingItem as IItemStack,
+    machineNames as string[],
+    descLineCount as int,
+    maxStack as int
 ) as void {
-    // 1. 注册绑定物品
     MachineUpgradeHelper.registerSupportedItem(bindingItem);
-    // 2. 创建升级
-    val builder = MachineUpgradeBuilder.newBuilder(upgradeId, langKey, 1.0f, maxStack);
-    // 逐个添加描述（varargs 不支持直接传数组）
-    for desc in descriptions {
-        builder.addDescriptions(desc);
+    val fullId = bindingItem.definition.id; 
+    var safeId = fullId.replace(":", "."); 
+    val meta = bindingItem.metadata;
+    if (meta > 0) {
+        safeId = safeId + ".meta." + meta;
     }
-    // 逐个添加兼容机器（varargs 不支持直接传数组）
+    val baseKey = "new.skt.upgrade." + safeId;
+    val builder = MachineUpgradeBuilder.newBuilder(upgradeId, baseKey, 1.0f, maxStack);
+    for i in 1 .. (descLineCount+1) {
+        val descKey = baseKey + ".desc." + i;
+        builder.addDescriptions(game.localize(descKey));
+    }
     for machine in machineNames {
         builder.addCompatibleMachines(machine);
     }
     builder.buildAndRegister();
-    // 3. 把物品绑定到升级上
     MachineUpgradeHelper.addFixedUpgrade(bindingItem, upgradeId);
 };
 //===========================================IData读取===========================================
@@ -649,11 +653,13 @@ global Recipe_DE_Builder_SK as function(
 ) as void {
     val builder = RecipeBuilder.newBuilder(recipeName, machineName, time);
     var Energy_tooltip = "";
-    if (energyInput.compareTo(BigInteger("0"))>0) {
-        Energy_tooltip = "§e需要 RF：§6" + formatBigNumber_not_recursive(energyInput);
+    if (energyInput.compareTo(BigInteger("0")) > 0) {
+        Energy_tooltip = game.localize("recipetooltip.skt.decore.energy_input")
+                            .replace("%energy%", formatBigNumber_not_recursive(energyInput));
     }
-    if (energyOutput.compareTo(BigInteger("0"))>0) {
-        Energy_tooltip = "§eRF 输出：§6" + formatBigNumber_not_recursive(energyOutput);
+    if (energyOutput.compareTo(BigInteger("0")) > 0) {
+        Energy_tooltip = game.localize("recipetooltip.skt.decore.energy_output")
+                            .replace("%energy%", formatBigNumber_not_recursive(energyOutput));
     }
     builder.setMaxThreads(1);
         // 物品输入
@@ -720,8 +726,27 @@ global Recipe_DE_Builder_SK as function(
         });
     }
     builder.addRecipeTooltip(
-        "§a梦之§b能量核心§6连接:",
+        game.localize("recipetooltip.skt.decore.need_connection"),
         Energy_tooltip
-        );
+    );
     builder.build();
+};
+// 注意，为了区分工厂控制器，请在传入id时加入_factory后缀，不然找不到机器
+global getcontroller_as_cata as function(string) IItemStack = function(name as string) as IItemStack {
+    val item = itemUtils.getItem("modularmachinery:" + name + "_controller");
+    return item;
+};
+
+global SK_Tooltip_Builder as function(IItemStack, int) void = function(item as IItemStack, lineCount as int) as void {
+    val fullId = item.definition.id; 
+    var safeId = fullId.replace(":", "."); 
+    val meta = item.metadata;
+    if (meta > 0) {
+        safeId = safeId + ".meta." + meta;
+    }
+    for i in 1 .. (lineCount+1) {
+        val key = "tooltip.skt." + safeId + "." + i;
+        val text = game.localize(key);
+        item.addTooltip(text);
+    }
 };

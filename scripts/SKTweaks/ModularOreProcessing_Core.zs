@@ -26,6 +26,7 @@ import crafttweaker.world.IBlockPos;
 import crafttweaker.world.IWorld;
 import mods.modularmachinery.MachineStructureFormedEvent;
 import mods.modularmachinery.ActiveMachineRecipe;
+import mods.modularmachinery.MachineStructureUpdateEvent;
 function getController(name as string) as IItemStack {
     return itemUtils.getItem(name);
 }
@@ -33,7 +34,9 @@ function getController(name as string) as IItemStack {
 val MACHINE = "numeron_network";
 MachineModifier.setInternalParallelism(MACHINE, 1);
 MachineModifier.setMaxThreads(MACHINE, 64);
-MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread("网络监控器"));
+val threadMonitorName = game.localize("gui.skt.modularmachinery." + MACHINE + ".thread.monitor");
+MachineModifier.addCoreThread(MACHINE, FactoryRecipeThread.createCoreThread(threadMonitorName));
+
 var offsets = [
     [-10,0,-8],
     [10,0,-8],
@@ -162,66 +165,85 @@ val Recipe_Ore as IIngredient[][IIngredient[]]$orderly = {
     [<ore:oreDivineTerran>] : [<divinerpg:terran_stone>*8]
 };
 
-// ======================================GUI显示======================================
-MMEvents.onControllerGUIRender(MACHINE,function(event as ControllerGUIRenderEvent){
+
+MMEvents.onControllerGUIRender(MACHINE, function(event as ControllerGUIRenderEvent) {
     val ctrl = event.controller;
+    if (isNull(ctrl)) return;
     val data = ctrl.customData;
     val world = ctrl.world;
     var info as string[] = [];
-    var sub_info = "§a● 已成型";
+    
     var energy_input = 1 as float;
     var Parallel = 256;
-    info += "§3║§5✦§d 源数网络 §f| §7v1.0 ";
-    info += "§3║§b▸ §7主结构：§r" + "§a已成型" ;
-    // 附属模块
-    if(Get_CustomData_bool(data,"Extra_1_shell",false)){
-        if(Get_CustomData_int(data,"Extra_1_shell_connection",0)>0){
-            sub_info = "§d● 已连接";
+    
+    // 统一前缀
+    val baseKey = "gui.skt.modularmachinery." + MACHINE + ".";
+    
+    // 状态本地化常量
+    val status_formed = game.localize(baseKey + "status_formed");   // ● 已成型
+    val status_connected = game.localize(baseKey + "status_connected"); // ● 已连接
+    
+    // 第 1、2 行：标题与主结构
+    info += game.localize(baseKey + "title");
+    info += game.localize(baseKey + "main").replace("%status%", status_formed);
+    
+    // 第 3 行：第一叠壳
+    if (Get_CustomData_bool(data, "Extra_1_shell", false)) {
+        var sub_info = status_formed;
+        if (Get_CustomData_int(data, "Extra_1_shell_connection", 0) > 0) {
+            sub_info = status_connected;
             energy_input *= 0.05;
         }
-        info += "§3║§b▸ §e第一神话叠壳：§r" + sub_info ;
-        sub_info = "§a● 已成型";
+        info += game.localize(baseKey + "extra_1").replace("%status%", sub_info);
     }
-    if(Get_CustomData_bool(data,"Extra_2_shell",false)){
-        if(Get_CustomData_int(data,"Extra_2_shell_connection",0)>0){
-            sub_info = "§d● 已连接";
+    
+    // 第 4 行：第二叠壳
+    if (Get_CustomData_bool(data, "Extra_2_shell", false)) {
+        var sub_info = status_formed;
+        if (Get_CustomData_int(data, "Extra_2_shell_connection", 0) > 0) {
+            sub_info = status_connected;
         }
-        info += "§3║§b▸ §e第二神话叠壳：§r" + sub_info ;
-        sub_info = "§a● 已成型";
+        info += game.localize(baseKey + "extra_2").replace("%status%", sub_info);
     }
-    if(Get_CustomData_bool(data,"Extra_3_shell",false)){
-        if(Get_CustomData_int(data,"Extra_3_shell_connection",0)>0){
-            sub_info = "§d● 已连接";
+    
+    // 第 5 行：第三叠壳
+    if (Get_CustomData_bool(data, "Extra_3_shell", false)) {
+        var sub_info = status_formed;
+        if (Get_CustomData_int(data, "Extra_3_shell_connection", 0) > 0) {
+            sub_info = status_connected;
             Parallel *= 16;
         }
-        info += "§3║§b▸ §e第三神话叠壳：§r" + sub_info ;
-        sub_info = "§a● 已成型";
+        info += game.localize(baseKey + "extra_3").replace("%status%", sub_info);
     }
-    if(Get_CustomData_bool(data,"Extra_4_shell",false)){
-        if(Get_CustomData_int(data,"Extra_4_shell_connection",0)>0){
-            sub_info = "§d● 已连接";
+    
+    // 第 6 行：第四叠壳
+    if (Get_CustomData_bool(data, "Extra_4_shell", false)) {
+        var sub_info = status_formed;
+        if (Get_CustomData_int(data, "Extra_4_shell_connection", 0) > 0) {
+            sub_info = status_connected;
         }
-        info += "§3║§b▸ §e第四神话叠壳：§r" + sub_info ;
-        sub_info = "§a● 已成型";
+        info += game.localize(baseKey + "extra_4").replace("%status%", sub_info);
     }
-    if(Get_CustomData_bool(data,"Extra_5_shell",false)){
-        if(Get_CustomData_int(data,"Extra_5_shell_connection",0)>0){
-            sub_info = "§d● 已连接";
-            energy_input *=0.05;
+    
+    // 第 7 行：第五叠壳
+    if (Get_CustomData_bool(data, "Extra_5_shell", false)) {
+        var sub_info = status_formed;
+        if (Get_CustomData_int(data, "Extra_5_shell_connection", 0) > 0) {
+            sub_info = status_connected;
+            energy_input *= 0.05;
             Parallel *= 256;
         }
-        info += "§3║§b▸ §e第五神话叠壳：§r" + sub_info ;
-        sub_info = "§a● 已成型";
+        info += game.localize(baseKey + "extra_5").replace("%status%", sub_info);
     }
-
-    info += "§3║§b▸ §6能量升级：§r" + formatFloat(energy_input, 5) + "x" ;
-    info += "§3║§b▸ §6并行处理：§r" + Parallel + "x"  ;
-    if(Get_CustomData_int(data,"Extra_3_shell_connection",0)>0){
-        info += "§3║§b▸ §6主产物：§r" + "16x" ;
+    info += game.localize(baseKey + "energy").replace("%energy%", "" + formatFloat(energy_input, 5));
+    info += game.localize(baseKey + "parallel").replace("%parallel%", "" + Parallel);
+    if (Get_CustomData_int(data, "Extra_3_shell_connection", 0) > 0) {
+        info += game.localize(baseKey + "main_product");
     }
-    if(Get_CustomData_int(data,"Extra_4_shell_connection",0)>0){
-        info += "§3║§b▸ §6附产物：§r" + "8x" ;
+    if (Get_CustomData_int(data, "Extra_4_shell_connection", 0) > 0) {
+        info += game.localize(baseKey + "sub_product");
     }
+    
     event.extraInfo = info;
 });
 
@@ -240,46 +262,42 @@ function formatFloat(value as float, digits as int) as string {
 
 // ======================================附属模块======================================
 val MACHINE_EXTRA_BASE ="mythic_fractal_core_";
+
+// 🎯 统一提取附属模块的本地化文本（所有模块通用）
+val threadMaintenance = game.localize("gui.skt.modularmachinery.mythic_fractal_core.thread.maintenance");
+val tooltipConnect = game.localize("recipetooltip.skt.modularmachinery.mythic_fractal_core.connect.1");
+
 // =========批量注册========
-for i in 1 to 6{
+for i in 1 to 6 {
     var machineName = MACHINE_EXTRA_BASE + i;
-    var machineItem = getController("modularmachinery:mythic_fractal_core_"+i+"_factory_controller");
+    var machineItem = getController("modularmachinery:mythic_fractal_core_" + i + "_factory_controller");
     MachineModifier.setMaxThreads(machineName, 0);
-    // ======================tooltips======================
-
-    machineItem.addTooltip(format.red("源数网络附属模块"));
-    machineItem.addTooltip(format.red("机器朝向必须于主控制器一致才能正确成型！"));
-
-    // ======================tooltips======================
-
-
-    // ==============================================结构形成事件=============================================
-    MMEvents.onStructureFormed(machineName, function(event as MachineStructureFormedEvent) {
-
+    // ==============================================结构形成/更新事件=============================================
+    MMEvents.onStructureUpdate(machineName, function(event as MachineStructureUpdateEvent) {
         var ctrl = event.controller;
         var data = ctrl.customData;
         var world = ctrl.world;
-        var target_pos = getOffsetPos(ctrl,offsets[i - 1][0],offsets[i - 1][1],offsets[i - 1][2]);
+        var target_pos = getOffsetPos(ctrl, offsets[i - 1][0], offsets[i - 1][1], offsets[i - 1][2]);
         // 神了为什么i-1会被识别成i -1，必须i - 1
         var main_controller = MachineController.getControllerAt(world, target_pos);
         main_controller.customData = main_controller.customData + ({ "Extra_" + i + "_shell": true } as IData);
     });
     // ==============================================结构形成事件=============================================
-
-    MachineModifier.addCoreThread("mythic_fractal_core_" + i, FactoryRecipeThread.createCoreThread("网络维护单元"));
-    var sub_Recipe_i = RecipeBuilder.newBuilder("numeron_connect_" + i, "mythic_fractal_core_" + i, 200);
+    MachineModifier.addCoreThread(machineName, FactoryRecipeThread.createCoreThread(threadMaintenance));
+    
+    var sub_Recipe_i = RecipeBuilder.newBuilder("numeron_connect_" + i, machineName, 200);
     sub_Recipe_i
         .addEnergyPerTickInput(2000)
         .setMaxThreads(1)
         .setParallelized(false)
-        .setThreadName("网络维护单元")
+        .setThreadName(threadMaintenance)
         .addFactoryFinishHandler(function(event as FactoryRecipeFinishEvent) {
             val ctrl = event.controller;
             val data = ctrl.customData;
             val world = ctrl.world;
-            val main_controller = MachineController.getControllerAt(world, getOffsetPos(ctrl,offsets[i - 1][0],offsets[i - 1][1],offsets[i - 1][2]));
-            if(isNull(main_controller)) return;
-            var Current_connetion = Get_CustomData_int(main_controller.customData,"Extra_" + i + "_shell_connection",0);
+            val main_controller = MachineController.getControllerAt(world, getOffsetPos(ctrl, offsets[i - 1][0], offsets[i - 1][1], offsets[i - 1][2]));
+            if (isNull(main_controller)) return;
+            var Current_connetion = Get_CustomData_int(main_controller.customData, "Extra_" + i + "_shell_connection", 0);
             if (Current_connetion < 0) {
                 Current_connetion = 0;
             }
@@ -289,10 +307,11 @@ for i in 1 to 6{
             }
             main_controller.customData = main_controller.customData + ({ "Extra_" + i + "_shell_connection": New_connetion } as IData);
         })
-        .addRecipeTooltip("§d[网络连接维持]")
+        // 🎯 使用本地化 Tooltip
+        .addRecipeTooltip(tooltipConnect)
         .build();
 }
-
+// ======================================附属模块======================================
 // ==================================================矿处配方==================================================
 var recipeCounter = 1;
 for inputs, outputs in Recipe_Ore {
@@ -347,7 +366,8 @@ for inputs, outputs in Recipe_Ore {
                    return null;
                })
                .setTag("ore_prossing_output")
-               .setPreViewNBT({display:{Lore:["§e需要升级：§b副产出升级"]}} as IData);
+            //    .setPreViewNBT({display:{Lore:["§e需要升级：§b副产出升级"]}} as IData);
+                .setPreViewNBT({display:{Lore:[game.localize("gui.skt.modularmachinery." + MACHINE + ".preview.byproduct_upgrade")]}} as IData);
     }
 
     builder.addEnergyPerTickInput(1000000);
@@ -357,34 +377,31 @@ for inputs, outputs in Recipe_Ore {
 }
 // ==================================================矿处配方==================================================
 
-
-
-
 // ==================================================处理连接==================================================
 val builder = RecipeBuilder.newBuilder("ore_processing_connection", MACHINE, 6000);
 builder
     .addEnergyPerTickInput(10000)
     .setParallelized(false)
     .addFactoryFinishHandler(function(event as FactoryRecipeFinishEvent) {
-        // 配方完成时触发
         val ctrl = event.controller;
         var data = ctrl.customData;
         val world = ctrl.world;
-        for i in 1 to 6{
-            var Current_connetion = Get_CustomData_int(data,"Extra_" + i + "_shell_connection",0);
-            if Current_connetion > 0 {
+        for i in 1 to 6 {
+            var Current_connetion = Get_CustomData_int(data, "Extra_" + i + "_shell_connection", 0);
+            if (Current_connetion > 0) {
                 Current_connetion = Current_connetion - 1;
                 data = data + ({ "Extra_" + i + "_shell_connection": Current_connetion } as IData);
-            }else{
+            } else {
                 data = data + ({ "Extra_" + i + "_shell_connection": 0 } as IData);
             }
             // ctrl.customData = data;
         }
         ctrl.customData = data;
     })
-    .addRecipeTooltip("§d[网络连接维持]")
+    .addRecipeTooltip(
+        game.localize("recipetooltip.skt.modularmachinery." + MACHINE + ".ore_processing_connection.1")
+    )
     .setMaxThreads(1)
-    .setThreadName("网络监控器")
+    .setThreadName(threadMonitorName)
     .build();
-
 // ==================================================处理连接==================================================

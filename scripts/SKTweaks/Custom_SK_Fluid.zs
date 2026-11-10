@@ -20,9 +20,9 @@ import mods.contenttweaker.CreativeTab;
  * @param material          材质类型（默认 <blockmaterial:water>，熔岩风格用 <blockmaterial:lava>）
  * @param gaseous           是否气态（默认 false）
  */
-static SKT_Fluid as CreativeTab = VanillaFactory.createCreativeTab(
-    "SKT_Fluid",<item:randomthings:reinforcedenderbucket>
-);
+// static SKT_Fluid as CreativeTab = VanillaFactory.createCreativeTab(
+//     "SKT_Fluid",<item:randomthings:reinforcedenderbucket>
+// );
 function registerFluid(
     fluidId as string,
     color as int,

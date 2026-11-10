@@ -33,13 +33,8 @@ import native.blusunrize.immersiveengineering.common.blocks.metal.TileEntitySamp
 import native.flaxbeard.immersivepetroleum.api.crafting.PumpjackHandler;
 
 val MACHINE = "dimension_drill";
-val mainThread = FactoryRecipeThread.createCoreThread("矿脉钻头");
-MachineModifier.addCoreThread(MACHINE, mainThread);
-MachineModifier.setMaxThreads(MACHINE, 0);
+MachineModifier.setMaxThreads(MACHINE, 1);
 MachineModifier.setInternalParallelism(MACHINE, 32);
-<modularmachinery:dimension_drill_factory_controller>.addTooltip(format.gold("内置32并行！"));
-<modularmachinery:dimension_drill_factory_controller>.addTooltip(format.gold("这个**玩意在主世界无法读取矿脉"));
-<modularmachinery:dimension_drill_factory_controller>.addTooltip(format.red("配方运行过一次后才会显示矿脉名称"));
 <ore:orePsi>.add(<contenttweaker:psichic_stone>);
 
 function getOreFromVein(
@@ -84,6 +79,9 @@ function Dimentional_Drill_Recipe_builder(
 )as void
 {
     var builder = RecipeBuilder.newBuilder("mine_ore_tier"+tier, "dimension_drill", tier*200);
+    val previewName = game.localize("gui.skt.modularmachinery.dimension_drill.preview.name");
+    val previewLore1 = game.localize("gui.skt.modularmachinery.dimension_drill.preview.lore.1");
+    val previewLore2 = game.localize("gui.skt.modularmachinery.dimension_drill.preview.lore.2");
     builder.addEnergyPerTickInput(tier*1000000);
     for i in 0 to fluidInputs.length{
         val fluid = fluidInputs[i];
@@ -94,12 +92,19 @@ function Dimentional_Drill_Recipe_builder(
         builder.addItemInput(item).setChance(0.0);
     }
     for i in 0 to tier*tier {
-        builder.addOutput(<immersiveengineering:metal_multiblock:11>.withTag({display: {Name: "§d§l矿脉挖掘", Lore: ["§6这台机器会根据§4§l沉浸矿脉§6生成产物", "§6如果没有矿脉，则生成圆石"]}})).addItemModifier(function(ctrl as IMachineController, item as IItemStack) as IItemStack {
+        builder
+        .addItemOutput(<immersiveengineering:metal_multiblock:11>)
+        .addItemModifier(function(ctrl as IMachineController, item as IItemStack) as IItemStack {
             return getOreFromVein(ctrl, item, multiplier);
-        });
+        })
+        .setPreViewNBT({
+            display: {
+                Name: previewName, 
+                Lore: [previewLore1, previewLore2]
+            }
+        } as IData);
+        
     }
-    //
-    // 添加完成事件：保存矿脉名称到 customData
     builder.addFactoryFinishHandler(function(event as FactoryRecipeFinishEvent) {
         val ctrl = event.controller;
         val world = ctrl.world;
@@ -111,7 +116,7 @@ function Dimentional_Drill_Recipe_builder(
         if (worldInfo != null) {
             val mineral = worldInfo.mineral;
             val override = worldInfo.mineralOverride;
-            val veinName = (override != null ? override.name : mineral.name) as string;
+            val veinName = (override != null ? override.name : (mineral != null ? mineral.name : "???")) as string;
             var data = ctrl.customData;
             if (isNull(data)) data = {} as IData;
             var map = data.asMap();
@@ -142,16 +147,12 @@ Dimentional_Drill_Recipe_builder(
     [],
     256
 );
-
 MMEvents.onControllerGUIRender(MACHINE, function(event as ControllerGUIRenderEvent) {
     val ctrl = event.controller;
     if (isNull(ctrl)) return;
-    var name = "无矿脉";
     val data = ctrl.customData;
-    if (!isNull(data)) {
-        val map = data.asMap();
-        val currentVein = map["current_vein"] as string;
-        if (!isNull(currentVein) && currentVein != "") name = currentVein;
-    }
-    event.extraInfo = ["§9当前区块矿脉: §a" + name];
+    var name = Get_CustomData_string(data, "current_vein", "null");
+    var displayText = game.localize("gui.skt.modularmachinery.dimension_drill.1");
+    displayText = displayText.replace("%s", name);
+    event.extraInfo = [displayText];
 });

@@ -18,22 +18,6 @@ import crafttweaker.liquid.ILiquidStack;
 
 val MACHINE = "large_scale_hypergrowth_insolator";
 MachineModifier.setMaxThreads(MACHINE, 32);
-
-// val romanNumerals = [
-//     "I", "II", "III", "IV", "V", "VI", "VII", "VIII",
-//     "IX", "X", "XI", "XII", "XIII", "XIV", "XV", "XVI"
-// ] as string[];
-
-// for roman in romanNumerals {
-//     val thread = FactoryRecipeThread.createCoreThread("§e鸡舍" + roman);
-//     MachineModifier.addCoreThread(MACHINE, thread);
-// }
-// MachineModifier.setInternalParallelism("large_scale_chicken_farm", 4);
-<modularmachinery:large_scale_hypergrowth_insolator_factory_controller>.addTooltip(format.gold("内置额外32线程！"));
-
-
-
-
 function Recipe_Builder_SK_Hypergrowth(
     recipeName as string,
     machineName as string,

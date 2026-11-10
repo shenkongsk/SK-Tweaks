@@ -27,10 +27,9 @@ import mods.modularmachinery.MachineUpgradeBuilder;
 import mods.modularmachinery.ActiveMachineRecipe;
 import crafttweaker.liquid.ILiquidStack;
 
-var MACHINE as string = "large_fridge";
-MachineModifier.setMaxThreads(MACHINE,8);
-MachineModifier.addCoreThread(MACHINE,FactoryRecipeThread.createCoreThread("冷却模块"));
-<modularmachinery:large_fridge_factory_controller>.addTooltip(format.red("冷却液只能从后方输入！"));
+val threadCoolantName = game.localize("gui.skt.modularmachinery." + "large_fridge" + ".thread.coolant");
+MachineModifier.setMaxThreads("large_fridge", 8);
+MachineModifier.addCoreThread("large_fridge", FactoryRecipeThread.createCoreThread(threadCoolantName));
 
 
 
@@ -39,30 +38,34 @@ function Fridge_Coolant_Fluid_Input(
     RecipeName as string,
     FluidInput as ILiquidStack,
     CoolantAmount as int
-)as void {
+) as void {
     val builder = RecipeBuilder.newBuilder(RecipeName, "large_fridge", 2);
     builder.setMaxThreads(1);
     builder.addFluidInput(FluidInput).setTag("coolant_input");
+    // val fluidName = isNull(FluidInput.displayName) ? FluidInput.definition.id : FluidInput.displayName as string;
+    val fluidName = FluidInput.displayName as string;
     builder.addRecipeTooltip(
-        "§b[冷却液输入]",
-        "§r输入 §6"+FluidInput.displayName+"§r,",
-        "§r为§b冷却模块§r提供§9 "+CoolantAmount+" §r点§b§l冷值"
-        );
+        game.localize("recipetooltip.skt.modularmachinery.large_fridge.fluid_input.1"),
+        game.localize("recipetooltip.skt.modularmachinery.large_fridge.fluid_input.2").replace("%s%", fluidName),
+        game.localize("recipetooltip.skt.modularmachinery.large_fridge.fluid_input.3").replace("%amount%", "" + CoolantAmount)
+    );
+
     builder.addPreCheckHandler(function(event as RecipeCheckEvent) {
         val data = event.controller.customData;
-        val actualInput = (Get_CustomData_long(data,"ColdCharge",0)+CoolantAmount);
+        val actualInput = (Get_CustomData_long(data, "ColdCharge", 0) + CoolantAmount);
         if (actualInput > 9223372036854775807) {
-            event.setFailed("冷值存储已达极限！");
+
+            event.setFailed(game.localize("gui.skt.modularmachinery." + "large_fridge" + ".error.coolant_full"));
         }
     });
     builder.addFactoryFinishHandler(function(event as FactoryRecipeFinishEvent) {
         val ctrl = event.controller;
         val data = ctrl.customData;
-        val New_Coolant = Get_CustomData_long(data,"ColdCharge",0) + CoolantAmount;
+        val New_Coolant = Get_CustomData_long(data, "ColdCharge", 0) + CoolantAmount;
         val newData = data + ({ "ColdCharge": New_Coolant } as IData);
         ctrl.customData = newData;
     });
-    builder.setThreadName("冷却模块");
+    builder.setThreadName(game.localize("gui.skt.modularmachinery." + "large_fridge" + ".thread.coolant"));
     builder.build();
 }
 val FluidValues as int[ILiquidStack]$orderly = {
@@ -94,9 +97,10 @@ function Fridge_Coolant_Item_Input(
     ItemOutput as IIngredient,
     FluidInput as ILiquidStack,
     FluidOutput as ILiquidStack
-)as void {
+) as void {
     val builder = RecipeBuilder.newBuilder(RecipeName, "large_fridge", 2);
     builder.setMaxThreads(1);
+    
     if (!isNull(ItemInput)) {
         builder.addItemInput(ItemInput);
     }
@@ -110,19 +114,21 @@ function Fridge_Coolant_Item_Input(
         builder.addFluidOutput(FluidOutput);
     }
     builder.addRecipeTooltip(
-        "§9[冷却模块]",
-        "需要§9 " + CoolantAmount + " §r点冷值"
-        );
+        game.localize("recipetooltip.skt.modularmachinery.large_fridge.item_input.1"),
+        game.localize("recipetooltip.skt.modularmachinery.large_fridge.item_input.2").replace("%amount%", "" + CoolantAmount)
+    );
+    
     builder.addPreCheckHandler(function(event as RecipeCheckEvent) {
         val data = event.controller.customData;
-        if ((Get_CustomData_long(data,"ColdCharge",0)) < (CoolantAmount)) {
-            event.setFailed("冷值不够！");
+        if ((Get_CustomData_long(data, "ColdCharge", 0)) < (CoolantAmount)) {
+            event.setFailed(game.localize("gui.skt.modularmachinery." + "large_fridge" + ".error.not_enough_coolant"));
         }
     });
+    
     builder.addFactoryFinishHandler(function(event as FactoryRecipeFinishEvent) {
         val ctrl = event.controller;
         val data = ctrl.customData;
-        val New_Coolant = Get_CustomData_long(data,"ColdCharge",0) - CoolantAmount;
+        val New_Coolant = Get_CustomData_long(data, "ColdCharge", 0) - CoolantAmount;
         val newData = data + ({ "ColdCharge": New_Coolant } as IData);
         ctrl.customData = newData;
     });
@@ -178,24 +184,14 @@ for Inputs, Outputs in FridgeFluidValues {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-MMEvents.onControllerGUIRender(MACHINE, function(event as ControllerGUIRenderEvent) {
+MMEvents.onControllerGUIRender("large_fridge", function(event as ControllerGUIRenderEvent) {
     val ctrl = event.controller;
     if (isNull(ctrl)) return;
     val data = ctrl.customData;
     var Coolant = Get_CustomData_long(data, "ColdCharge", 0);
     var info as string[] = [];
-    info += "§3║§6✦§b 稍微大一点的冰箱 §f| §7v1.0 ";
-    info += "§3║§b▸§a 冷值 §f| §9" + Coolant;
+    val baseKey = "gui.skt.modularmachinery." + "large_fridge" + ".";
+    info += game.localize(baseKey + "1");
+    info += game.localize(baseKey + "2").replace("%coolant%", "" + Coolant);
     event.extraInfo = info;
 });

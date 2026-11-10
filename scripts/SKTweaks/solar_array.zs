@@ -53,8 +53,11 @@ function Upgrade_Recipe_Builder(upgradeKey as string) as void {
 
     builder.addPreCheckHandler(function(event as RecipeCheckEvent) {
         val data = event.controller.customData;
+        // if (Get_CustomData_bool(data, upgradeKey, false)) {
+        //     event.setFailed("该升级已激活！");
+        // }
         if (Get_CustomData_bool(data, upgradeKey, false)) {
-            event.setFailed("该升级已激活！");
+            event.setFailed(game.localize("gui.skt.modularmachinery.solar_array.error.upgrade_active"));
         }
     });
 
@@ -66,7 +69,12 @@ function Upgrade_Recipe_Builder(upgradeKey as string) as void {
         ctrl.customData = data;
     });
 
-    builder.addRecipeTooltip("§a安装太阳能阵列升级", "§b倍率：" + SOLAR_UPGRADE_MULTIPLIERS[upgradeKey] + "x", "§c连接到§a梦之§b能量核心§c时才生效！");
+    // builder.addRecipeTooltip("§a安装太阳能阵列升级", "§b倍率：" + SOLAR_UPGRADE_MULTIPLIERS[upgradeKey] + "x", "§c连接到§a梦之§b能量核心§c时才生效！");
+    builder.addRecipeTooltip(
+        game.localize("recipetooltip.skt.modularmachinery.solar_array.upgrade.1"),
+        game.localize("recipetooltip.skt.modularmachinery.solar_array.upgrade.2").replace("%mult%", "" + SOLAR_UPGRADE_MULTIPLIERS[upgradeKey]),
+        game.localize("recipetooltip.skt.modularmachinery.solar_array.upgrade.3")
+    );
     builder.build();
 }
 Upgrade_Recipe_Builder("upgrade_torch");
@@ -192,50 +200,44 @@ MMEvents.onMachinePostTick(MACHINE, function(event as MachineTickEvent) {
     AddEnergyToDreamCore(decoreCtrl, injection);
 });
 
-<modularmachinery:solar_array_controller>.addTooltip("§6[可连接到§a梦之§b能量核心§6]");
-<modularmachinery:solar_array_controller>.addTooltip(format.gold("可以放置太阳能发电机和加速配置"));
-<modularmachinery:solar_array_controller>.addTooltip(format.gold("太阳能发电机发电量可叠加"));
-<modularmachinery:solar_array_controller>.addTooltip(format.red("每tick发电过高可能不会工作！！"));
-<modularmachinery:solar_array_controller>.addTooltip(format.red("每次重进，可能需要重新放入材料才会正确输出"));
-<modularmachinery:solar_array_controller>.addTooltip(format.red("控制器拆了重放也可以"));
-
-
 MMEvents.onControllerGUIRender(MACHINE, function(event as ControllerGUIRenderEvent) {
     val ctrl = event.controller;
     if (isNull(ctrl)) return;
     val data = ctrl.customData;
+    
     var info as string[] = [];
-    info += "§3║§6✦§6 神话太阳能阵列 §f| §7v1.0";
+    val baseKey = "gui.skt.modularmachinery." + MACHINE + ".";
+    info += game.localize(baseKey + "title");
     var baseEnergyStr = "0";
-    if (!isNull(data)) {
-        baseEnergyStr = Get_CustomData_string(data, "currentBaseEnergy", "0");
-    }
-    info += "§3║§b▸ 基础能量产出：§6" + baseEnergyStr + " §bRF/t";
+    baseEnergyStr = Get_CustomData_string(data, "currentBaseEnergy", "0");
+    info += game.localize(baseKey + "base_energy").replace("%base_energy%", baseEnergyStr);
     val decoreX = isNull(data) ? null : data.memberGet("DECore_X");
     val connected = !isNull(decoreX);
     if (connected) {
-        info += "§3║§a▸ §a梦之§b能量核心§r：§a● 已连接";
+        info += game.localize(baseKey + "core_connected");
         var upgradeMul = 1;
         for key in SOLAR_UPGRADE_KEYS {
             if (Get_CustomData_bool(data, key, false)) {
                 upgradeMul *= SOLAR_UPGRADE_MULTIPLIERS[key];
             }
         }
-        info += "§3║§b▸ 额外乘数：§6" + upgradeMul + "x";
+        info += game.localize(baseKey + "upgrade_multiplier").replace("%multiplier%", "" + upgradeMul);
         var parallel = 1;
         val activeRecipe = ctrl.activeRecipe;
         if (!isNull(activeRecipe)) {
             parallel = activeRecipe.parallelism;
             if (parallel <= 0) parallel = 1;
         }
-        info += "§3║§b▸ 并行数：§6" + parallel;
+        info += game.localize(baseKey + "parallel").replace("%parallel%", "" + parallel);
         val baseEnergyBig = BigInteger(baseEnergyStr);
         val total = baseEnergyBig
             .multiply(BigInteger.valueOf(upgradeMul as long))
             .multiply(BigInteger.valueOf(parallel as long));
-        info += "§3║§6▸ 总产出：§e" + total.toString() + " §bRF/t";
+        info += game.localize(baseKey + "total_output").replace("%total%", total.toString());
+        
     } else {
-        info += "§3║§c▸ §a梦之§b能量核心§r：§c○ 未连接";
+        info += game.localize(baseKey + "core_disconnected");
     }
+    
     event.extraInfo = info;
 });

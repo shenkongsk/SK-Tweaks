@@ -23,8 +23,7 @@ import crafttweaker.item.IIngredient;
 import crafttweaker.event.PlayerInteractBlockEvent;
 
 val COORD_ITEM = <contenttweaker:dream_energy_link_card>;
-<contenttweaker:dream_energy_link_card>.addTooltip("§eShift + 右键 §b梦之§a能量核心控制器§9以记录坐标");
-<contenttweaker:dream_energy_link_card>.addTooltip("§e右键 §9某些特殊的MMCE控制器写入已保存的坐标");
+val baseKey = "message.skt.dream_core_link.";
 
 events.onPlayerRightClickBlock(function(event as PlayerInteractBlockEvent) {
     val world = event.world;
@@ -42,25 +41,18 @@ events.onPlayerRightClickBlock(function(event as PlayerInteractBlockEvent) {
     val ctrl = MachineController.getControllerAt(world, pos.x, pos.y, pos.z);
     if (isNull(ctrl)) return;
 
-
     if (player.isSneaking) {
         val machineName = ctrl.formedMachineName;
         if (isNull(machineName)) {
-            player.sendMessage("§c控制器未成型！");
+            player.sendMessage(game.localize(baseKey + "err_not_formed"));
             return;
         }
         if (machineName != "modularmachinery:dream_energy_core") {
-            player.sendMessage("§c只能绑定到梦之能量核心控制器！");
+            player.sendMessage(game.localize(baseKey + "err_wrong_machine"));
             return;
         }
-        // ---- Shift 右键：记录坐标到物品 NBT ----
+        
         val dim = world.provider.dimensionID;
-        val lore = [
-            "§6世界：§f" + dim,
-            "§6X：§f" + pos.x,
-            "§6Y：§f" + pos.y,
-            "§6Z：§f" + pos.z
-        ];
         item.mutable().updateTag({
             x: pos.x,
             y: pos.y,
@@ -68,30 +60,38 @@ events.onPlayerRightClickBlock(function(event as PlayerInteractBlockEvent) {
             dim: dim,
             display: {
                 Lore: [
-                    "§6世界：§f" + dim,
-                    "§6X：§f" + pos.x,
-                    "§6Y：§f" + pos.y,
-                    "§6Z：§f" + pos.z
+                    game.localize(baseKey + "lore_world").replace("%sim%", "" + dim),
+                    game.localize(baseKey + "lore_x").replace("%x%", "" + pos.x),
+                    game.localize(baseKey + "lore_y").replace("%y%", "" + pos.y),
+                    game.localize(baseKey + "lore_z").replace("%z%", "" + pos.z)
                 ]
             }
         });
-        player.sendMessage("§a已记录梦之能量核心控制器坐标：世界 " + dim + " (" + pos.x + ", " + pos.y + ", " + pos.z + ")");
+        val msgBound = game.localize(baseKey + "msg_bound")
+            .replace("%sim%", "" + dim)
+            .replace("%x%", "" + pos.x)
+            .replace("%y%", "" + pos.y)
+            .replace("%z%", "" + pos.z);
+        player.sendMessage(msgBound);
         event.cancel();
+        
     } else {
         val machineName = ctrl.formedMachineName;
         if (isNull(machineName)) {
-            player.sendMessage("§c控制器未成型！");
+            player.sendMessage(game.localize(baseKey + "err_not_formed"));
             return;
         }
         if (machineName == "modularmachinery:dream_energy_core") {
-            player.sendMessage("§c禁止套娃！");
+            player.sendMessage(game.localize(baseKey + "err_inception"));
             return;
         }
+        
         // ---- 普通右键：将物品中的坐标写入控制器 customData ----
         if (isNull(item.tag) || isNull(item.tag.x)) {
-            player.sendMessage("§c物品未绑定坐标！");
+            player.sendMessage(game.localize(baseKey + "err_not_bound"));
             return;
         }
+        
         val x = item.tag.x as int;
         val y = item.tag.y as int;
         val z = item.tag.z as int;
@@ -106,7 +106,12 @@ events.onPlayerRightClickBlock(function(event as PlayerInteractBlockEvent) {
             "DECore_Dim": dim
         } as IData;
         ctrl.customData = newData;
-        player.sendMessage("§a已将梦之能量核心控制器坐标写入：世界 " + dim + " (" + x + ", " + y + ", " + z + ")");
+        val msgLinked = game.localize(baseKey + "msg_linked")
+            .replace("%sim%", "" + dim)
+            .replace("%x%", "" + x)
+            .replace("%y%", "" + y)
+            .replace("%z%", "" + z);
+        player.sendMessage(msgLinked);
         event.cancel();
     }
 });

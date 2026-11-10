@@ -4447,6 +4447,7 @@ tile.contenttweaker.hyperdimensional_casing.name=§d超维度机器外壳
 tile.contenttweaker.hyperdimensional_beam.name=§d超维度束梁
 tile.contenttweaker.twisting_control_component.name=§d扭曲控制组件
 tile.contenttweaker.exotic_energy_component.name=§d异域能量组件
+tile.contenttweaker.paradoxical_machine_casing.name=§d悖论机械外壳
 
 item.contenttweaker.summon_shigure_kirara.name=Shigure Kirara的召唤石
 item.contenttweaker.summon_IridumSky.name=IridumSky的召唤石
@@ -4489,7 +4490,7 @@ item.contenttweaker.negentropy_dimensional_fractal_minus_third_order.name=§9逆
 item.contenttweaker.negentropy_dimensional_fractal_minus_fourth_order.name=§9逆熵维度分形§r·§6§l肆
 item.contenttweaker.negentropy_dimensional_fractal_minus_fifth_order.name=§9逆熵维度分形§r·§6§l伍
 item.contenttweaker.zero_point_fractal.name=§7§l零点分形
-item.contenttweaker.paradoxical_star.name=§d矛盾之星
+item.contenttweaker.paradoxical_star.name=§d悖论之星
 item.contenttweaker.eternal_piece.name=§6永恒碎片
 item.contenttweaker.hyperdense_matter.name=§4§l超致密物质
 item.contenttweaker.everfree_steel_ingot.name=§5永恒自由钢锭
@@ -4521,7 +4522,7 @@ item.contenttweaker.whisper_tuner.name=§a低语调谐器
 item.contenttweaker.alfheim_rift_scanner.name=§a亚尔夫海姆裂隙扫描器
 item.contenttweaker.turbid_eezo_dust.name=§9混浊零素尘
 item.contenttweaker.impure_eezo_ash.name=§1含杂零素尘
-item.contenttweaker.eezo_filter_cake.name=§9零素筛饼
+item.contenttweaker.eezo_filter_cake.name=§9零素滤饼
 item.contenttweaker.eezo_crystal.name=§b零素水晶
 item.contenttweaker.eezo_cluster.name=§b零素簇
 item.contenttweaker.zero_ash_echo.name=§9§l零烬回响
@@ -4542,9 +4543,76 @@ fluid.whisper_of_sainagh=§dSainagh之低语
 fluid.mythical_mix=§d神话混合物
 fluid.metastable_chronophasic_flux=§4亚稳态§b时相§a流体
 fluid.actualizing_ink=§7显化墨水
-fluid.negative_mass_exotic_fluid=§4负性奇异流体
+fluid.negative_mass_exotic_fluid=§4负性异域流体
 fluid.arcanium_slurry=§3秘金混浆
 fluid.neuro_electric_trace=§e神经电蚀残迹
 fluid.limbo_gel=§4§l灵薄狱凝胶
 
-new.upgrade.seventh_one=§a多方块升级：
+# tooltips
+
+new.skt.upgrade.contenttweaker.seventh_one=§a多方块升级：
+new.skt.upgrade.contenttweaker.seventh_one.desc.1=§5七星圣坛：
+new.skt.upgrade.contenttweaker.seventh_one.desc.2=§e产出 §f× 7
+
+tooltip.skt.modularmachineryaddons.advancedmachineassembler.1=§4SKT注：
+tooltip.skt.modularmachineryaddons.advancedmachineassembler.2=§4若出现无法装配部分多方块的情况
+tooltip.skt.modularmachineryaddons.advancedmachineassembler.3=§4请尝试使用§e多方块棒棒
+tooltip.skt.contenttweaker.aerial_automaton.1=§c这个小玩意也许能代替我探索其他维度...
+tooltip.skt.contenttweaker.triune_homunculus.1=§c这下子终于能进入亚尔夫海姆了...
+tooltip.skt.aoa3.yellow_shyre_bricks_stairs.1=§c你知道这玩意哪能找到...
+tooltip.skt.aoa3.yellow_shyre_bricks_stairs.2=§c寻找结构...
+tooltip.skt.modularmachineryaddons.blockmeessentiaoutputbus.1=§c使用此仓室时，请不要应用多方块升级
+tooltip.skt.modularmachineryaddons.blockmeessentiaoutputbus.2=§c否则会导致亏输入
+tooltip.skt.divinerpg.mortum_log.1=§a特殊深度虚空采掘透镜：原木
+tooltip.skt.botania.pylon.meta.1.1=§a特殊深度虚空采掘透镜：树苗
+tooltip.skt.botania.pylon.1=§a特殊深度虚空采掘透镜：树叶
+tooltip.skt.botania.bifrostperm.1=§a特殊深度虚空采掘透镜：鲜花
+tooltip.skt.minecraft.hay_block.1=§a特殊深度虚空采掘透镜：食物
+tooltip.skt.contenttweaker.alchemical_crystal.1=§a特殊深度虚空采掘透镜：种子
+tooltip.skt.minecraft.grass.1=§a特殊深度虚空采掘透镜：植物
+tooltip.skt.modularmachinery.blockparallelcontroller.meta.4.1=§4说真的，为什么你需要这个
+tooltip.skt.contenttweaker.dream_energy_link_card.1=§eShift + 右键 §b梦之§a能量核心控制器§9以记录坐标
+tooltip.skt.contenttweaker.dream_energy_link_card.2=§e右键 §9某些特殊的MMCE控制器写入已保存的坐标
+tooltip.skt.ae2enhanced.upgrade_card.1=§4已被禁用
+tooltip.skt.ae2enhanced.upgrade_card.2=§e请搜索：§c装配枢纽并行升级
+tooltip.skt.ae2enhanced.network_link_credential.1=§4已被禁用
+tooltip.skt.ae2enhanced.hyperdimensional_controller.1=§a多方块结构：
+tooltip.skt.ae2enhanced.hyperdimensional_controller.2=§a   仓储中枢 ME 接口 × 1
+tooltip.skt.ae2enhanced.hyperdimensional_controller.3=§a   仓储中枢裸奇点核心 × 5
+tooltip.skt.ae2enhanced.hyperdimensional_controller.4=§a   仓储中枢度规稳定锚 × 14
+tooltip.skt.ae2enhanced.computation_core.1=§a多方块结构：
+tooltip.skt.ae2enhanced.computation_core.2=§a   恒定张量场外壳 × 144
+tooltip.skt.ae2enhanced.computation_core.3=§a   因果锚定核心 × 343
+tooltip.skt.ae2enhanced.computation_core.4=§a   恒定旋量场外壳 × 366
+tooltip.skt.ae2enhanced.computation_core.5=§a   超因果合成接口 × 1
+tooltip.skt.ae2enhanced.assembly_controller.1=§a多方块结构：
+tooltip.skt.ae2enhanced.assembly_controller.2=§a   装配枢纽 ME 接口 × 3
+tooltip.skt.ae2enhanced.assembly_controller.3=§a   装配枢纽外壳 × 180
+tooltip.skt.ae2enhanced.assembly_controller.4=§a   装配枢纽内壁 × 128
+tooltip.skt.ae2enhanced.assembly_controller.5=§a   装配枢纽稳定器 × 32
+tooltip.skt.ae2enhanced.central_me_interface.1=§c用作合成拓展的合成时，自带8并行
+tooltip.skt.ae2enhanced.virtual_parallel_card.1=§c不许掏！
+
+# parallel card
+tooltip.skt.parallel.title=§6装配枢纽并行升级:
+tooltip.skt.parallel.max_stack=§6    最高堆叠数: %s
+tooltip.skt.parallel.max_limit=§6    每个提供并行上限: %s
+tooltip.skt.parallel.separator=, 
+
+# 无限水/熔岩原件
+tooltip.skt.cells.water.1=§b无限水原件
+tooltip.skt.cells.water.2=§f感觉不如水槽......？
+tooltip.skt.cells.lava.1=§c无限熔岩原件
+tooltip.skt.cells.lava.2=§c§m感觉不如机械动力......？
+
+# 梦之连接
+message.skt.dream_core_link.err_not_formed=§c控制器未成型！
+message.skt.dream_core_link.err_wrong_machine=§c只能绑定到梦之能量核心控制器！
+message.skt.dream_core_link.err_inception=§c禁止套娃！
+message.skt.dream_core_link.err_not_bound=§c物品未绑定坐标！
+message.skt.dream_core_link.lore_world=§6世界：§f%sim%
+message.skt.dream_core_link.lore_x=§6X：§f%x%
+message.skt.dream_core_link.lore_y=§6Y：§f%y%
+message.skt.dream_core_link.lore_z=§6Z：§f%z%
+message.skt.dream_core_link.msg_bound=§a已记录梦之能量核心控制器坐标：世界 %sim% (%x%, %y%, %z%)
+message.skt.dream_core_link.msg_linked=§a已将梦之能量核心控制器坐标写入：世界 %sim% (%x%, %y%, %z%)
