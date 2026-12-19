@@ -4448,6 +4448,7 @@ tile.contenttweaker.hyperdimensional_beam.name=§d超维度束梁
 tile.contenttweaker.twisting_control_component.name=§d扭曲控制组件
 tile.contenttweaker.exotic_energy_component.name=§d异域能量组件
 tile.contenttweaker.paradoxical_machine_casing.name=§d悖论机械外壳
+tile.contenttweaker.reinforced_bedrock_brick.name=§d强化基岩砖块
 
 item.contenttweaker.summon_shigure_kirara.name=Shigure Kirara的召唤石
 item.contenttweaker.summon_IridumSky.name=IridumSky的召唤石
@@ -4527,6 +4528,11 @@ item.contenttweaker.eezo_crystal.name=§b零素水晶
 item.contenttweaker.eezo_cluster.name=§b零素簇
 item.contenttweaker.zero_ash_echo.name=§9§l零烬回响
 item.contenttweaker.zero_bloom_dust.name=§9§l零华微尘
+item.contenttweaker.unleashed_star_construct.name=§6解缚恒星构造体
+item.contenttweaker.star_catalyst.name=§6恒星催化剂
+item.contenttweaker.tardis_construct.name=§e塔迪斯构造体
+item.contenttweaker.hyperdimensional_energy_orb.name=§b§l超维度能量球
+item.contenttweaker.starfuel.name=§b§l恒星燃料
 
 fluid.stable_time=§c稳态时间
 fluid.stable_space=§c稳态空间

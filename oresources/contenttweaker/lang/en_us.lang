@@ -4361,6 +4361,7 @@ tile.contenttweaker.hyperdimensional_beam.name=§dHyperdimensional Beam
 tile.contenttweaker.twisting_control_component.name=§dTwisting Control Component
 tile.contenttweaker.exotic_energy_component.name=§dExotic Energy Component
 tile.contenttweaker.paradoxical_machine_casing.name=§dParadoxical Machine Casing
+tile.contenttweaker.reinforced_bedrock_brick.name=§dReinforced Bedrock Brick
 
 item.contenttweaker.summon_shigure_kirara.name=Callstone Of Shigure Kirara
 item.contenttweaker.summon_IridumSky.name=Callstone Of IridumSky
@@ -4440,6 +4441,11 @@ item.contenttweaker.eezo_crystal.name=§bEezo Crystal
 item.contenttweaker.eezo_cluster.name=§bEezo Cluster
 item.contenttweaker.zero_ash_echo.name=§9§lZero Ash Echo
 item.contenttweaker.zero_bloom_dust.name=§9§lZero Bloom Dust
+item.contenttweaker.unleashed_star_construct.name=§6Unleashed Star Construct
+item.contenttweaker.star_catalyst.name=§6Star Catalyst
+item.contenttweaker.tardis_construct.name=§eTARDIS Construct
+item.contenttweaker.hyperdimensional_energy_orb.name=§b§lHyperdimensional Energy Orb
+item.contenttweaker.starfuel.name=§b§lStar Fuel
 
 fluid.stable_time=§cStable Time
 fluid.stable_space=§cStable Space

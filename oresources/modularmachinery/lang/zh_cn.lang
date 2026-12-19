@@ -261,6 +261,8 @@ modularmachinery.warren_extractor_raremetals=迷道提取器：稀有金属
 modularmachinery.warren_extractor_self=迷道提取器：自显化
 modularmachinery.utopic_spires=乌托邦尖塔
 modularmachinery.mythic_processor_enricher=递归处理器：溶解器
+modularmachinery.leashed_star_forge=§6§l束缚恒星煅炉
+modularmachinery.mass_effect_generator=§b质量效应发生器
 
 # DLC
 modularmachinery.advanced_transposer=§d奥秘流体转置机
@@ -316,6 +318,8 @@ modularmachinery.totally_real_tardis_structure=肯定是真的塔迪斯结构
 modularmachinery.dream_energy_core=§b梦之§a能量核心
 modularmachinery.large_fridge=§b稍微大一点的冰箱
 modularmachinery.astral_compressor=§b星界压缩机
+modularmachinery.mass_accelerator=§b质量加速器
+
 
 # tooltips
 tooltip.skt.modularmachinery.alfheim_portal_factory_controller.1=§6默认并行数：512
@@ -546,6 +550,9 @@ gui.skt.modularmachinery.dream_energy_core.smart.output.header=能量输出速�
 gui.skt.modularmachinery.dream_energy_core.smart.output.value=速度：§a%.2f 倍
 gui.skt.modularmachinery.dream_energy_core.smart.output.jei=速度范围：最低 §a%.2f 倍§f,最高 §a%.0f 倍
 
+gui.skt.modularmachinery.decore.error.no_core=未连接梦之能量核心！
+gui.skt.modularmachinery.decore.error.no_energy=梦核能量不足！
+
 # 七星圣坛
 gui.skt.modularmachinery.the_sevens.1=§5║§6✦ §d七星圣坛
 gui.skt.modularmachinery.the_sevens.2=§5║§e▸ §9%type%能量：§b%current%§r / %limit%
@@ -562,6 +569,23 @@ gui.skt.modularmachinery.the_sevens.type.Pristine=纯净
 gui.skt.modularmachinery.the_sevens.type.Avaritia=贪婪
 gui.skt.modularmachinery.the_sevens.type.Blackhole=黑洞
 gui.skt.modularmachinery.the_sevens.type.Eternal=永恒
+gui.skt.modularmachinery.the_sevens.thread.Cosmos=寰宇能量注入
+gui.skt.modularmachinery.the_sevens.thread.Dark=黑暗能量注入
+gui.skt.modularmachinery.the_sevens.thread.Astral=星辉能量注入
+gui.skt.modularmachinery.the_sevens.thread.Pristine=纯净能量注入
+gui.skt.modularmachinery.the_sevens.thread.Avaritia=贪婪能量注入
+gui.skt.modularmachinery.the_sevens.thread.Blackhole=黑洞能量注入
+gui.skt.modularmachinery.the_sevens.thread.Eternal=永恒能量注入
+gui.skt.modularmachinery.the_sevens.error.full=能量已达上限！
+gui.skt.modularmachinery.the_sevens.error.insufficient_space=能量存储空间不足！
+gui.skt.modularmachinery.the_sevens.error.no_energy=§c机器尚未存储任何能量！
+gui.skt.modularmachinery.the_sevens.error.not_enough_energy=§c能量不足！需要所有能量至少100！
+recipetooltip.skt.modularmachinery.the_sevens.energy_inject.1=§d[能量注入]
+recipetooltip.skt.modularmachinery.the_sevens.energy_inject.2=§f消耗一个§6%item%
+recipetooltip.skt.modularmachinery.the_sevens.energy_inject.3=§f为机器增加§6%amount%§f点§l§b%type%能量§r
+recipetooltip.skt.modularmachinery.the_sevens.bedrock_from_diamond.1=§6[???]
+recipetooltip.skt.modularmachinery.the_sevens.bedrock_from_diamond.2=§f需要消耗§e§l七种§f能量各§c§l100§f
+
 
 # Recipe Tooltips
 recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.1=§f大脑§6§l养分§r越多
@@ -687,3 +711,12 @@ recipetooltip.skt.modularmachinery.taint_resonator.taint_resonance.2=默认产�
 gui.skt.modularmachinery.alfheim_portal.thread.wang=§a精灵老王
 gui.skt.modularmachinery.alfheim_portal.thread.li=§b精灵老李
 gui.skt.modularmachinery.alfheim_portal.thread.zhang=§c精灵老张
+
+# 质量加速器
+gui.skt.modularmachinery.mass_accelerator.gui.1=§3║§6✦§b 质量加速器 §f| §7v1.0
+gui.skt.modularmachinery.mass_accelerator.gui.2=§3║§b▸§a 产出概率 §f| §7%chance%% / 100%
+gui.skt.modularmachinery.mass_accelerator.stone_input=催化反应室
+gui.skt.modularmachinery.mass_accelerator.ezzo_generator=对撞机
+gui.skt.modularmachinery.mass_accelerator.chance_full=产出概率已达上限，无法继续提升！
+gui.skt.modularmachinery.mass_accelerator.preview.zero_bloom=§6概率产出，每次失败，概率+3%;每次成功，概率-10%
+recipetooltip.skt.modularmachinery.mass_accelerator.recipe_stone.tooltip=§a对撞机配方成功概率+1%

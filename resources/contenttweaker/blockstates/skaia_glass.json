@@ -2,8 +2,8 @@
   "forge_marker": 1,
   "defaults": {
     "textures": {
-      "texture": "contenttweaker:blocks/skaia_glass",
-      "particle": "contenttweaker:blocks/skaia_glass"
+      "texture": "contenttweaker:blocks/SKTweaks/skaia_glass",
+      "particle": "contenttweaker:blocks/SKTweaks/skaia_glass"
     },
     "model": "base:storage",
     "uvlock": true,

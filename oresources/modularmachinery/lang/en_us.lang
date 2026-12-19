@@ -51,6 +51,9 @@ modularmachinery.totally_real_tardis_structure=Totally Real TARDIS Structure
 modularmachinery.dream_energy_core=§bDream §aEnergy Core
 modularmachinery.large_fridge=§bSlightly-Larger Fridge
 modularmachinery.astral_compressor=§bAstral Compressor
+modularmachinery.mass_accelerator=§bMass Accelerator
+modularmachinery.leashed_star_forge=§6§lLeashed Star Forge
+modularmachinery.mass_effect_generator=§bMass Effect Generator
 
 # tooltips
 tooltip.skt.modularmachinery.alfheim_portal_factory_controller.1=§6Default Parallelism: 512
@@ -283,6 +286,9 @@ gui.skt.modularmachinery.dream_energy_core.smart.output.header=Energy Output Spe
 gui.skt.modularmachinery.dream_energy_core.smart.output.value=Speed: §a%.2fx
 gui.skt.modularmachinery.dream_energy_core.smart.output.jei=Speed Range: Min §a%.2fx§f, Max §a%.0fx
 
+gui.skt.modularmachinery.decore.error.no_core=Not connected to a Dream Core!
+gui.skt.modularmachinery.decore.error.no_energy=Insufficient Dream Core Energy!
+
 # 七星圣坛 (Altar of the Seven Stars)
 gui.skt.modularmachinery.the_sevens.1=§5║§6✦ §dThe Sevens
 gui.skt.modularmachinery.the_sevens.2=§5║§e▸ §9%type% Energy: §b%current%§r / %limit%
@@ -299,6 +305,22 @@ gui.skt.modularmachinery.the_sevens.type.Pristine=Pristine
 gui.skt.modularmachinery.the_sevens.type.Avaritia=Avaritia
 gui.skt.modularmachinery.the_sevens.type.Blackhole=Black Hole
 gui.skt.modularmachinery.the_sevens.type.Eternal=Eternal
+gui.skt.modularmachinery.the_sevens.thread.Cosmos=Cosmos Energy Injection
+gui.skt.modularmachinery.the_sevens.thread.Dark=Dark Energy Injection
+gui.skt.modularmachinery.the_sevens.thread.Astral=Astral Energy Injection
+gui.skt.modularmachinery.the_sevens.thread.Pristine=Pristine Energy Injection
+gui.skt.modularmachinery.the_sevens.thread.Avaritia=Avaritia Energy Injection
+gui.skt.modularmachinery.the_sevens.thread.Blackhole=Black Hole Energy Injection
+gui.skt.modularmachinery.the_sevens.thread.Eternal=Eternal Energy Injection
+gui.skt.modularmachinery.the_sevens.error.full=Energy limit reached!
+gui.skt.modularmachinery.the_sevens.error.insufficient_space=Insufficient energy storage space!
+gui.skt.modularmachinery.the_sevens.error.no_energy=§cThe machine has not stored any energy yet!
+gui.skt.modularmachinery.the_sevens.error.not_enough_energy=§cInsufficient energy! All energy types must be at least 100!
+recipetooltip.skt.modularmachinery.the_sevens.energy_inject.1=§d[Energy Injection]
+recipetooltip.skt.modularmachinery.the_sevens.energy_inject.2=§fConsumes 1x §6%item%
+recipetooltip.skt.modularmachinery.the_sevens.energy_inject.3=§fAdds §6%amount%§f §l§b%type% Energy§r to the machine
+recipetooltip.skt.modularmachinery.the_sevens.bedrock_from_diamond.1=§6[???]
+recipetooltip.skt.modularmachinery.the_sevens.bedrock_from_diamond.2=§fRequires §c§l100§f of each of the §e§lseven§f energy types
 
 # Recipe Tooltips
 recipetooltip.skt.modularmachinery.infinite_seeker_brain_in_a_vat.recursive_computing_matter_output.1=§fThe more §6§lNutrients§r the Brain has
@@ -376,7 +398,7 @@ gui.skt.modularmachinery.infinite_recursive_factory.catalyst.eye_of_harmony=§cE
 gui.skt.modularmachinery.infinite_recursive_factory.catalyst.flame_of_actualization=§cFlame of Actualization§9 -- §aEnergy input * 1000%, speed * 500%
 
 # 顺序装配
-recipetooltip.skt.sequenced_assembler.1=§cRecipe requires §6sequential input§c!!§r、
+recipetooltip.skt.sequenced_assembler.1=§cRecipe requires §6sequential input§c!!§r
 
 # 梦核相关
 recipetooltip.skt.decore.energy_input=§eRequires RF: §6%energy%
@@ -424,3 +446,12 @@ recipetooltip.skt.modularmachinery.taint_resonator.taint_resonance.2=Default Out
 gui.skt.modularmachinery.alfheim_portal.thread.wang=§aOl' Bob
 gui.skt.modularmachinery.alfheim_portal.thread.li=§bOl' Dave
 gui.skt.modularmachinery.alfheim_portal.thread.zhang=§cOl' John
+
+# 质量加速器
+gui.skt.modularmachinery.mass_accelerator.gui.1=§3║§6✦§b Mass Accelerator §f| §7v1.0
+gui.skt.modularmachinery.mass_accelerator.gui.2=§3║§b▸§a Output Chance §f| §7%chance%% / 100%
+gui.skt.modularmachinery.mass_accelerator.stone_input=Catalytic Reaction Chamber
+gui.skt.modularmachinery.mass_accelerator.ezzo_generator=Collider
+gui.skt.modularmachinery.mass_accelerator.chance_full=Output chance has reached its limit and cannot be increased further!
+gui.skt.modularmachinery.mass_accelerator.preview.zero_bloom=§6Chance output. On each failure, chance +3%.On each success, chance -10%.
+recipetooltip.skt.modularmachinery.mass_accelerator.recipe_stone.tooltip=§aSuccess chance of Collider recipes +1%

@@ -1,0 +1,50 @@
+{
+    "registryname": "dimensional_folder_simplified",
+    "localizedname": "§b§lDimensional Folder-§eSimplified",
+    "requires-blueprint": false,
+    "color": "00324C",
+    "has-factory": true,
+    "factory-only": true,
+    "parts": [
+        {
+            "x": 0,
+            "y": -27,
+            "z": 27,
+            "elements": [
+                "modularmachineryaddons:blockdimensionproviderinput@0"
+            ]
+        },
+        {
+            "x": 0,
+            "y": 0,
+            "z": 54,
+            "elements": [
+                "modularmachinery:blockfluidinputhatch"
+            ]
+        },
+        {
+            "x": -27,
+            "y": 0,
+            "z": 27,
+            "elements": [
+                "single_item_input"
+            ]
+        },
+        {
+            "x": 0,
+            "y": 0,
+            "z": 27,
+            "elements": [
+                "contenttweaker:zero_point_spatial_core@0"
+            ]
+        },
+        {
+            "x": 27,
+            "y": 0,
+            "z": 27,
+            "elements": [
+                "single_item_input"
+            ]
+        }
+    ]
+}
